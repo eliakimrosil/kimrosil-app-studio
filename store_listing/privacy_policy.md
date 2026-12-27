@@ -38,6 +38,6 @@ This privacy policy is part of the unified KimRosil App Studio developer portfol
 ### 6. Contact Information
 If you have any questions, inquiries, or support requests regarding this Privacy Policy, please contact:
 - **Developer:** Eliakim Rosil
-- **Email:** eliakimrosil@gmail.com
+- **Email:** eliakimrosilarts@gmail.com
 - **Website:** https://apps.kimrosil.com
 - **Project Repository:** https://github.com/eliakimrosil/kimrosil-app-studio
