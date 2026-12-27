@@ -1093,6 +1093,20 @@ Data Safety & Offline Privacy Guarantee:
 
 ---
 
+## Jf Gadget Repair (`jf-gadget-repair`)
+- **Category**: UTILITIES
+- **Tagline**: Offline Android utility.
+- **Landing Page**: https://apps.kimrosil.com/jf-gadget-repair/
+- **Direct APK CDN**: https://github.com/eliakimrosil/kimrosil-app-studio/releases/download/v1.0.0-jf-gadget-repair/jf-gadget-repair.apk
+- **Privacy Policy**: https://apps.kimrosil.com/jf-gadget-repair/privacy.html
+- **Architecture**: 100% Offline Native Android (Zero Telemetry, Zero Third-Party SDKs)
+- **Compatibility**: Android 7.0+ (ARM64 / ARMv7)
+
+### Detailed Overview & Capabilities
+Jf Gadget Repair is an offline-first Android utility engineered natively for Android. Operates completely without internet connectivity, storing all data securely in on-device sandboxed storage.
+
+---
+
 ## KerfNotch (`kerf-notch`)
 - **Category**: TOOLS & UTILITIES / CARPENTRY
 - **Tagline**: Offline table saw box joint and dado stack spacer calculator.
@@ -1876,7 +1890,7 @@ Data Safety & Offline Privacy Guarantee:
 - **Category**: Tools & Engineering
 - **Tagline**: Offline stair stringer rise, run, pitch angle, and IRC code calculator.
 - **Landing Page**: https://apps.kimrosil.com/stair-rise/
-- **Direct APK CDN**: https://github.com/eliakimrosil/kimrosil-app-studio/releases/download/v1.0.0-stair-rise/stair-rise.apk
+- **Direct APK CDN**: https://github.com/eliakimrosil/kimrosil-app-studio/releases/download/v1.0.1-stair-rise/stair-rise.apk
 - **Privacy Policy**: https://apps.kimrosil.com/stair-rise/privacy.html
 - **Architecture**: 100% Offline Native Android (Zero Telemetry, Zero Third-Party SDKs)
 - **Compatibility**: Android 7.0+ (ARM64 / ARMv7)
@@ -2310,25 +2324,3 @@ KEY CAPABILITIES:
 
 ---
 
-## JF Gadget Repair (`jf-gadget-repair`)
-- **Category**: Business & Productivity
-- **Tagline**: Offline-first mobile phone repair shop manager for device intake, parts & products inventory, walk-in sales, before/after photos, customer signatures, release billing, warranty tracking, PDF receipts & automatic real-time Google cloud sync.
-- **Landing Page**: https://apps.kimrosil.com/jf-gadget-repair/
-- **Direct APK CDN**: https://github.com/eliakimrosil/kimrosil-app-studio/releases/download/v1.4.1-jf-gadget-repair/jf-gadget-repair.apk
-- **Privacy Policy**: https://apps.kimrosil.com/jf-gadget-repair/privacy.html
-- **Architecture**: Offline-First Native Android (Kotlin + Jetpack Compose Material 3 + SQLite + Automatic Real-Time Firebase Google Sign-In & Cloud Firestore Sync)
-- **Compatibility**: Android 8.0+ (API 26–34)
-
-### Detailed Overview & Capabilities
-JF Gadget Repair is an offline-first mobile phone repair shop management application built for cellphone technicians and gadget repair counters. It handles the complete customer service lifecycle from phone receiving (intake) through parts inventory management, walk-in accessory sales, repair progress tracking, final release, payment collection, warranty tracking, PDF receipt printing, and automatic real-time multi-device Google cloud sync.
-
-KEY CAPABILITIES:
-• Phone Receiving (Intake): Sequential daily ticket numbers (JF-YYYYMMDD-001), customer contact info, phone brand/model/color/IMEI, privacy-masked passcode note, accessories left & pre-existing condition checklists, issue tags, deposit, and promised target date.
-• Parts & Retail Products Inventory: Unified Stock tab for repair parts (LCDs, batteries, ports, flex cables, ICs) and retail products (tempered glass, chargers, cables, cases) with cost/sell margins, bin locations, low-stock alerts, restock/adjust logs, walk-in quick sales, and smart repair-ticket auto-deduct & undo return.
-• Before & After Condition Photos: Camera and gallery photo documentation stored locally to prevent physical-damage disputes.
-• On-Screen Customer Signatures: Interactive intake and release signature pads automatically embedded onto generated PDF receipts.
-• Phone Release & Warranty Tracker: Post-repair QA checklist, final price, parts cost, payment method (Cash, GCash, Maya, Bank Transfer, Card), warranty period countdowns, and 1-tap warranty return re-opening.
-• Vector PDF Claim Stubs & Release Receipts with Series Numbers: Native Android PdfDocument generation with collision-proof sequential Receipt Series Numbers (customizable prefix & starting number, e.g. SR-000001), PrintManager printing, and 1-tap Share PDF / Text / Ready-for-Pickup SMS.
-• Shop Dashboard, Portable JSON Backup & Automatic Real-Time Cloud Sync: Combined repair & retail revenue, estimated net profit, unpaid collectibles, low-stock & overdue alerts, customizable shop branding & currency (default PHP ₱), Light/Dark theme, portable JSON backup/restore, and optional Google Sign-In with automatic real-time Cloud Firestore listeners, network-reconnect recovery, and cross-device delete sync.
-
----
