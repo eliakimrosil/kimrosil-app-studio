@@ -1,0 +1,13 @@
+[
+  {
+    "name": "Standard Supply Branch Sizing",
+    "inputs": {
+      "etCfm": "1200",
+      "etParam": "0.08"
+    },
+    "action_id": "btnSaveDuct",
+    "assert_outputs": {
+      "tvRoundDia": "Ø"
+    }
+  }
+]

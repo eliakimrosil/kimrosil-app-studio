@@ -1,5 +1,5 @@
 # 👹 Brutal User & Adversarial ADB Audit: duct-flow
-*Generated on 2026-10-27 23:48:54 on 127.0.0.1:5555*
+*Generated on 2026-10-28 01:18:16 on 127.0.0.1:5555*
 
 ---
 
@@ -10,15 +10,19 @@
 
 ## 📊 Live ADB Diagnostic Telemetry
 - **Target Package**: `com.kimrosil.ductflow`
-- **Cold Boot Latency**: `121 ms`
-- **Memory Footprint (PSS)**: `18 MB` (`19089 KB`)
+- **Cold Boot Latency**: `130 ms`
+- **Memory Footprint (PSS)**: `19 MB` (`19904 KB`)
 - **Interactive UI Nodes Audited**: `14`
 - **Navigation Tabs Explored**: `2`
 - **Adversarial Fuzz Tests Passed**: `0 / 0`
 - **State Preserved on Rotation (90°)**: `✅ YES`
+- **State Preserved on LMK Process Death (am kill)**: `✅ YES`
 - **State Preserved on Backgrounding**: `✅ YES`
 - **Keyboard Occlusion Detected**: `✅ NO`
+- **Accessibility Font Scaling (1.30x)**: `✅ PASSED`
+- **Secondary Modals & Dialogs Crawled**: `1`
 - **Theme Switcher Verified**: `✅ YES`
+- **UI Thread Frame Drops (Choreographer)**: `41 frames`
 
 ---
 
