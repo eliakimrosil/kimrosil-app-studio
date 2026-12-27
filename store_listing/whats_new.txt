@@ -1,0 +1,5 @@
+Initial release of WeldCool (v1.0.0).
+- Dedicated interpass cooldown and preheat soak countdown clocks.
+- Android Quick Settings Tile for quick one-tap timer controls.
+- Large, high-contrast glove-friendly interface.
+- Fully offline architecture with zero sign-in requirements.
