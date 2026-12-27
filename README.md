@@ -257,10 +257,6 @@ Browse the complete portfolio categorized across five core operational domains. 
 
 ### 💼 Privacy, Finance, Organization & Daily Utilities
 
-#### [JF Gadget Repair](https://apps.kimrosil.com/jf-gadget-repair/) (`jf-gadget-repair`) • `v1.4.1`
-> **Utility**: Offline-first mobile phone repair shop manager for device intake, parts & products inventory, walk-in sales, before/after photos, customer signatures, release billing, warranty tracking, sequential series PDF receipts & automatic real-time Google cloud sync.
-> **Links**: [⬇ Download APK (CDN)](https://github.com/eliakimrosil/kimrosil-app-studio/releases/download/v1.4.1-jf-gadget-repair/jf-gadget-repair.apk) • [🌐 Web Documentation](https://apps.kimrosil.com/jf-gadget-repair/) • [🛡️ Privacy Policy](https://apps.kimrosil.com/jf-gadget-repair/privacy.html)
-
 *Private receipt vaults, BIR tax calculators, ephemeral secret scratchpads, and tracking-parameter sanitizers that protect user sovereignty.*
 
 #### [BendSpec](https://apps.kimrosil.com/bendspec/) (`bendspec`) • `v1.0.3`
@@ -335,9 +331,13 @@ Browse the complete portfolio categorized across five core operational domains. 
 > **Utility**: Hydraulic cylinder force, pump flow, cycle speed & line velocity calculator.
 > **Links**: [⬇ Download APK (CDN)](https://github.com/eliakimrosil/kimrosil-app-studio/releases/download/v1.0.0-hydraflow/hydraflow.apk) • [🌐 Web Documentation](https://apps.kimrosil.com/hydraflow/) • [Source Branch](https://github.com/eliakimrosil/kimrosil-app-studio/tree/app/hydraflow)
 
-#### [KR Habits](https://apps.kimrosil.com/kr-habit/) (`kr-habit`) • `v1.2.35`
+#### [JF Gadget Repair](https://apps.kimrosil.com/jf-gadget-repair/) (`jf-gadget-repair`) • `v1.4.1`
+> **Utility**: Offline-first mobile phone repair shop manager for device intake, parts & products inventory, walk-in sales, photos, signatures, release billing, warranty tracking, PDF receipts & automatic Google cloud sync.
+> **Links**: [⬇ Download APK (CDN)](https://github.com/eliakimrosil/kimrosil-app-studio/releases/download/v1.4.1-jf-gadget-repair/jf-gadget-repair.apk) • [🌐 Web Documentation](https://apps.kimrosil.com/jf-gadget-repair/) • [Source Branch](https://github.com/eliakimrosil/kimrosil-app-studio/tree/app/jf-gadget-repair)
+
+#### [KR Habits](https://apps.kimrosil.com/kr-habit/) (`kr-habit`) • `v1.3.0`
 > **Utility**: Daily habit routine with habit strength scoring, heatmap grid, and cloud sync.
-> **Links**: [⬇ Download APK (CDN)](https://github.com/eliakimrosil/kimrosil-app-studio/releases/download/v1.2.35-kr-habit/kr-habit.apk) • [🌐 Web Documentation](https://apps.kimrosil.com/kr-habit/) • [Source Branch](https://github.com/eliakimrosil/kimrosil-app-studio/tree/app/kr-habit)
+> **Links**: [⬇ Download APK (CDN)](https://github.com/eliakimrosil/kimrosil-app-studio/releases/download/v1.3.0-kr-habit/kr-habit.apk) • [🌐 Web Documentation](https://apps.kimrosil.com/kr-habit/) • [Source Branch](https://github.com/eliakimrosil/kimrosil-app-studio/tree/app/kr-habit)
 
 #### [LashGage](https://apps.kimrosil.com/lash-gage/) (`lash-gage`) • `v1.0.0`
 > **Utility**: Calculate gear backlash, carrier shim changes, and cold valve lash targets.
