@@ -94,12 +94,12 @@
     "tagline": "Fast offline 12% VAT (inclusive/exclusive), Expanded Withholding Tax (EWT), and invoice net/gross calculation tool.",
     "status": "BUILT",
     "branch": "app/ph-vat-calculator",
-    "tag": "v1.2.10-ph-vat-calculator",
-    "apk_url": "https://github.com/eliakimrosil/kimrosil-app-studio/releases/download/v1.2.10-ph-vat-calculator/ph-vat-calculator.apk",
+    "tag": "v1.3.0-ph-vat-calculator",
+    "apk_url": "https://github.com/eliakimrosil/kimrosil-app-studio/releases/download/v1.3.0-ph-vat-calculator/ph-vat-calculator.apk",
     "landing_page": "https://apps.kimrosil.com/ph-vat-calculator/",
     "privacy_policy": "https://apps.kimrosil.com/ph-vat-calculator/privacy.html",
     "icon": "assets/icons/ph-vat-calculator.svg",
-    "updated_at": "2026-11-01T16:01:25.765828+00:00",
+    "updated_at": "2026-12-27T18:00:03.232719+00:00",
     "sha256": "76b7e5d8d954ffa84574df3c237a0a804240c50ad2e0cbb57fab3aaf02b7c344"
   },
   {
@@ -887,7 +887,7 @@
     "privacy_policy": "https://apps.kimrosil.com/kr-habit/privacy.html",
     "icon": "assets/icons/kr-habit.svg",
     "updated_at": "2026-12-27T16:41:41.157847+00:00",
-    "sha256": "c6005e24df3ec768ea79e94898d8c640330867c3dbfe81d6754f995e57cd5418"
+    "sha256": "bed534b1452f76af45a44ad56a7b4819661586b1ba581ff4cb2374aea480f93c"
   },
   {
     "slug": "plumb-bob",
