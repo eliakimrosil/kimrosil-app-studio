@@ -1,0 +1,1 @@
+Initial release of PotLife v1.0.0. Features custom pot life countdown presets, Quick Settings tile activation, lock screen live controls, and distinct vibration alerts for resin casting workflows.
