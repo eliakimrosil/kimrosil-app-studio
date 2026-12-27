@@ -1,0 +1,1 @@
+Offline spur gear geometry, center distance, and diametral pitch calculator.
