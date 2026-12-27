@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="44dp"
+    android:height="44dp"
+    android:viewportWidth="44"
+    android:viewportHeight="44">
+    <path
+        android:fillColor="@color/primary_accent_subtle"
+        android:pathData="M22,2A20,20 0 1,0 22,42A20,20 0 1,0 22,2Z" />
+    <!-- Refined Peso Symbol Mark -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="@color/metric_strength"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M17,31V13H23.5A5,5 0 0,1 23.5,23H17" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="@color/primary_accent"
+        android:strokeWidth="2.0"
+        android:strokeLineCap="round"
+        android:pathData="M14,16.8H29.5M14,20.2H29.5" />
+</vector>

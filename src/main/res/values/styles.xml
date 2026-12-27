@@ -1,23 +1,138 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Flat, Tactile Button Base — Zero muddy drop-shadows -->
+    <style name="AppButton" parent="@android:style/Widget.DeviceDefault.Button">
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:elevation">0dp</item>
+        <item name="android:translationZ">0dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">@font/jakarta_semibold</item>
+    </style>
+
     <style name="AppTheme" parent="@android:style/Theme.DeviceDefault.DayNight">
         <item name="android:windowActionBar">false</item>
         <item name="android:windowNoTitle">true</item>
-        <item name="android:colorPrimary">@color/m3_primary</item>
-        <item name="android:colorPrimaryDark">@color/m3_surface</item>
-        <item name="android:colorAccent">@color/m3_primary</item>
-        <item name="android:windowBackground">@color/m3_surface</item>
-        <item name="android:statusBarColor">@color/m3_surface</item>
-        <item name="android:navigationBarColor">@color/m3_surface</item>
-        <item name="android:textColorPrimary">@color/m3_on_surface</item>
-        <item name="android:textColorSecondary">@color/m3_on_surface_variant</item>
+        <item name="android:colorPrimary">@color/accent_matcha_fill</item>
+        <item name="android:colorPrimaryDark">@color/bg_primary</item>
+        <item name="android:colorAccent">@color/accent_matcha_fill</item>
+        <item name="android:colorControlActivated">@color/accent_matcha_fill</item>
+        <item name="colorAccentFill">@color/accent_matcha_fill</item>
+        <item name="colorAccentFillDark">@color/accent_matcha_fill_dark</item>
+        <item name="colorAccentOnFill">@color/accent_matcha_on_fill</item>
+        <item name="colorAccentText">@color/accent_matcha_text</item>
+        <item name="android:windowBackground">@color/bg_primary</item>
+        <item name="android:statusBarColor">@color/bg_primary</item>
+        <item name="android:navigationBarColor">@color/bg_primary</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowLightNavigationBar">true</item>
-        <item name="android:buttonStyle">@style/FlatButton</item>
+        <item name="android:fontFamily">@font/jakarta_regular</item>
+        <item name="android:buttonStyle">@style/AppButton</item>
     </style>
 
-    <style name="FlatButton" parent="@android:style/Widget.DeviceDefault.Button">
-        <item name="android:elevation">0dp</item>
-        <item name="android:stateListAnimator">@null</item>
+    <style name="AppTheme_Light" parent="@android:style/Theme.DeviceDefault.Light">
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:colorPrimary">@color/accent_matcha_fill</item>
+        <item name="android:colorPrimaryDark">@color/bg_primary</item>
+        <item name="android:colorAccent">@color/accent_matcha_fill</item>
+        <item name="android:colorControlActivated">@color/accent_matcha_fill</item>
+        <item name="colorAccentFill">@color/accent_matcha_fill</item>
+        <item name="colorAccentFillDark">@color/accent_matcha_fill_dark</item>
+        <item name="colorAccentOnFill">@color/accent_matcha_on_fill</item>
+        <item name="colorAccentText">@color/accent_matcha_text</item>
+        <item name="android:windowBackground">@color/bg_primary</item>
+        <item name="android:statusBarColor">@color/bg_primary</item>
+        <item name="android:navigationBarColor">@color/bg_primary</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:fontFamily">@font/jakarta_regular</item>
+        <item name="android:buttonStyle">@style/AppButton</item>
+    </style>
+
+    <style name="AppTheme_Dark" parent="@android:style/Theme.DeviceDefault">
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:colorPrimary">@color/accent_matcha_fill</item>
+        <item name="android:colorPrimaryDark">@color/bg_primary</item>
+        <item name="android:colorAccent">@color/accent_matcha_fill</item>
+        <item name="android:colorControlActivated">@color/accent_matcha_fill</item>
+        <item name="colorAccentFill">@color/accent_matcha_fill</item>
+        <item name="colorAccentFillDark">@color/accent_matcha_fill_dark</item>
+        <item name="colorAccentOnFill">@color/accent_matcha_on_fill</item>
+        <item name="colorAccentText">@color/accent_matcha_text</item>
+        <item name="android:windowBackground">@color/bg_primary</item>
+        <item name="android:statusBarColor">@color/bg_primary</item>
+        <item name="android:navigationBarColor">@color/bg_primary</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:fontFamily">@font/jakarta_regular</item>
+        <item name="android:buttonStyle">@style/AppButton</item>
+    </style>
+
+    <!-- 6 Curated Calm Paper Accent Overlays (auto-adapt to Light & Dark via values / values-night) -->
+    <style name="AccentOverlay.Matcha" parent="">
+        <item name="android:colorPrimary">@color/accent_matcha_fill</item>
+        <item name="android:colorAccent">@color/accent_matcha_fill</item>
+        <item name="android:colorControlActivated">@color/accent_matcha_fill</item>
+        <item name="colorAccentFill">@color/accent_matcha_fill</item>
+        <item name="colorAccentFillDark">@color/accent_matcha_fill_dark</item>
+        <item name="colorAccentOnFill">@color/accent_matcha_on_fill</item>
+        <item name="colorAccentText">@color/accent_matcha_text</item>
+    </style>
+
+    <style name="AccentOverlay.Sky" parent="">
+        <item name="android:colorPrimary">@color/accent_sky_fill</item>
+        <item name="android:colorAccent">@color/accent_sky_fill</item>
+        <item name="android:colorControlActivated">@color/accent_sky_fill</item>
+        <item name="colorAccentFill">@color/accent_sky_fill</item>
+        <item name="colorAccentFillDark">@color/accent_sky_fill_dark</item>
+        <item name="colorAccentOnFill">@color/accent_sky_on_fill</item>
+        <item name="colorAccentText">@color/accent_sky_text</item>
+    </style>
+
+    <style name="AccentOverlay.Lavender" parent="">
+        <item name="android:colorPrimary">@color/accent_lavender_fill</item>
+        <item name="android:colorAccent">@color/accent_lavender_fill</item>
+        <item name="android:colorControlActivated">@color/accent_lavender_fill</item>
+        <item name="colorAccentFill">@color/accent_lavender_fill</item>
+        <item name="colorAccentFillDark">@color/accent_lavender_fill_dark</item>
+        <item name="colorAccentOnFill">@color/accent_lavender_on_fill</item>
+        <item name="colorAccentText">@color/accent_lavender_text</item>
+    </style>
+
+    <style name="AccentOverlay.Blush" parent="">
+        <item name="android:colorPrimary">@color/accent_blush_fill</item>
+        <item name="android:colorAccent">@color/accent_blush_fill</item>
+        <item name="android:colorControlActivated">@color/accent_blush_fill</item>
+        <item name="colorAccentFill">@color/accent_blush_fill</item>
+        <item name="colorAccentFillDark">@color/accent_blush_fill_dark</item>
+        <item name="colorAccentOnFill">@color/accent_blush_on_fill</item>
+        <item name="colorAccentText">@color/accent_blush_text</item>
+    </style>
+
+    <style name="AccentOverlay.Honey" parent="">
+        <item name="android:colorPrimary">@color/accent_honey_fill</item>
+        <item name="android:colorAccent">@color/accent_honey_fill</item>
+        <item name="android:colorControlActivated">@color/accent_honey_fill</item>
+        <item name="colorAccentFill">@color/accent_honey_fill</item>
+        <item name="colorAccentFillDark">@color/accent_honey_fill_dark</item>
+        <item name="colorAccentOnFill">@color/accent_honey_on_fill</item>
+        <item name="colorAccentText">@color/accent_honey_text</item>
+    </style>
+
+    <style name="AccentOverlay.Graphite" parent="">
+        <item name="android:colorPrimary">@color/accent_graphite_fill</item>
+        <item name="android:colorAccent">@color/accent_graphite_fill</item>
+        <item name="android:colorControlActivated">@color/accent_graphite_fill</item>
+        <item name="colorAccentFill">@color/accent_graphite_fill</item>
+        <item name="colorAccentFillDark">@color/accent_graphite_fill_dark</item>
+        <item name="colorAccentOnFill">@color/accent_graphite_on_fill</item>
+        <item name="colorAccentText">@color/accent_graphite_text</item>
     </style>
 </resources>

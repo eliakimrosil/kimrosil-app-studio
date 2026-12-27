@@ -1,0 +1,747 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_primary"
+    android:fitsSystemWindows="true">
+
+    <!-- Seamless Top Navigation Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="12dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="4dp">
+
+        <FrameLayout
+            android:id="@+id/btnBackSettings"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="@drawable/btn_icon_ghost"
+            android:contentDescription="Back">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_arrow_back"
+                android:tint="@color/text_primary"
+                android:contentDescription="@null" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="36dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Settings"
+                android:textSize="26sp"
+                android:fontFamily="@font/jakarta_bold"
+                android:letterSpacing="-0.03"
+                android:textColor="@color/text_primary"
+                android:layout_marginBottom="20dp" />
+
+            <!-- SECTION 1: APPEARANCE -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Appearance"
+                android:textSize="13sp"
+                android:fontFamily="@font/jakarta_semibold"
+                android:textColor="@color/text_secondary"
+                android:paddingStart="4dp"
+                android:layout_marginBottom="8dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/card_surface"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp"
+                android:layout_marginBottom="22dp">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp">
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:layout_gravity="center_vertical"
+                        android:background="@drawable/bg_segmented_container" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="horizontal"
+                        android:paddingStart="4dp"
+                        android:paddingEnd="4dp">
+
+                        <FrameLayout
+                            android:id="@+id/btnThemeLight"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:clickable="true"
+                            android:focusable="true">
+
+                            <LinearLayout
+                                android:id="@+id/pillLight"
+                                android:layout_width="match_parent"
+                                android:layout_height="36dp"
+                                android:layout_gravity="center"
+                                android:orientation="horizontal"
+                                android:gravity="center"
+                                android:background="@drawable/bg_segmented_inactive">
+
+                                <ImageView
+                                    android:id="@+id/iconLight"
+                                    android:layout_width="15dp"
+                                    android:layout_height="15dp"
+                                    android:src="@drawable/ic_sun"
+                                    android:layout_marginEnd="6dp"
+                                    android:contentDescription="@null" />
+
+                                <TextView
+                                    android:id="@+id/labelLight"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Light"
+                                    android:textSize="13sp"
+                                    android:fontFamily="@font/jakarta_medium"
+                                    android:textColor="@color/text_secondary" />
+                            </LinearLayout>
+                        </FrameLayout>
+
+                        <FrameLayout
+                            android:id="@+id/btnThemeDark"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:layout_marginStart="3dp"
+                            android:layout_marginEnd="3dp"
+                            android:clickable="true"
+                            android:focusable="true">
+
+                            <LinearLayout
+                                android:id="@+id/pillDark"
+                                android:layout_width="match_parent"
+                                android:layout_height="36dp"
+                                android:layout_gravity="center"
+                                android:orientation="horizontal"
+                                android:gravity="center"
+                                android:background="@drawable/bg_segmented_inactive">
+
+                                <ImageView
+                                    android:id="@+id/iconDark"
+                                    android:layout_width="15dp"
+                                    android:layout_height="15dp"
+                                    android:src="@drawable/ic_moon"
+                                    android:layout_marginEnd="6dp"
+                                    android:contentDescription="@null" />
+
+                                <TextView
+                                    android:id="@+id/labelDark"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Dark"
+                                    android:textSize="13sp"
+                                    android:fontFamily="@font/jakarta_medium"
+                                    android:textColor="@color/text_secondary" />
+                            </LinearLayout>
+                        </FrameLayout>
+
+                        <FrameLayout
+                            android:id="@+id/btnThemeAuto"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:clickable="true"
+                            android:focusable="true">
+
+                            <LinearLayout
+                                android:id="@+id/pillAuto"
+                                android:layout_width="match_parent"
+                                android:layout_height="36dp"
+                                android:layout_gravity="center"
+                                android:orientation="horizontal"
+                                android:gravity="center"
+                                android:background="@drawable/bg_segmented_inactive">
+
+                                <ImageView
+                                    android:id="@+id/iconAuto"
+                                    android:layout_width="15dp"
+                                    android:layout_height="15dp"
+                                    android:src="@drawable/ic_theme_auto"
+                                    android:layout_marginEnd="6dp"
+                                    android:contentDescription="@null" />
+
+                                <TextView
+                                    android:id="@+id/labelAuto"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Auto"
+                                    android:textSize="13sp"
+                                    android:fontFamily="@font/jakarta_medium"
+                                    android:textColor="@color/text_secondary" />
+                            </LinearLayout>
+                        </FrameLayout>
+                    </LinearLayout>
+                </FrameLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/divider_subtle"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginEnd="4dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="12dp" />
+
+                <!-- Accent Color Header -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp"
+                    android:layout_marginBottom="6dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Accent color"
+                        android:textSize="14sp"
+                        android:fontFamily="@font/jakarta_medium"
+                        android:textColor="@color/text_primary" />
+
+                    <TextView
+                        android:id="@+id/tvAccentName"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Matcha"
+                        android:textSize="12.5sp"
+                        android:fontFamily="@font/jakarta_semibold"
+                        android:textColor="@color/text_secondary" />
+                </LinearLayout>
+
+                <!-- 6 Curated Calm Paper Swatches (49x48dp touch hitboxes, 30dp visual circles) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <FrameLayout android:id="@+id/btnSwatchMatcha" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:clickable="true" android:focusable="true" android:contentDescription="Matcha color scheme">
+                        <View android:id="@+id/ringSwatchMatcha" android:layout_width="36dp" android:layout_height="36dp" android:layout_gravity="center" />
+                        <View android:id="@+id/dotSwatchMatcha" android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center" />
+                        <ImageView android:id="@+id/chkSwatchMatcha" android:layout_width="14dp" android:layout_height="14dp" android:layout_gravity="center" android:src="@drawable/ic_check" android:visibility="gone" android:contentDescription="@null" />
+                    </FrameLayout>
+
+                    <FrameLayout android:id="@+id/btnSwatchSky" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:clickable="true" android:focusable="true" android:contentDescription="Sky color scheme">
+                        <View android:id="@+id/ringSwatchSky" android:layout_width="36dp" android:layout_height="36dp" android:layout_gravity="center" />
+                        <View android:id="@+id/dotSwatchSky" android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center" />
+                        <ImageView android:id="@+id/chkSwatchSky" android:layout_width="14dp" android:layout_height="14dp" android:layout_gravity="center" android:src="@drawable/ic_check" android:visibility="gone" android:contentDescription="@null" />
+                    </FrameLayout>
+
+                    <FrameLayout android:id="@+id/btnSwatchLavender" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:clickable="true" android:focusable="true" android:contentDescription="Lavender color scheme">
+                        <View android:id="@+id/ringSwatchLavender" android:layout_width="36dp" android:layout_height="36dp" android:layout_gravity="center" />
+                        <View android:id="@+id/dotSwatchLavender" android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center" />
+                        <ImageView android:id="@+id/chkSwatchLavender" android:layout_width="14dp" android:layout_height="14dp" android:layout_gravity="center" android:src="@drawable/ic_check" android:visibility="gone" android:contentDescription="@null" />
+                    </FrameLayout>
+
+                    <FrameLayout android:id="@+id/btnSwatchBlush" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:clickable="true" android:focusable="true" android:contentDescription="Blush color scheme">
+                        <View android:id="@+id/ringSwatchBlush" android:layout_width="36dp" android:layout_height="36dp" android:layout_gravity="center" />
+                        <View android:id="@+id/dotSwatchBlush" android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center" />
+                        <ImageView android:id="@+id/chkSwatchBlush" android:layout_width="14dp" android:layout_height="14dp" android:layout_gravity="center" android:src="@drawable/ic_check" android:visibility="gone" android:contentDescription="@null" />
+                    </FrameLayout>
+
+                    <FrameLayout android:id="@+id/btnSwatchHoney" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:clickable="true" android:focusable="true" android:contentDescription="Honey color scheme">
+                        <View android:id="@+id/ringSwatchHoney" android:layout_width="36dp" android:layout_height="36dp" android:layout_gravity="center" />
+                        <View android:id="@+id/dotSwatchHoney" android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center" />
+                        <ImageView android:id="@+id/chkSwatchHoney" android:layout_width="14dp" android:layout_height="14dp" android:layout_gravity="center" android:src="@drawable/ic_check" android:visibility="gone" android:contentDescription="@null" />
+                    </FrameLayout>
+
+                    <FrameLayout android:id="@+id/btnSwatchGraphite" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:clickable="true" android:focusable="true" android:contentDescription="Graphite color scheme">
+                        <View android:id="@+id/ringSwatchGraphite" android:layout_width="36dp" android:layout_height="36dp" android:layout_gravity="center" />
+                        <View android:id="@+id/dotSwatchGraphite" android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center" />
+                        <ImageView android:id="@+id/chkSwatchGraphite" android:layout_width="14dp" android:layout_height="14dp" android:layout_gravity="center" android:src="@drawable/ic_check" android:visibility="gone" android:contentDescription="@null" />
+                    </FrameLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- SECTION 2: CALCULATOR DEFAULTS -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Calculator Defaults"
+                android:textSize="13sp"
+                android:fontFamily="@font/jakarta_semibold"
+                android:textColor="@color/text_secondary"
+                android:paddingStart="4dp"
+                android:layout_marginBottom="8dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/card_surface"
+                android:layout_marginBottom="22dp">
+
+                <!-- Default VAT Mode -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="8dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Default calculation mode"
+                        android:textSize="14sp"
+                        android:fontFamily="@font/jakarta_medium"
+                        android:textColor="@color/text_primary"
+                        android:layout_marginBottom="4dp" />
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp">
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="44dp"
+                            android:layout_gravity="center_vertical"
+                            android:background="@drawable/bg_segmented_container" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:orientation="horizontal"
+                            android:paddingStart="4dp"
+                            android:paddingEnd="4dp">
+
+                            <FrameLayout
+                                android:id="@+id/btnDefInclusive"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:focusable="true">
+
+                                <TextView
+                                    android:id="@+id/tvDefInclusive"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="36dp"
+                                    android:layout_gravity="center"
+                                    android:gravity="center"
+                                    android:text="VAT Inclusive"
+                                    android:textSize="13sp"
+                                    android:fontFamily="@font/jakarta_semibold"
+                                    android:textColor="?attr/colorAccentOnFill"
+                                    android:background="@drawable/bg_segmented_active" />
+                            </FrameLayout>
+
+                            <FrameLayout
+                                android:id="@+id/btnDefExclusive"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="1"
+                                android:layout_marginStart="3dp"
+                                android:clickable="true"
+                                android:focusable="true">
+
+                                <TextView
+                                    android:id="@+id/tvDefExclusive"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="36dp"
+                                    android:layout_gravity="center"
+                                    android:gravity="center"
+                                    android:text="VAT Exclusive"
+                                    android:textSize="13sp"
+                                    android:fontFamily="@font/jakarta_medium"
+                                    android:textColor="@color/text_secondary"
+                                    android:background="@drawable/bg_segmented_inactive" />
+                            </FrameLayout>
+                        </LinearLayout>
+                    </FrameLayout>
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/divider_subtle"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp" />
+
+                <!-- Default EWT Rate -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="8dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Default withholding (EWT) rate"
+                        android:textSize="14sp"
+                        android:fontFamily="@font/jakarta_medium"
+                        android:textColor="@color/text_primary"
+                        android:layout_marginBottom="4dp" />
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp">
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="44dp"
+                            android:layout_gravity="center_vertical"
+                            android:background="@drawable/bg_segmented_container" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:orientation="horizontal"
+                            android:paddingStart="4dp"
+                            android:paddingEnd="4dp">
+
+                            <FrameLayout
+                                android:id="@+id/btnDefEwt1"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:focusable="true">
+
+                                <TextView
+                                    android:id="@+id/tvDefEwt1"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="36dp"
+                                    android:layout_gravity="center"
+                                    android:gravity="center"
+                                    android:text="1% Goods"
+                                    android:textSize="12.5sp"
+                                    android:fontFamily="@font/jakarta_medium"
+                                    android:fontFeatureSettings="tnum"
+                                    android:textColor="@color/text_secondary"
+                                    android:background="@drawable/bg_segmented_inactive" />
+                            </FrameLayout>
+
+                            <FrameLayout
+                                android:id="@+id/btnDefEwt2"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="1"
+                                android:layout_marginStart="3dp"
+                                android:layout_marginEnd="3dp"
+                                android:clickable="true"
+                                android:focusable="true">
+
+                                <TextView
+                                    android:id="@+id/tvDefEwt2"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="36dp"
+                                    android:layout_gravity="center"
+                                    android:gravity="center"
+                                    android:text="2% Services"
+                                    android:textSize="12.5sp"
+                                    android:fontFamily="@font/jakarta_semibold"
+                                    android:fontFeatureSettings="tnum"
+                                    android:textColor="?attr/colorAccentOnFill"
+                                    android:background="@drawable/bg_segmented_active" />
+                            </FrameLayout>
+
+                            <FrameLayout
+                                android:id="@+id/btnDefEwt5"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:focusable="true">
+
+                                <TextView
+                                    android:id="@+id/tvDefEwt5"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="36dp"
+                                    android:layout_gravity="center"
+                                    android:gravity="center"
+                                    android:text="5% Prof"
+                                    android:textSize="12.5sp"
+                                    android:fontFamily="@font/jakarta_medium"
+                                    android:fontFeatureSettings="tnum"
+                                    android:textColor="@color/text_secondary"
+                                    android:background="@drawable/bg_segmented_inactive" />
+                            </FrameLayout>
+                        </LinearLayout>
+                    </FrameLayout>
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/divider_subtle"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp" />
+
+                <!-- Haptic Keypress Feedback -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="58dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="14dp"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:paddingEnd="8dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Haptic keypress feedback"
+                            android:textSize="14.5sp"
+                            android:fontFamily="@font/jakarta_medium"
+                            android:textColor="@color/text_primary" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Subtle vibration when tapping keys"
+                            android:textSize="12sp"
+                            android:fontFamily="@font/jakarta_regular"
+                            android:textColor="@color/text_tertiary"
+                            android:layout_marginTop="1dp" />
+                    </LinearLayout>
+
+                    <Switch
+                        android:id="@+id/swHaptics"
+                        android:layout_width="wrap_content"
+                        android:layout_height="48dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- SECTION 3: GENERAL -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="General"
+                android:textSize="13sp"
+                android:fontFamily="@font/jakarta_semibold"
+                android:textColor="@color/text_secondary"
+                android:paddingStart="4dp"
+                android:layout_marginBottom="8dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/card_surface"
+                android:layout_marginBottom="30dp">
+
+                <!-- Row: VatCal PH Storefront -->
+                <LinearLayout
+                    android:id="@+id/btnStorefrontLink"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="60dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:background="@drawable/bg_settings_row"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="14dp"
+                    android:paddingTop="12dp"
+                    android:paddingBottom="12dp">
+
+                    <FrameLayout
+                        android:id="@+id/badgeStorefront"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_marginEnd="12dp">
+
+                        <ImageView
+                            android:id="@+id/ivStorefrontIcon"
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_open_external"
+                            android:contentDescription="@null" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:paddingEnd="8dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="VatCal PH page"
+                            android:textSize="14.5sp"
+                            android:fontFamily="@font/jakarta_medium"
+                            android:textColor="@color/text_primary" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="apps.kimrosil.com/ph-vat-calculator"
+                            android:textSize="12sp"
+                            android:fontFamily="@font/jakarta_regular"
+                            android:textColor="@color/text_tertiary"
+                            android:layout_marginTop="1dp" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:src="@drawable/ic_chevron_right"
+                        android:contentDescription="@null" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/divider_subtle"
+                    android:layout_marginStart="60dp"
+                    android:layout_marginEnd="16dp" />
+
+                <!-- Row: Reset Defaults -->
+                <LinearLayout
+                    android:id="@+id/btnResetDefaults"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:background="@drawable/bg_settings_row"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="14dp">
+
+                    <FrameLayout
+                        android:id="@+id/badgeReset"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_marginEnd="12dp">
+
+                        <ImageView
+                            android:id="@+id/ivResetIcon"
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_reset"
+                            android:tint="@color/destructive"
+                            android:contentDescription="@null" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Reset calculator defaults"
+                        android:textSize="14.5sp"
+                        android:fontFamily="@font/jakarta_medium"
+                        android:textColor="@color/destructive" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- SECTION 4: MINIMAL EDITORIAL COLOPHON & BIR DISCLAIMER -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:paddingTop="4dp"
+                android:paddingBottom="12dp">
+
+                <ImageView
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:src="@drawable/ic_brand_vat"
+                    android:layout_marginBottom="10dp"
+                    android:contentDescription="@null" />
+
+                <TextView
+                    android:id="@+id/tvSettingsAppVersion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="VatCal PH · v1.3.0"
+                    android:textSize="14sp"
+                    android:fontFamily="@font/jakarta_semibold"
+                    android:textColor="@color/text_primary" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="KimRosil App Studio"
+                    android:textSize="12.5sp"
+                    android:fontFamily="@font/jakarta_medium"
+                    android:textColor="@color/text_secondary"
+                    android:layout_marginTop="2dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Offline-first · Zero ads · Zero tracking"
+                    android:textSize="11.5sp"
+                    android:fontFamily="@font/jakarta_regular"
+                    android:textColor="@color/text_tertiary"
+                    android:layout_marginTop="3dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Independent utility — not affiliated with the BIR."
+                    android:textSize="11sp"
+                    android:fontFamily="@font/jakarta_regular"
+                    android:textColor="@color/text_tertiary"
+                    android:gravity="center"
+                    android:layout_marginTop="6dp" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

@@ -1,61 +1,107 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Slate & Emerald Editorial Palette (Light Mode) -->
-    <color name="colorPrimary">#059669</color>
-    <color name="colorPrimaryDark">#F8FAFC</color>
-    <color name="colorAccent">#059669</color>
-    <color name="windowBackground">#F8FAFC</color>
+    <!-- Light Mode: Warm Architectural Paper & Soft Matcha Sage -->
+    <color name="bg_primary">#F6F5F1</color>
+    <color name="bg_surface">#FFFFFF</color>
+    <color name="bg_surface_elevated">#EEEDE7</color>
+    <color name="bg_surface_done">#FAF9F6</color>
+    <color name="bg_input">#F6F5F1</color>
 
-    <color name="m3_primary">#059669</color>
-    <color name="m3_on_primary">#FFFFFF</color>
-    <color name="m3_primary_container">#D1FAE5</color>
-    <color name="m3_on_primary_container">#064E3B</color>
+    <color name="primary_accent">#6CC29E</color>
+    <color name="primary_accent_dark">#54AA86</color>
+    <color name="primary_accent_subtle">#E8F6F0</color>
+    <color name="primary_accent_glow">#95DBBC</color>
 
-    <color name="m3_secondary">#475569</color>
-    <color name="m3_on_secondary">#FFFFFF</color>
-    <color name="m3_secondary_container">#E2E8F0</color>
-    <color name="m3_on_secondary_container">#0F172A</color>
+    <!-- 6 Curated Calm Paper Accent Schemes (Light — All WCAG AA/AAA Verified) -->
+    <color name="accent_matcha_fill">#6CC29E</color>
+    <color name="accent_matcha_fill_dark">#54AA86</color>
+    <color name="accent_matcha_on_fill">#18181B</color>
+    <color name="accent_matcha_text">#236B4E</color>
 
-    <color name="m3_tertiary">#0284C7</color>
-    <color name="m3_on_tertiary">#FFFFFF</color>
-    <color name="m3_tertiary_container">#E0F2FE</color>
-    <color name="m3_on_tertiary_container">#0C4A6E</color>
+    <color name="accent_sky_fill">#7BAFE8</color>
+    <color name="accent_sky_fill_dark">#6297D3</color>
+    <color name="accent_sky_on_fill">#18181B</color>
+    <color name="accent_sky_text">#275A9E</color>
 
-    <color name="m3_surface">#F8FAFC</color>
-    <color name="m3_surface_container">#FFFFFF</color>
-    <color name="m3_surface_container_high">#F1F5F9</color>
-    <color name="m3_surface_container_highest">#E2E8F0</color>
+    <color name="accent_lavender_fill">#A994EB</color>
+    <color name="accent_lavender_fill_dark">#8F77DB</color>
+    <color name="accent_lavender_on_fill">#18181B</color>
+    <color name="accent_lavender_text">#563FA3</color>
 
-    <color name="m3_on_surface">#0F172A</color>
-    <color name="m3_on_surface_variant">#475569</color>
-    <color name="m3_outline">#CBD5E1</color>
-    <color name="m3_outline_variant">#E2E8F0</color>
+    <color name="accent_blush_fill">#E892A8</color>
+    <color name="accent_blush_fill_dark">#D4768E</color>
+    <color name="accent_blush_on_fill">#18181B</color>
+    <color name="accent_blush_text">#9E344E</color>
 
-    <color name="m3_success">#059669</color>
-    <color name="m3_on_success">#FFFFFF</color>
-    <color name="m3_error">#DC2626</color>
-    <color name="m3_on_error">#FFFFFF</color>
+    <color name="accent_honey_fill">#EBB85E</color>
+    <color name="accent_honey_fill_dark">#D6A043</color>
+    <color name="accent_honey_on_fill">#18181B</color>
+    <color name="accent_honey_text">#8A500D</color>
 
-    <!-- Runtime theme tokens (light defaults) -->
-    <color name="bg_main">#F8FAFC</color>
-    <color name="bg_card">#FFFFFF</color>
-    <color name="bg_card_inner">#F1F5F9</color>
-    <color name="stroke_card">#E2E8F0</color>
+    <color name="accent_graphite_fill">#27272A</color>
+    <color name="accent_graphite_fill_dark">#18181B</color>
+    <color name="accent_graphite_on_fill">#FFFFFF</color>
+    <color name="accent_graphite_text">#27272A</color>
 
-    <color name="text_high">#0F172A</color>
-    <color name="text_mid">#475569</color>
-    <color name="text_muted">#94A3B8</color>
+    <!-- Ink Typography (All WCAG 2.1 AA Verified >= 4.5:1) -->
+    <color name="text_primary">#18181B</color>
+    <color name="text_secondary">#52525B</color>
+    <color name="text_tertiary">#686870</color>
+    <color name="text_on_accent">#18181B</color>
 
-    <color name="accent_gold">#D97706</color>
-    <color name="accent_cyan">#0284C7</color>
-    <color name="accent_emerald">#059669</color>
-    <color name="accent_orange">#D97706</color>
+    <!-- Whisper-Quiet Structural Hairlines -->
+    <color name="border_hairline">#E5E3DC</color>
+    <color name="border_strong">#D4D1C7</color>
+    <color name="border_accent">#6CC29E</color>
+    <color name="divider_subtle">#ECEAE3</color>
 
-    <!-- Legacy compatibility aliases -->
-    <color name="cardBackground">#FFFFFF</color>
-    <color name="cardStroke">#E2E8F0</color>
-    <color name="textPrimary">#0F172A</color>
-    <color name="textSecondary">#475569</color>
-    <color name="btnColor">#059669</color>
-    <color name="btnTextColor">#FFFFFF</color>
+    <!-- Subtle Semantic Tints -->
+    <color name="reminder_chip_bg">#1C6CC29E</color>
+    <color name="reminder_chip_stroke">#406CC29E</color>
+    <color name="destructive">#B03E54</color>
+    <color name="destructive_subtle">#FCE7EC</color>
+
+    <!-- Habit Scoring & Telemetry -->
+    <color name="metric_strength">#236B4E</color>
+    <color name="metric_streak">#A66316</color>
+    <color name="metric_completions">#2F66AE</color>
+    <color name="progress_track">#E5E3DC</color>
+
+    <!-- Heatmap Intensity Levels -->
+    <color name="heatmap_0">#ECEAE3</color>
+    <color name="heatmap_1">#C9EBDC</color>
+    <color name="heatmap_2">#96D7BC</color>
+    <color name="heatmap_3">#6CC29E</color>
+
+    <!-- Cloud Sync Status -->
+    <color name="sync_online">#6CC29E</color>
+    <color name="sync_offline">#8A8A93</color>
+    <color name="sync_pending">#EBB85E</color>
+
+    <!-- Legacy Category Tokens (Maintained for Compatibility) -->
+    <color name="cat_mind">#634AB3</color>
+    <color name="cat_body">#B03E54</color>
+    <color name="cat_craft">#24767A</color>
+    <color name="cat_health">#2A7A5A</color>
+    <color name="cat_focus">#A66316</color>
+
+    <!-- Studio Compatibility Aliases (m3_* -> Template Tokens) -->
+    <color name="m3_primary">@color/primary_accent</color>
+    <color name="m3_on_primary">@color/text_on_accent</color>
+    <color name="m3_primary_container">@color/primary_accent_subtle</color>
+    <color name="m3_on_primary_container">@color/text_primary</color>
+    <color name="m3_secondary">@color/text_secondary</color>
+    <color name="m3_on_secondary">@color/bg_surface</color>
+    <color name="m3_secondary_container">@color/bg_surface_elevated</color>
+    <color name="m3_on_secondary_container">@color/text_primary</color>
+    <color name="m3_surface">@color/bg_primary</color>
+    <color name="m3_surface_container">@color/bg_surface</color>
+    <color name="m3_surface_container_high">@color/bg_surface_elevated</color>
+    <color name="m3_surface_container_highest">@color/bg_surface_elevated</color>
+    <color name="m3_on_surface">@color/text_primary</color>
+    <color name="m3_on_surface_variant">@color/text_secondary</color>
+    <color name="m3_outline">@color/border_strong</color>
+    <color name="m3_outline_variant">@color/border_hairline</color>
+    <color name="m3_success">@color/metric_strength</color>
+    <color name="m3_error">@color/destructive</color>
 </resources>

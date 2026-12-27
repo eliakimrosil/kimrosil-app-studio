@@ -1,2 +1,2 @@
-Release v1.2.10 - VatCal PH
-Remove BIR link and keep clean minimal About card with storefront link
+Release v1.3.0 - VatCal PH
+Calm Paper redesign: Plus Jakarta Sans typography, warm Light & Dark themes, 6 selectable accent color schemes (Matcha, Sky, Lavender, Blush, Honey, Graphite), tactile numpad, and full-screen Settings

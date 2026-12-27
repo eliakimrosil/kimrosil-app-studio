@@ -5,12 +5,12 @@
     <string name="enter_amount">Amount (₱)</string>
     <string name="inclusive_label">VAT Inclusive</string>
     <string name="exclusive_label">VAT Exclusive</string>
-    <string name="senior_pwd_label" formatted="false">Senior / PWD (20% Off + VAT Exempt)</string>
-    <string name="wht_label">Creditable Withholding (EWT)</string>
+    <string name="senior_pwd_label" formatted="false">Senior / PWD 20%</string>
+    <string name="wht_label">Withholding (EWT)</string>
     <string name="vatable_sales">Vatable Sales (Net)</string>
     <string name="vat_amount">12% Output VAT</string>
-    <string name="discount_amount" formatted="false">Less: Senior/PWD 20%</string>
-    <string name="total_amount">Total Amount Payable</string>
-    <string name="clear">⌫ Clear</string>
-    <string name="copy">⎘ Copy Invoice</string>
+    <string name="discount_amount" formatted="false">Less: Senior / PWD 20%</string>
+    <string name="total_amount">Total Payable</string>
+    <string name="clear">Clear</string>
+    <string name="copy">Copy Invoice</string>
 </resources>

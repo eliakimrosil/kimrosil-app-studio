@@ -4,26 +4,26 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="horizontal"
-    android:background="@color/bg_main"
-    android:padding="12dp">
+    android:background="@color/bg_primary"
+    android:fitsSystemWindows="true"
+    android:padding="14dp">
 
-    <!-- ── Left Pane: Input + Numpad ── -->
+    <!-- Left Pane: Amount + Numpad -->
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="match_parent"
         android:layout_weight="1"
         android:orientation="vertical"
-        android:layout_marginEnd="8dp">
+        android:layout_marginEnd="10dp">
 
-        <!-- Input Box -->
         <LinearLayout
             android:id="@+id/card_amount"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:background="@drawable/card_background"
-            android:padding="8dp"
-            android:layout_marginBottom="6dp">
+            android:background="@drawable/card_surface"
+            android:padding="10dp"
+            android:layout_marginBottom="8dp">
 
             <LinearLayout
                 android:id="@+id/ll_input_box"
@@ -32,44 +32,38 @@
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
                 android:background="@drawable/edittext_bg"
-                android:paddingStart="10dp"
-                android:paddingEnd="10dp">
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp">
 
                 <TextView
                     android:id="@+id/tv_peso_symbol"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="₱"
-                    android:textColor="@color/accent_emerald"
+                    android:textColor="?attr/colorAccentText"
                     android:textSize="22sp"
-                    android:textStyle="bold" />
+                    android:fontFamily="@font/jakarta_bold" />
 
                 <EditText
                     android:id="@+id/et_amount"
                     android:layout_width="0dp"
-                    android:layout_height="42dp"
+                    android:layout_height="44dp"
                     android:layout_weight="1"
                     android:background="@null"
                     android:hint="0.00"
-                    android:textColorHint="@color/text_muted"
-                    android:textColor="@color/text_high"
-                    android:textSize="22sp"
-                    android:textStyle="bold"
+                    android:textColorHint="@color/text_tertiary"
+                    android:textColor="@color/text_primary"
+                    android:textSize="23sp"
+                    android:fontFamily="@font/jakarta_bold"
+                    android:fontFeatureSettings="tnum"
                     android:inputType="text"
                     android:digits="0123456789.+-*/ "
                     android:paddingStart="6dp"
                     android:paddingEnd="6dp"
                     android:singleLine="true" />
             </LinearLayout>
-
-            <TextView
-                android:id="@+id/tv_amount_label"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:visibility="gone" />
         </LinearLayout>
 
-        <!-- In-App Numpad Grid -->
         <LinearLayout
             android:id="@+id/layout_numpad"
             android:layout_width="match_parent"
@@ -77,236 +71,71 @@
             android:layout_weight="1"
             android:orientation="vertical">
 
-            <!-- Row 1: 7, 8, 9, ⌫ -->
+            <!-- Row 1 -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="1"
                 android:orientation="horizontal"
-                android:layout_marginBottom="4dp">
+                android:layout_marginBottom="5dp">
 
-                <Button
-                    android:id="@+id/btn_key_7"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:text="7"
-                    android:textColor="@color/text_high"
-                    android:background="@drawable/key_numpad"
-                    android:textSize="17sp"
-                    android:textStyle="bold"
-                    android:layout_marginEnd="4dp" />
-
-                <Button
-                    android:id="@+id/btn_key_8"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:text="8"
-                    android:textColor="@color/text_high"
-                    android:background="@drawable/key_numpad"
-                    android:textSize="17sp"
-                    android:textStyle="bold"
-                    android:layout_marginEnd="4dp" />
-
-                <Button
-                    android:id="@+id/btn_key_9"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:text="9"
-                    android:textColor="@color/text_high"
-                    android:background="@drawable/key_numpad"
-                    android:textSize="17sp"
-                    android:textStyle="bold"
-                    android:layout_marginEnd="4dp" />
-
-                <Button
-                    android:id="@+id/btn_key_del"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:text="⌫"
-                    android:textColor="@color/text_mid"
-                    android:background="@drawable/key_numpad_op"
-                    android:textSize="17sp" />
+                <Button android:id="@+id/btn_key_7" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="7" android:textColor="@color/text_primary" android:background="@drawable/key_numpad" android:fontFamily="@font/jakarta_semibold" android:fontFeatureSettings="tnum" android:textSize="17sp" android:layout_marginEnd="5dp" />
+                <Button android:id="@+id/btn_key_8" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="8" android:textColor="@color/text_primary" android:background="@drawable/key_numpad" android:fontFamily="@font/jakarta_semibold" android:fontFeatureSettings="tnum" android:textSize="17sp" android:layout_marginEnd="5dp" />
+                <Button android:id="@+id/btn_key_9" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="9" android:textColor="@color/text_primary" android:background="@drawable/key_numpad" android:fontFamily="@font/jakarta_semibold" android:fontFeatureSettings="tnum" android:textSize="17sp" android:layout_marginEnd="5dp" />
+                <FrameLayout android:id="@+id/btn_key_del" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:clickable="true" android:focusable="true" android:background="@drawable/key_numpad_op" android:contentDescription="Backspace">
+                    <ImageView android:layout_width="19dp" android:layout_height="19dp" android:layout_gravity="center" android:src="@drawable/ic_backspace" android:tint="@color/text_secondary" android:contentDescription="@null" />
+                </FrameLayout>
             </LinearLayout>
 
-            <!-- Row 2: 4, 5, 6, + -->
+            <!-- Row 2 -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="1"
                 android:orientation="horizontal"
-                android:layout_marginBottom="4dp">
+                android:layout_marginBottom="5dp">
 
-                <Button
-                    android:id="@+id/btn_key_4"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:text="4"
-                    android:textColor="@color/text_high"
-                    android:background="@drawable/key_numpad"
-                    android:textSize="17sp"
-                    android:textStyle="bold"
-                    android:layout_marginEnd="4dp" />
-
-                <Button
-                    android:id="@+id/btn_key_5"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:text="5"
-                    android:textColor="@color/text_high"
-                    android:background="@drawable/key_numpad"
-                    android:textSize="17sp"
-                    android:textStyle="bold"
-                    android:layout_marginEnd="4dp" />
-
-                <Button
-                    android:id="@+id/btn_key_6"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:text="6"
-                    android:textColor="@color/text_high"
-                    android:background="@drawable/key_numpad"
-                    android:textSize="17sp"
-                    android:textStyle="bold"
-                    android:layout_marginEnd="4dp" />
-
-                <Button
-                    android:id="@+id/btn_key_plus"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:text="+"
-                    android:textColor="@color/accent_emerald"
-                    android:background="@drawable/key_numpad_op"
-                    android:textSize="19sp"
-                    android:textStyle="bold" />
+                <Button android:id="@+id/btn_key_4" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="4" android:textColor="@color/text_primary" android:background="@drawable/key_numpad" android:fontFamily="@font/jakarta_semibold" android:fontFeatureSettings="tnum" android:textSize="17sp" android:layout_marginEnd="5dp" />
+                <Button android:id="@+id/btn_key_5" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="5" android:textColor="@color/text_primary" android:background="@drawable/key_numpad" android:fontFamily="@font/jakarta_semibold" android:fontFeatureSettings="tnum" android:textSize="17sp" android:layout_marginEnd="5dp" />
+                <Button android:id="@+id/btn_key_6" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="6" android:textColor="@color/text_primary" android:background="@drawable/key_numpad" android:fontFamily="@font/jakarta_semibold" android:fontFeatureSettings="tnum" android:textSize="17sp" android:layout_marginEnd="5dp" />
+                <Button android:id="@+id/btn_key_plus" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="+" android:textColor="?attr/colorAccentText" android:background="@drawable/key_numpad_op" android:fontFamily="@font/jakarta_bold" android:textSize="20sp" />
             </LinearLayout>
 
-            <!-- Row 3: 1, 2, 3, − -->
+            <!-- Row 3 -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="1"
                 android:orientation="horizontal"
-                android:layout_marginBottom="4dp">
+                android:layout_marginBottom="5dp">
 
-                <Button
-                    android:id="@+id/btn_key_1"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:text="1"
-                    android:textColor="@color/text_high"
-                    android:background="@drawable/key_numpad"
-                    android:textSize="17sp"
-                    android:textStyle="bold"
-                    android:layout_marginEnd="4dp" />
-
-                <Button
-                    android:id="@+id/btn_key_2"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:text="2"
-                    android:textColor="@color/text_high"
-                    android:background="@drawable/key_numpad"
-                    android:textSize="17sp"
-                    android:textStyle="bold"
-                    android:layout_marginEnd="4dp" />
-
-                <Button
-                    android:id="@+id/btn_key_3"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:text="3"
-                    android:textColor="@color/text_high"
-                    android:background="@drawable/key_numpad"
-                    android:textSize="17sp"
-                    android:textStyle="bold"
-                    android:layout_marginEnd="4dp" />
-
-                <Button
-                    android:id="@+id/btn_key_minus"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:text="−"
-                    android:textColor="@color/accent_emerald"
-                    android:background="@drawable/key_numpad_op"
-                    android:textSize="19sp"
-                    android:textStyle="bold" />
+                <Button android:id="@+id/btn_key_1" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="1" android:textColor="@color/text_primary" android:background="@drawable/key_numpad" android:fontFamily="@font/jakarta_semibold" android:fontFeatureSettings="tnum" android:textSize="17sp" android:layout_marginEnd="5dp" />
+                <Button android:id="@+id/btn_key_2" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="2" android:textColor="@color/text_primary" android:background="@drawable/key_numpad" android:fontFamily="@font/jakarta_semibold" android:fontFeatureSettings="tnum" android:textSize="17sp" android:layout_marginEnd="5dp" />
+                <Button android:id="@+id/btn_key_3" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="3" android:textColor="@color/text_primary" android:background="@drawable/key_numpad" android:fontFamily="@font/jakarta_semibold" android:fontFeatureSettings="tnum" android:textSize="17sp" android:layout_marginEnd="5dp" />
+                <Button android:id="@+id/btn_key_minus" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="−" android:textColor="?attr/colorAccentText" android:background="@drawable/key_numpad_op" android:fontFamily="@font/jakarta_bold" android:textSize="20sp" />
             </LinearLayout>
 
-            <!-- Row 4: C, 0, 00, . -->
+            <!-- Row 4 -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="1"
                 android:orientation="horizontal">
 
-                <Button
-                    android:id="@+id/btn_key_c"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:text="C"
-                    android:textColor="@color/m3_error"
-                    android:background="@drawable/key_numpad_op"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:layout_marginEnd="4dp" />
-
-                <Button
-                    android:id="@+id/btn_key_0"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:text="0"
-                    android:textColor="@color/text_high"
-                    android:background="@drawable/key_numpad"
-                    android:textSize="17sp"
-                    android:textStyle="bold"
-                    android:layout_marginEnd="4dp" />
-
-                <Button
-                    android:id="@+id/btn_key_00"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:text="00"
-                    android:textColor="@color/text_high"
-                    android:background="@drawable/key_numpad"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:layout_marginEnd="4dp" />
-
-                <Button
-                    android:id="@+id/btn_key_dot"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:text="."
-                    android:textColor="@color/text_high"
-                    android:background="@drawable/key_numpad"
-                    android:textSize="19sp"
-                    android:textStyle="bold" />
+                <Button android:id="@+id/btn_key_c" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="C" android:textColor="@color/destructive" android:background="@drawable/key_numpad_op" android:fontFamily="@font/jakarta_bold" android:textSize="16sp" android:layout_marginEnd="5dp" />
+                <Button android:id="@+id/btn_key_0" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="0" android:textColor="@color/text_primary" android:background="@drawable/key_numpad" android:fontFamily="@font/jakarta_semibold" android:fontFeatureSettings="tnum" android:textSize="17sp" android:layout_marginEnd="5dp" />
+                <Button android:id="@+id/btn_key_00" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="00" android:textColor="@color/text_primary" android:background="@drawable/key_numpad" android:fontFamily="@font/jakarta_semibold" android:fontFeatureSettings="tnum" android:textSize="16sp" android:layout_marginEnd="5dp" />
+                <Button android:id="@+id/btn_key_dot" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="." android:textColor="@color/text_primary" android:background="@drawable/key_numpad" android:fontFamily="@font/jakarta_bold" android:textSize="19sp" />
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>
 
-    <!-- ── Right Pane: Ledger & Controls ── -->
+    <!-- Right Pane: Header, Mode, Breakdown & Copy -->
     <ScrollView
         android:layout_width="0dp"
         android:layout_height="match_parent"
         android:layout_weight="1"
-        android:layout_marginStart="8dp"
+        android:layout_marginStart="6dp"
         android:scrollbars="none">
 
         <LinearLayout
@@ -320,7 +149,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
-                android:paddingBottom="6dp">
+                android:paddingBottom="8dp">
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -332,415 +161,191 @@
                         android:id="@+id/tv_app_title"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="VatCal PH"
-                        android:textColor="@color/accent_emerald"
-                        android:textSize="18sp"
-                        android:textStyle="bold" />
+                        android:text="@string/app_name"
+                        android:textColor="@color/text_primary"
+                        android:textSize="20sp"
+                        android:fontFamily="@font/jakarta_bold"
+                        android:letterSpacing="-0.02"
+                        android:singleLine="true" />
 
                     <TextView
                         android:id="@+id/tv_app_subtitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/vat_title"
-                        android:textColor="@color/text_mid"
-                        android:textSize="10sp" />
+                        android:textColor="@color/text_secondary"
+                        android:textSize="11.5sp"
+                        android:fontFamily="@font/jakarta_medium"
+                        android:singleLine="true" />
                 </LinearLayout>
 
-                <Button
-                    android:id="@+id/btn_theme"
-                    android:layout_width="wrap_content"
-                    android:layout_height="30dp"
-                    android:text="☀ Light"
-                    android:textColor="@color/accent_emerald"
-                    android:background="@drawable/chip_btn"
-                    android:paddingStart="8dp"
-                    android:paddingEnd="8dp"
-                    android:textSize="10sp"
-                    android:textStyle="bold" />
-
-                <Button
+                <FrameLayout
                     android:id="@+id/btn_settings"
-                    android:layout_width="wrap_content"
-                    android:layout_height="30dp"
-                    android:layout_marginStart="6dp"
-                    android:text="⚙ Settings"
-                    android:contentDescription="Settings"
-                    android:textColor="@color/accent_emerald"
-                    android:background="@drawable/chip_btn"
-                    android:paddingStart="8dp"
-                    android:paddingEnd="8dp"
-                    android:textSize="10sp"
-                    android:textStyle="bold" />
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:contentDescription="Settings">
+
+                    <FrameLayout
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/btn_icon">
+
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_settings"
+                            android:tint="@color/text_primary"
+                            android:contentDescription="@null" />
+                    </FrameLayout>
+                </FrameLayout>
             </LinearLayout>
 
-            <!-- Mode & Adjustments -->
+            <!-- Mode & Tax Card -->
             <LinearLayout
                 android:id="@+id/card_mode"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:background="@drawable/card_background"
-                android:padding="8dp"
-                android:layout_marginBottom="6dp">
+                android:background="@drawable/card_surface"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:layout_marginBottom="8dp">
 
-                <RadioGroup
-                    android:id="@+id/rg_vat_mode"
+                <FrameLayout
                     android:layout_width="match_parent"
-                    android:layout_height="32dp"
-                    android:orientation="horizontal">
+                    android:layout_height="48dp">
 
-                    <RadioButton
-                        android:id="@+id/rb_inclusive"
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:checked="true"
-                        android:text="@string/inclusive_label"
-                        android:textColor="@color/text_high"
-                        android:textSize="11sp" />
-
-                    <RadioButton
-                        android:id="@+id/rb_exclusive"
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:text="@string/exclusive_label"
-                        android:textColor="@color/text_high"
-                        android:textSize="11sp" />
-                </RadioGroup>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:layout_marginTop="4dp">
-
-                    <Switch
-                        android:id="@+id/sw_senior_pwd"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Senior 20%"
-                        android:textColor="@color/text_high"
-                        android:textSize="11sp" />
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="36dp"
+                        android:layout_gravity="center_vertical"
+                        android:background="@drawable/bg_segmented_container" />
 
                     <LinearLayout
-                        android:id="@+id/ll_vat_rate_row"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal">
-
-                        <Button
-                            android:id="@+id/chip_vat_12"
-                            android:layout_width="wrap_content"
-                            android:layout_height="26dp"
-                            android:text="12% Std"
-                            android:background="@drawable/chip_btn"
-                            android:textSize="9sp"
-                            android:paddingStart="6dp"
-                            android:paddingEnd="6dp"
-                            android:layout_marginEnd="3dp" />
-
-                        <Button
-                            android:id="@+id/chip_vat_0"
-                            android:layout_width="wrap_content"
-                            android:layout_height="26dp"
-                            android:text="0% Exempt"
-                            android:background="@drawable/chip_btn"
-                            android:textSize="9sp"
-                            android:paddingStart="6dp"
-                            android:paddingEnd="6dp" />
-                    </LinearLayout>
-                </LinearLayout>
-
-                <View
-                    android:id="@+id/divider_mode"
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="@color/stroke_card"
-                    android:layout_marginTop="4dp"
-                    android:layout_marginBottom="4dp" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical">
-
-                    <Switch
-                        android:id="@+id/sw_wht"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="EWT"
-                        android:textColor="@color/text_high"
-                        android:textSize="11sp" />
-
-                    <LinearLayout
-                        android:id="@+id/ll_wht_rate_row"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
                         android:orientation="horizontal"
-                        android:visibility="gone">
+                        android:paddingStart="3dp"
+                        android:paddingEnd="3dp">
 
-                        <Button
-                            android:id="@+id/chip_wht_none"
-                            android:layout_width="28dp"
-                            android:layout_height="26dp"
-                            android:text="0"
-                            android:background="@drawable/chip_btn"
-                            android:textSize="9sp"
-                            android:layout_marginEnd="2dp" />
-
-                        <Button
-                            android:id="@+id/chip_wht_1"
-                            android:layout_width="32dp"
-                            android:layout_height="26dp"
-                            android:text="1%"
-                            android:background="@drawable/chip_btn"
-                            android:textSize="9sp"
-                            android:layout_marginEnd="2dp" />
-
-                        <Button
-                            android:id="@+id/chip_wht_2"
-                            android:layout_width="32dp"
-                            android:layout_height="26dp"
-                            android:text="2%"
-                            android:background="@drawable/chip_btn"
-                            android:textSize="9sp"
-                            android:layout_marginEnd="2dp" />
-
-                        <Button
-                            android:id="@+id/chip_wht_5"
-                            android:layout_width="32dp"
-                            android:layout_height="26dp"
-                            android:text="5%"
-                            android:background="@drawable/chip_btn"
-                            android:textSize="9sp" />
+                        <FrameLayout android:id="@+id/btn_mode_inclusive" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:clickable="true" android:focusable="true">
+                            <TextView android:id="@+id/tv_mode_inclusive" android:layout_width="match_parent" android:layout_height="30dp" android:layout_gravity="center" android:gravity="center" android:text="@string/inclusive_label" android:textSize="12sp" android:fontFamily="@font/jakarta_semibold" android:textColor="?attr/colorAccentOnFill" android:background="@drawable/bg_segmented_active" />
+                        </FrameLayout>
+                        <FrameLayout android:id="@+id/btn_mode_exclusive" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="2dp" android:clickable="true" android:focusable="true">
+                            <TextView android:id="@+id/tv_mode_exclusive" android:layout_width="match_parent" android:layout_height="30dp" android:layout_gravity="center" android:gravity="center" android:text="@string/exclusive_label" android:textSize="12sp" android:fontFamily="@font/jakarta_medium" android:textColor="@color/text_secondary" android:background="@drawable/bg_segmented_inactive" />
+                        </FrameLayout>
                     </LinearLayout>
+                </FrameLayout>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/senior_pwd_label" android:textColor="@color/text_primary" android:textSize="12.5sp" android:fontFamily="@font/jakarta_medium" />
+                    <Switch android:id="@+id/sw_senior_pwd" android:layout_width="wrap_content" android:layout_height="48dp" android:layout_marginEnd="8dp" />
+                    <FrameLayout android:id="@+id/ll_vat_rate_row" android:layout_width="106dp" android:layout_height="48dp">
+                        <View android:layout_width="match_parent" android:layout_height="34dp" android:layout_gravity="center_vertical" android:background="@drawable/bg_segmented_container" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:paddingStart="3dp" android:paddingEnd="3dp">
+                            <FrameLayout android:id="@+id/chip_vat_12" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:clickable="true" android:focusable="true">
+                                <TextView android:id="@+id/tv_vat_12" android:layout_width="match_parent" android:layout_height="28dp" android:layout_gravity="center" android:gravity="center" android:text="12%" android:textSize="11.5sp" android:fontFamily="@font/jakarta_semibold" android:textColor="?attr/colorAccentOnFill" android:background="@drawable/bg_segmented_active" />
+                            </FrameLayout>
+                            <FrameLayout android:id="@+id/chip_vat_0" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="2dp" android:clickable="true" android:focusable="true">
+                                <TextView android:id="@+id/tv_vat_0" android:layout_width="match_parent" android:layout_height="28dp" android:layout_gravity="center" android:gravity="center" android:text="0%" android:textSize="11.5sp" android:fontFamily="@font/jakarta_medium" android:textColor="@color/text_secondary" android:background="@drawable/bg_segmented_inactive" />
+                            </FrameLayout>
+                        </LinearLayout>
+                    </FrameLayout>
                 </LinearLayout>
 
-                <!-- Hidden stubs -->
-                <TextView android:id="@+id/tv_mode_label" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
-                <LinearLayout android:id="@+id/card_wht" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone">
-                    <TextView android:id="@+id/tv_wht_label" android:layout_width="0dp" android:layout_height="0dp" />
-                    <View android:id="@+id/divider_wht" android:layout_width="0dp" android:layout_height="0dp" />
+                <View android:id="@+id/divider_mode" android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/divider_subtle" android:layout_marginTop="2dp" android:layout_marginBottom="2dp" />
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/wht_label" android:textColor="@color/text_primary" android:textSize="12.5sp" android:fontFamily="@font/jakarta_medium" />
+                    <Switch android:id="@+id/sw_wht" android:layout_width="wrap_content" android:layout_height="48dp" />
                 </LinearLayout>
+
+                <FrameLayout android:id="@+id/ll_wht_rate_row" android:layout_width="match_parent" android:layout_height="48dp" android:visibility="gone">
+                    <View android:layout_width="match_parent" android:layout_height="34dp" android:layout_gravity="center_vertical" android:background="@drawable/bg_segmented_container" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:paddingStart="3dp" android:paddingEnd="3dp">
+                        <FrameLayout android:id="@+id/chip_wht_none" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:clickable="true" android:focusable="true">
+                            <TextView android:id="@+id/tv_wht_none" android:layout_width="match_parent" android:layout_height="28dp" android:layout_gravity="center" android:gravity="center" android:text="0%" android:textSize="11sp" android:fontFamily="@font/jakarta_medium" android:textColor="@color/text_secondary" android:background="@drawable/bg_segmented_inactive" />
+                        </FrameLayout>
+                        <FrameLayout android:id="@+id/chip_wht_1" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="2dp" android:clickable="true" android:focusable="true">
+                            <TextView android:id="@+id/tv_wht_1" android:layout_width="match_parent" android:layout_height="28dp" android:layout_gravity="center" android:gravity="center" android:text="1%" android:textSize="11sp" android:fontFamily="@font/jakarta_medium" android:textColor="@color/text_secondary" android:background="@drawable/bg_segmented_inactive" />
+                        </FrameLayout>
+                        <FrameLayout android:id="@+id/chip_wht_2" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="2dp" android:clickable="true" android:focusable="true">
+                            <TextView android:id="@+id/tv_wht_2" android:layout_width="match_parent" android:layout_height="28dp" android:layout_gravity="center" android:gravity="center" android:text="2%" android:textSize="11sp" android:fontFamily="@font/jakarta_medium" android:textColor="@color/text_secondary" android:background="@drawable/bg_segmented_inactive" />
+                        </FrameLayout>
+                        <FrameLayout android:id="@+id/chip_wht_5" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="2dp" android:clickable="true" android:focusable="true">
+                            <TextView android:id="@+id/tv_wht_5" android:layout_width="match_parent" android:layout_height="28dp" android:layout_gravity="center" android:gravity="center" android:text="5%" android:textSize="11sp" android:fontFamily="@font/jakarta_medium" android:textColor="@color/text_secondary" android:background="@drawable/bg_segmented_inactive" />
+                        </FrameLayout>
+                    </LinearLayout>
+                </FrameLayout>
             </LinearLayout>
 
-            <!-- Ledger Breakdown -->
+            <!-- Breakdown Card -->
             <LinearLayout
                 android:id="@+id/card_breakdown"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:background="@drawable/card_background"
-                android:padding="10dp"
-                android:layout_marginBottom="6dp">
+                android:background="@drawable/card_surface"
+                android:padding="12dp"
+                android:layout_marginBottom="8dp">
 
-                <TextView
-                    android:id="@+id/tv_breakdown_label"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="INVOICE LEDGER"
-                    android:textColor="@color/text_muted"
-                    android:textSize="9sp"
-                    android:textStyle="bold"
-                    android:letterSpacing="0.05"
-                    android:paddingBottom="4dp" />
+                <TextView android:id="@+id/tv_breakdown_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Invoice breakdown" android:textColor="@color/text_secondary" android:textSize="12sp" android:fontFamily="@font/jakarta_semibold" android:paddingBottom="6dp" />
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:paddingBottom="4dp">
-
-                    <TextView
-                        android:id="@+id/tv_vatable_label"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/vatable_sales"
-                        android:textColor="@color/text_mid"
-                        android:textSize="11sp" />
-
-                    <TextView
-                        android:id="@+id/tv_vatable_val"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="₱0.00"
-                        android:textColor="@color/text_high"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingBottom="4dp">
+                    <TextView android:id="@+id/tv_vatable_label" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/vatable_sales" android:textColor="@color/text_secondary" android:textSize="12sp" android:fontFamily="@font/jakarta_medium" />
+                    <TextView android:id="@+id/tv_vatable_val" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="₱0.00" android:textColor="@color/text_primary" android:textSize="13sp" android:fontFamily="@font/jakarta_semibold" android:fontFeatureSettings="tnum" />
                 </LinearLayout>
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:paddingBottom="4dp">
-
-                    <TextView
-                        android:id="@+id/tv_vat_label"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/vat_amount"
-                        android:textColor="@color/text_mid"
-                        android:textSize="11sp" />
-
-                    <TextView
-                        android:id="@+id/tv_vat_val"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="₱0.00"
-                        android:textColor="@color/accent_cyan"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingBottom="4dp">
+                    <TextView android:id="@+id/tv_vat_label" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/vat_amount" android:textColor="@color/text_secondary" android:textSize="12sp" android:fontFamily="@font/jakarta_medium" />
+                    <TextView android:id="@+id/tv_vat_val" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="₱0.00" android:textColor="@color/metric_completions" android:textSize="13sp" android:fontFamily="@font/jakarta_semibold" android:fontFeatureSettings="tnum" />
                 </LinearLayout>
 
-                <LinearLayout
-                    android:id="@+id/ll_discount_row"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:visibility="gone"
-                    android:paddingBottom="4dp">
-
-                    <TextView
-                        android:id="@+id/tv_discount_label"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/discount_amount"
-                        android:textColor="@color/accent_gold"
-                        android:textSize="11sp" />
-
-                    <TextView
-                        android:id="@+id/tv_discount_val"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="-₱0.00"
-                        android:textColor="@color/accent_gold"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
+                <LinearLayout android:id="@+id/ll_discount_row" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:visibility="gone" android:paddingBottom="4dp">
+                    <TextView android:id="@+id/tv_discount_label" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/discount_amount" android:textColor="@color/metric_streak" android:textSize="12sp" android:fontFamily="@font/jakarta_medium" />
+                    <TextView android:id="@+id/tv_discount_val" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="-₱0.00" android:textColor="@color/metric_streak" android:textSize="13sp" android:fontFamily="@font/jakarta_semibold" android:fontFeatureSettings="tnum" />
                 </LinearLayout>
 
-                <LinearLayout
-                    android:id="@+id/ll_wht_result_row"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:visibility="gone"
-                    android:paddingBottom="4dp">
-
-                    <TextView
-                        android:id="@+id/tv_wht_amount_label"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Less: EWT"
-                        android:textColor="@color/accent_orange"
-                        android:textSize="11sp" />
-
-                    <TextView
-                        android:id="@+id/tv_wht_amount_val"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="-₱0.00"
-                        android:textColor="@color/accent_orange"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
+                <LinearLayout android:id="@+id/ll_wht_result_row" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:visibility="gone" android:paddingBottom="4dp">
+                    <TextView android:id="@+id/tv_wht_amount_label" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Less: EWT" android:textColor="@color/destructive" android:textSize="12sp" android:fontFamily="@font/jakarta_medium" />
+                    <TextView android:id="@+id/tv_wht_amount_val" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="-₱0.00" android:textColor="@color/destructive" android:textSize="13sp" android:fontFamily="@font/jakarta_semibold" android:fontFeatureSettings="tnum" />
                 </LinearLayout>
 
-                <View
-                    android:id="@+id/divider_breakdown"
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="@color/stroke_card"
-                    android:layout_marginTop="2dp"
-                    android:layout_marginBottom="4dp" />
+                <View android:id="@+id/divider_breakdown" android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/divider_subtle" android:layout_marginTop="4dp" android:layout_marginBottom="6dp" />
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical">
-
-                    <TextView
-                        android:id="@+id/tv_total_label"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/total_amount"
-                        android:textColor="@color/text_high"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tv_total_val"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="₱0.00"
-                        android:textColor="@color/accent_emerald"
-                        android:textSize="20sp"
-                        android:textStyle="bold" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                    <TextView android:id="@+id/tv_total_label" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/total_amount" android:textColor="@color/text_primary" android:textSize="13.5sp" android:fontFamily="@font/jakarta_semibold" />
+                    <TextView android:id="@+id/tv_total_val" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="₱0.00" android:textColor="?attr/colorAccentText" android:textSize="20sp" android:fontFamily="@font/jakarta_bold" android:fontFeatureSettings="tnum" />
                 </LinearLayout>
 
-                <LinearLayout
-                    android:id="@+id/ll_net_after_wht_row"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:visibility="gone"
-                    android:paddingTop="2dp">
-
-                    <TextView
-                        android:id="@+id/tv_net_after_wht_label"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Net Due"
-                        android:textColor="@color/text_mid"
-                        android:textSize="11sp" />
-
-                    <TextView
-                        android:id="@+id/tv_net_after_wht_val"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="₱0.00"
-                        android:textColor="@color/accent_emerald"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
+                <LinearLayout android:id="@+id/ll_net_after_wht_row" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:visibility="gone" android:paddingTop="4dp">
+                    <TextView android:id="@+id/tv_net_after_wht_label" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Net Receivable" android:textColor="@color/text_secondary" android:textSize="12sp" android:fontFamily="@font/jakarta_medium" />
+                    <TextView android:id="@+id/tv_net_after_wht_val" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="₱0.00" android:textColor="@color/text_primary" android:textSize="14sp" android:fontFamily="@font/jakarta_bold" android:fontFeatureSettings="tnum" />
                 </LinearLayout>
 
-                <TextView
-                    android:id="@+id/tv_formula_note"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="Net = Amount ÷ 1.12 | VAT = Net × 12%"
-                    android:textColor="@color/text_muted"
-                    android:textSize="9sp" />
+                <TextView android:id="@+id/tv_formula_note" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Net = Amount ÷ 1.12 · VAT = Gross − Net" android:textColor="@color/text_tertiary" android:textSize="10.5sp" android:fontFamily="@font/jakarta_regular" />
             </LinearLayout>
 
-            <!-- Bottom Actions -->
-            <Button
-                android:id="@+id/btn_clear"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:visibility="gone" />
-
-            <Button
+            <!-- Copy Action -->
+            <LinearLayout
                 android:id="@+id/btn_copy"
                 android:layout_width="match_parent"
-                android:layout_height="40dp"
-                android:text="@string/copy"
-                android:textColor="@color/accent_emerald"
-                android:background="@drawable/btn_action"
-                android:textSize="12sp"
-                android:textStyle="bold" />
+                android:layout_height="48dp"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="@drawable/btn_primary">
+
+                <ImageView android:layout_width="17dp" android:layout_height="17dp" android:src="@drawable/ic_copy" android:tint="?attr/colorAccentOnFill" android:layout_marginEnd="7dp" android:contentDescription="@null" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/copy" android:textSize="13.5sp" android:fontFamily="@font/jakarta_semibold" android:textColor="?attr/colorAccentOnFill" />
+            </LinearLayout>
         </LinearLayout>
     </ScrollView>
 </LinearLayout>
