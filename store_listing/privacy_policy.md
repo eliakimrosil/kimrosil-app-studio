@@ -57,4 +57,4 @@ For questions or support regarding this Privacy Policy:
 - **Developer:** Eliakim Rosil
 - **Studio Portfolio:** KimRosil App Studio (https://apps.kimrosil.com)
 - **App Showcase:** https://apps.kimrosil.com/kim-live-studio/
-- **Support Email:** eliakimrosil@gmail.com
+- **Support Email:** eliakimrosilarts@gmail.com
