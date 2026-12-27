@@ -1,0 +1,737 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/m3_surface">
+
+    <!-- Top Tactical HUD Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:background="@color/m3_surface_container">
+
+        <TextView
+            android:id="@+id/tvAppTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="BeltDeflect"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="@color/m3_on_surface"
+            android:contentDescription="Application title: BeltDeflect" />
+
+        <ImageButton
+            android:id="@+id/btnQuickPresets"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:minWidth="48dp"
+            android:minHeight="48dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_topbar_button"
+            android:src="@drawable/ic_preset"
+            android:contentDescription="Quick Target Overlay" />
+
+        <ImageButton
+            android:id="@+id/btnThemeToggle"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:minWidth="48dp"
+            android:minHeight="48dp"
+            android:background="@drawable/bg_topbar_button"
+            android:src="@drawable/ic_theme"
+            android:contentDescription="Toggle Theme Mode" />
+    </LinearLayout>
+
+    <ScrollView
+        android:id="@+id/mainScrollView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="false"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Hero Diagram Card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/card_m3"
+                android:padding="14dp"
+                android:layout_marginBottom="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="DYNAMIC DRIVE SCHEMATIC (SPAN / 64)"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/m3_on_surface_variant"
+                    android:layout_marginBottom="8dp" />
+
+                <!-- Custom 2D Pulley Drive Schematic -->
+                <com.kimrosil.beltdeflect.BeltDeflectionDiagramView
+                    android:id="@+id/diagramView"
+                    android:layout_width="match_parent"
+                    android:layout_height="160dp" />
+            </LinearLayout>
+
+            <!-- Zero State Checklist Card -->
+            <LinearLayout
+                android:id="@+id/llEmptyState"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/card_m3"
+                android:padding="16dp"
+                android:visibility="gone"
+                android:layout_marginBottom="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="MECHANIC CHECKLIST &amp; SETUP"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/m3_primary"
+                    android:layout_marginBottom="6dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="1. Select Belt Profile (e.g., Classical B or Micro-V PK).\n2. Input center span distance and pulley diameters.\n3. Deflection distance (Span/64), target force, and transverse acoustic resonance will compute instantly."
+                    android:textSize="13sp"
+                    android:textColor="@color/m3_on_surface_variant"
+                    android:lineSpacingExtra="3dp" />
+            </LinearLayout>
+
+            <!-- Active Control Deck -->
+            <LinearLayout
+                android:id="@+id/llActiveState"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/card_m3"
+                android:padding="14dp"
+                android:layout_marginBottom="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="SELECT BELT PROFILE"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/m3_on_surface_variant"
+                    android:layout_marginBottom="8dp" />
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:scrollbars="none"
+                    android:layout_marginBottom="14dp">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/btnProfileA"
+                            android:layout_width="wrap_content"
+                            android:layout_height="48dp"
+                            android:minHeight="48dp"
+                            android:minWidth="104dp"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp"
+                            android:layout_marginEnd="6dp"
+                            android:text="Classic A"
+                            android:textSize="12sp"
+                            android:contentDescription="Select Profile Classic A" />
+
+                        <Button
+                            android:id="@+id/btnProfileB"
+                            android:layout_width="wrap_content"
+                            android:layout_height="48dp"
+                            android:minHeight="48dp"
+                            android:minWidth="104dp"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp"
+                            android:layout_marginEnd="6dp"
+                            android:text="Classic B"
+                            android:textSize="12sp"
+                            android:contentDescription="Select Profile Classic B" />
+
+                        <Button
+                            android:id="@+id/btnProfileC"
+                            android:layout_width="wrap_content"
+                            android:layout_height="48dp"
+                            android:minHeight="48dp"
+                            android:minWidth="104dp"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp"
+                            android:layout_marginEnd="6dp"
+                            android:text="Classic C"
+                            android:textSize="12sp"
+                            android:contentDescription="Select Profile Classic C" />
+
+                        <Button
+                            android:id="@+id/btnProfile3V"
+                            android:layout_width="wrap_content"
+                            android:layout_height="48dp"
+                            android:minHeight="48dp"
+                            android:minWidth="104dp"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp"
+                            android:layout_marginEnd="6dp"
+                            android:text="Wedge 3V"
+                            android:textSize="12sp"
+                            android:contentDescription="Select Profile Wedge 3V" />
+
+                        <Button
+                            android:id="@+id/btnProfile5V"
+                            android:layout_width="wrap_content"
+                            android:layout_height="48dp"
+                            android:minHeight="48dp"
+                            android:minWidth="104dp"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp"
+                            android:layout_marginEnd="6dp"
+                            android:text="Wedge 5V"
+                            android:textSize="12sp"
+                            android:contentDescription="Select Profile Wedge 5V" />
+
+                        <Button
+                            android:id="@+id/btnProfilePK"
+                            android:layout_width="wrap_content"
+                            android:layout_height="48dp"
+                            android:minHeight="48dp"
+                            android:minWidth="104dp"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp"
+                            android:text="Micro-V PK"
+                            android:textSize="12sp"
+                            android:contentDescription="Select Profile Micro-V PK" />
+                    </LinearLayout>
+                </HorizontalScrollView>
+
+                <!-- Center-to-Center Span Input -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="CENTER-TO-CENTER SPAN (MM)"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/m3_on_surface_variant" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginBottom="12dp">
+
+                    <Button
+                        android:id="@+id/btnSpanMinus"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:minWidth="48dp"
+                        android:minHeight="48dp"
+                        android:background="@drawable/btn_stepper"
+                        android:text="-10"
+                        android:textSize="12sp"
+                        android:textColor="@color/m3_on_surface"
+                        android:contentDescription="Decrease span by 10 mm" />
+
+                    <EditText
+                        android:id="@+id/etSpanLength"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:minHeight="48dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/edittext_m3"
+                        android:gravity="center"
+                        android:hint="Span (50 - 3500 mm)"
+                        android:inputType="numberDecimal"
+                        android:imeOptions="actionNext"
+                        android:textColor="@color/m3_on_surface"
+                        android:textSize="16sp"
+                        android:contentDescription="Center to center span distance in millimeters" />
+
+                    <Button
+                        android:id="@+id/btnSpanPlus"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:minWidth="48dp"
+                        android:minHeight="48dp"
+                        android:background="@drawable/btn_stepper"
+                        android:text="+10"
+                        android:textSize="12sp"
+                        android:textColor="@color/m3_on_surface"
+                        android:contentDescription="Increase span by 10 mm" />
+                </LinearLayout>
+
+                <!-- Small Pulley Pitch Diameter -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="SMALL SHEAVE DIAMETER (MM)"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/m3_on_surface_variant" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginBottom="12dp">
+
+                    <Button
+                        android:id="@+id/btnSmallMinus"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:minWidth="48dp"
+                        android:minHeight="48dp"
+                        android:background="@drawable/btn_stepper"
+                        android:text="-5"
+                        android:textSize="12sp"
+                        android:textColor="@color/m3_on_surface"
+                        android:contentDescription="Decrease small sheave diameter by 5 mm" />
+
+                    <EditText
+                        android:id="@+id/etSmallPulley"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:minHeight="48dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/edittext_m3"
+                        android:gravity="center"
+                        android:hint="Small Dia (mm)"
+                        android:inputType="numberDecimal"
+                        android:imeOptions="actionNext"
+                        android:textColor="@color/m3_on_surface"
+                        android:textSize="16sp"
+                        android:contentDescription="Small sheave diameter in millimeters" />
+
+                    <Button
+                        android:id="@+id/btnSmallPlus"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:minWidth="48dp"
+                        android:minHeight="48dp"
+                        android:background="@drawable/btn_stepper"
+                        android:text="+5"
+                        android:textSize="12sp"
+                        android:textColor="@color/m3_on_surface"
+                        android:contentDescription="Increase small sheave diameter by 5 mm" />
+                </LinearLayout>
+
+                <!-- Large Pulley Pitch Diameter -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="LARGE SHEAVE DIAMETER (MM)"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/m3_on_surface_variant" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginBottom="12dp">
+
+                    <Button
+                        android:id="@+id/btnLargeMinus"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:minWidth="48dp"
+                        android:minHeight="48dp"
+                        android:background="@drawable/btn_stepper"
+                        android:text="-5"
+                        android:textSize="12sp"
+                        android:textColor="@color/m3_on_surface"
+                        android:contentDescription="Decrease large sheave diameter by 5 mm" />
+
+                    <EditText
+                        android:id="@+id/etLargePulley"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:minHeight="48dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/edittext_m3"
+                        android:gravity="center"
+                        android:hint="Large Dia (mm)"
+                        android:inputType="numberDecimal"
+                        android:imeOptions="actionDone"
+                        android:textColor="@color/m3_on_surface"
+                        android:textSize="16sp"
+                        android:contentDescription="Large sheave diameter in millimeters" />
+
+                    <Button
+                        android:id="@+id/btnLargePlus"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:minWidth="48dp"
+                        android:minHeight="48dp"
+                        android:background="@drawable/btn_stepper"
+                        android:text="+5"
+                        android:textSize="12sp"
+                        android:textColor="@color/m3_on_surface"
+                        android:contentDescription="Increase large sheave diameter by 5 mm" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnCalculate"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:minHeight="48dp"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/btn_m3_primary"
+                        android:text="RECALCULATE"
+                        android:textColor="@color/m3_on_primary"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:contentDescription="Recalculate belt tension and deflection" />
+
+                    <Button
+                        android:id="@+id/btnResetDefaults"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:minHeight="48dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="6dp"
+                        android:background="@drawable/btn_m3_outlined"
+                        android:text="RESET ISO"
+                        android:textColor="@color/m3_on_surface"
+                        android:textSize="13sp"
+                        android:contentDescription="Reset ISO default specifications" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Result Cards Auxiliary Deck -->
+            <LinearLayout
+                android:id="@+id/llResultCards"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/card_m3"
+                android:padding="14dp"
+                android:layout_marginBottom="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="DEFLECTION &amp; TENSION SPECIFICATION"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/m3_on_surface_variant"
+                    android:layout_marginBottom="12dp" />
+
+                <!-- Two-Column Tabular Grid: Deflection & Wrap Angle -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="12dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="DEFLECTION DISTANCE"
+                            android:textSize="11sp"
+                            android:textColor="@color/m3_on_surface_variant" />
+
+                        <TextView
+                            android:id="@+id/tvDeflectionMm"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="7.03 mm"
+                            android:textSize="20sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/m3_on_surface" />
+
+                        <TextView
+                            android:id="@+id/tvDeflectionIn"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="(Span/64 = 0.277 in)"
+                            android:textSize="12sp"
+                            android:textColor="@color/m3_on_surface_variant" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="match_parent"
+                        android:background="@color/m3_outline_variant"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginEnd="8dp" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="RESONANCE TARGET"
+                            android:textSize="11sp"
+                            android:textColor="@color/m3_on_surface_variant" />
+
+                        <TextView
+                            android:id="@+id/tvTargetResonanceHz"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="52.0 Hz"
+                            android:textSize="20sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/m3_primary" />
+
+                        <TextView
+                            android:id="@+id/tvWrapAngleDeg"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Wrap: 168°"
+                            android:textSize="12sp"
+                            android:textColor="@color/m3_on_surface_variant" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/m3_outline_variant"
+                    android:layout_marginBottom="12dp" />
+
+                <!-- Two-Column Tabular Grid: Force New vs Run-In -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="14dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="NEW BELT FORCE"
+                            android:textSize="11sp"
+                            android:textColor="@color/m3_on_surface_variant" />
+
+                        <TextView
+                            android:id="@+id/tvForceNewN"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="28.0 - 42.0 N"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/m3_on_surface" />
+
+                        <TextView
+                            android:id="@+id/tvForceNewLbf"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="6.3 - 9.4 lbf (New)"
+                            android:textSize="12sp"
+                            android:textColor="@color/m3_on_surface_variant" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="match_parent"
+                        android:background="@color/m3_outline_variant"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginEnd="8dp" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="RUN-IN USED FORCE"
+                            android:textSize="11sp"
+                            android:textColor="@color/m3_on_surface_variant" />
+
+                        <TextView
+                            android:id="@+id/tvForceRunInN"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="21.0 - 32.0 N"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/m3_primary" />
+
+                        <TextView
+                            android:id="@+id/tvForceRunInLbf"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="4.7 - 7.2 lbf (Run-In)"
+                            android:textSize="12sp"
+                            android:textColor="@color/m3_on_surface_variant" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Navigation Action Row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnAcousticMode"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:minHeight="48dp"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/btn_m3_tonal"
+                        android:text="DEDICATED TUNER"
+                        android:textColor="@color/m3_on_surface"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:contentDescription="Open dedicated acoustic pluck tuner" />
+
+                    <Button
+                        android:id="@+id/btnSheaveCatalog"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:minHeight="48dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="6dp"
+                        android:background="@drawable/btn_m3_tonal"
+                        android:text="SHEAVE CATALOG"
+                        android:textColor="@color/m3_on_surface"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:contentDescription="Open standard sheave pitch catalog" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnShareReport"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:minHeight="48dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/btn_m3_outlined"
+                    android:text="EXPORT FIELD REPORT"
+                    android:textColor="@color/m3_on_surface"
+                    android:textSize="13sp"
+                    android:contentDescription="Export field calculation report" />
+            </LinearLayout>
+
+            <!-- Card 4: Dedicated Acoustic Pluck Harmonic Gauge Deck -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/card_m3"
+                android:padding="14dp"
+                android:layout_marginBottom="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="ACOUSTIC PLUCK HARMONIC GAUGE (10 HZ - 400 HZ)"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/m3_on_surface_variant"
+                    android:layout_marginBottom="8dp" />
+
+                <!-- Acoustic Pluck Visual Dial -->
+                <com.kimrosil.beltdeflect.BeltResonanceGaugeView
+                    android:id="@+id/gaugeView"
+                    android:layout_width="match_parent"
+                    android:layout_height="170dp" />
+
+                <!-- Dominant Hz Real-time Telemetry Readout -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="6dp">
+
+                    <TextView
+                        android:id="@+id/tvDominantHz"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="-- Hz"
+                        android:textSize="22sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/m3_primary"
+                        android:contentDescription="Live dominant acoustic frequency" />
+
+                    <TextView
+                        android:id="@+id/tvAudioLockBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:paddingTop="3dp"
+                        android:paddingBottom="3dp"
+                        android:text="IDLE"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/m3_on_surface_variant"
+                        android:contentDescription="Audio target lock status" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnToggleAudio"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:minHeight="48dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/btn_m3_primary"
+                    android:text="START ACOUSTIC PLUCK GAUGE"
+                    android:textColor="@color/m3_on_primary"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:contentDescription="Start acoustic pluck frequency capture" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

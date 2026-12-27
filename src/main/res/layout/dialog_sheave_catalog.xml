@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/card_m3"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="STANDARD SHEAVE PITCH CATALOG"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:textColor="@color/m3_primary"
+        android:layout_marginBottom="12dp" />
+
+    <ListView
+        android:id="@+id/lvSheaves"
+        android:layout_width="match_parent"
+        android:layout_height="280dp"
+        android:divider="@color/m3_outline_variant"
+        android:dividerHeight="1dp"
+        android:layout_marginBottom="12dp" />
+
+    <Button
+        android:id="@+id/btnCloseCatalog"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:minHeight="48dp"
+        android:background="@drawable/btn_m3_outlined"
+        android:text="CLOSE"
+        android:textColor="@color/m3_on_surface"
+        android:textSize="13sp"
+        android:contentDescription="Close catalog dialog" />
+</LinearLayout>

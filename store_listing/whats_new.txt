@@ -1,0 +1,1 @@
+Initial release of BeltDeflect v1.0.0 featuring Material 3 design and offline privacy.

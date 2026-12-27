@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/m3_surface">
+
+    <!-- Top Tactical Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:background="@color/m3_surface_container">
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:minWidth="48dp"
+            android:minHeight="48dp"
+            android:background="@drawable/bg_topbar_button"
+            android:src="@drawable/ic_arrow_back"
+            android:contentDescription="Return to Hub" />
+
+        <TextView
+            android:id="@+id/tvAcousticTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="12dp"
+            android:text="Acoustic Pluck Tuner"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="@color/m3_on_surface"
+            android:contentDescription="Acoustic Pluck Tuner" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="false"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- High-Contrast HUD Arc Card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/card_m3"
+                android:padding="16dp"
+                android:layout_marginBottom="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="RESONANCE GAUGE (10 HZ - 400 HZ)"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/m3_on_surface_variant"
+                    android:layout_marginBottom="8dp" />
+
+                <com.kimrosil.beltdeflect.BeltResonanceGaugeView
+                    android:id="@+id/gaugeView"
+                    android:layout_width="match_parent"
+                    android:layout_height="220dp" />
+
+                <TextView
+                    android:id="@+id/tvToleranceBadge"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="PLUCK BELT TO MEASURE"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/m3_on_surface_variant"
+                    android:layout_marginTop="8dp" />
+            </LinearLayout>
+
+            <!-- Telemetry Values Two-Column Grid -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:background="@drawable/card_m3"
+                android:padding="16dp"
+                android:layout_marginBottom="16dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="LIVE HARMONIC PEAK"
+                        android:textSize="11sp"
+                        android:textColor="@color/m3_on_surface_variant" />
+
+                    <TextView
+                        android:id="@+id/tvCurrentHz"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="-- Hz"
+                        android:textSize="26sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/m3_primary" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Microphone 44.1kHz FFT"
+                        android:textSize="11sp"
+                        android:textColor="@color/m3_on_surface_variant" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="match_parent"
+                    android:background="@color/m3_outline_variant"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginEnd="10dp" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="TARGET THRESHOLD"
+                        android:textSize="11sp"
+                        android:textColor="@color/m3_on_surface_variant" />
+
+                    <TextView
+                        android:id="@+id/tvTargetHz"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="52.0 Hz"
+                        android:textSize="26sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/m3_on_surface" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Tolerance: ±1.5 Hz"
+                        android:textSize="11sp"
+                        android:textColor="@color/m3_on_surface_variant" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Buttons -->
+            <Button
+                android:id="@+id/btnListenToggle"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:minHeight="48dp"
+                android:background="@drawable/btn_m3_primary"
+                android:text="START LISTENER"
+                android:textColor="@color/m3_on_primary"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:contentDescription="Toggle acoustic audio listener"
+                android:layout_marginBottom="12dp" />
+
+            <Button
+                android:id="@+id/btnLockTarget"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:minHeight="48dp"
+                android:background="@drawable/btn_m3_outlined"
+                android:text="OVERRIDE TARGET TO CURRENT HZ"
+                android:textColor="@color/m3_on_surface"
+                android:textSize="13sp"
+                android:contentDescription="Lock current detected hertz as target" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
