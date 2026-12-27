@@ -1,8 +1,8 @@
-# Privacy Policy for Gluewedge Clamp & Wood Glue
+# Privacy Policy for GlueWedge Clamping Calculator
 
 *Last Updated: October 2026*
 
-This privacy policy applies to the Android mobile application **Gluewedge Clamp & Wood Glue** (the "Application"), developed and published by Eliakim Rosil ("we", "us", or "our") under the KimRosil App Studio developer portfolio (https://apps.kimrosil.com).
+This privacy policy applies to the Android mobile application **GlueWedge Clamping Calculator** (the "Application"), developed and published by Eliakim Rosil ("we", "us", or "our") under the KimRosil App Studio developer portfolio (https://apps.kimrosil.com).
 
 The Application is distributed via the Google Play Store, official APK releases, and https://apps.kimrosil.com/gluewedge/.
 
@@ -13,7 +13,7 @@ The Application is engineered strictly as an offline-first mobile utility.
 - **Zero Personal Information:** We do NOT collect, harvest, store, or transmit personal identity details (such as names, email addresses, phone numbers, contacts, device identifiers, or location data) to any proprietary developer servers or external third parties.
 - **Sandboxed Local Storage:** Any user preferences, search parameters, or custom inputs are stored strictly on your local device within Android's sandboxed storage (`SharedPreferences`, Room, or local SQLite database). Your personal application records never leave your physical device.
 - **Zero Internet Requirement:** The Application operates entirely on-device and makes zero outbound network requests.
-- **Data Deletion:** Uninstalling the Application or clearing its storage via Android Settings (`Settings > Apps > Gluewedge Clamp & Wood Glue > Storage > Clear Data`) permanently and irreversibly deletes all locally saved records.
+- **Data Deletion:** Uninstalling the Application or clearing its storage via Android Settings (`Settings > Apps > GlueWedge Clamping Calculator > Storage > Clear Data`) permanently and irreversibly deletes all locally saved records.
 
 ### 2. Zero Advertising & Zero Third-Party SDKs
 The Application is 100% freeware:
@@ -38,6 +38,6 @@ This privacy policy is part of the unified KimRosil App Studio developer portfol
 ### 6. Contact Information
 If you have any questions, inquiries, or support requests regarding this Privacy Policy, please contact:
 - **Developer:** Eliakim Rosil
-- **Email:** eliakimrosil@gmail.com
+- **Email:** eliakimrosilarts@gmail.com
 - **Website:** https://apps.kimrosil.com
 - **Project Repository:** https://github.com/eliakimrosil/kimrosil-app-studio

@@ -27,10 +27,10 @@
 
   <!-- Right Typography Block -->
   <rect x="290" y="115" width="200" height="32" rx="6" fill="#131D31" stroke="#38BDF8" stroke-width="1.2"/>
-  <text x="390" y="136" fill="#38BDF8" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, sans-serif" text-anchor="middle" letter-spacing="1.5">PRODUCTIVITY</text>
+  <text x="390" y="136" fill="#38BDF8" font-size="12" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, sans-serif" text-anchor="middle" letter-spacing="1.5">WORKSHOP</text>
 
-  <text x="290" y="200" fill="#FFFFFF" font-size="46" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, sans-serif">Gluewedge Clamp &amp; Wood Glue</text>
-  <text x="290" y="250" fill="#94A3B8" font-size="20" font-family="-apple-system, BlinkMacSystemFont, sans-serif">Calculate clamping pressure, spacing, and glue open time for edge glue-ups.</text>
+  <text x="290" y="200" fill="#FFFFFF" font-size="46" font-weight="bold" font-family="-apple-system, BlinkMacSystemFont, sans-serif">GlueWedge Clamping Calculato</text>
+  <text x="290" y="250" fill="#94A3B8" font-size="20" font-family="-apple-system, BlinkMacSystemFont, sans-serif">Calculate wood clamping force, spacing, and pressure for panel glue-ups.</text>
   <text x="290" y="285" fill="#64748B" font-size="16" font-family="-apple-system, BlinkMacSystemFont, sans-serif">100% Offline &#8226; Zero Trackers &#8226; Zero Ads &#8226; Pure Native Android</text>
 
   <!-- Badges Row -->

@@ -1,2 +1,1 @@
-Release v1.1.0 - Gluewedge Clamp & Wood Glue
-Initial release: 100% offline edge-gluing clamp layout, 45-degree pressure cone visualizer & open assembly timer
+Initial release of GlueWedge featuring panel glue-up pressure calculations, 45-degree clamp spacing distribution, wood species density presets, and fully offline workshop operation.

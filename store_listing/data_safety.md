@@ -1,6 +1,6 @@
-# Google Play Data Safety Declaration: Gluewedge Clamp & Wood Glue
+# Google Play Data Safety Declaration: GlueWedge Clamping Calculator
 
-**Application:** Gluewedge Clamp & Wood Glue  
+**Application:** GlueWedge Clamping Calculator  
 **Package Name:** `com.kimrosil.gluewedge`  
 **Developer:** Eliakim Rosil (KimRosil App Studio)  
 **Public Showcase:** https://apps.kimrosil.com/gluewedge/  
@@ -38,7 +38,7 @@ All calculations, records, and preferences remain strictly within the sandboxed 
 ---
 
 ## 4. Google Play Console Form Submission Steps
-1. Navigate to **Google Play Console** → Select `Gluewedge Clamp & Wood Glue` (`com.kimrosil.gluewedge`).
+1. Navigate to **Google Play Console** → Select `GlueWedge Clamping Calculator` (`com.kimrosil.gluewedge`).
 2. Go to **Policy and programs** → **App content** → **Data safety** → Click **Manage** (or **Start**).
 3. Under **Data collection and security**:
    - Select **No** for "Does your app collect or share any of the required user data types?".
