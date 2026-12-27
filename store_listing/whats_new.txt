@@ -1,0 +1,1 @@
+Initial release of MuckCure (v1.0.0). Features offline mortar batch timers, custom mix duration presets, Quick Settings tile integration, and pocket-detectable haptic alerts for tile and masonry professionals.

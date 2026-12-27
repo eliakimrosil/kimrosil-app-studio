@@ -1,0 +1,501 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="@color/m3_surface">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Top Bar with Monospace Utility Identity and Theme Switcher -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="16dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvAppTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="MuckCure HUD"
+                    android:contentDescription="MuckCure Application Title"
+                    android:fontFamily="sans-serif-black"
+                    android:textSize="22sp"
+                    android:textColor="@color/m3_on_surface" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="MORTAR &amp; GROUT CURING WINDOW"
+                    android:fontFamily="monospace"
+                    android:textSize="11sp"
+                    android:letterSpacing="0.08"
+                    android:textColor="@color/m3_on_surface_variant" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnThemeToggle"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:text="Auto Theme"
+                android:textSize="12sp"
+                android:backgroundTint="@color/m3_surface_container_high"
+                android:textColor="@color/m3_on_surface" />
+        </LinearLayout>
+
+        <!-- HeroCard: Telemetry & Countdown Readout Deck -->
+        <LinearLayout
+            android:id="@+id/cardHeroTelemetry"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@color/m3_surface_container"
+            android:padding="20dp"
+            android:layout_marginBottom="16dp">
+
+            <!-- Active Status Badge -->
+            <TextView
+                android:id="@+id/tvStatusBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="READY FOR MIX"
+                android:textColor="@color/m3_on_primary"
+                android:background="#006495"
+                android:textSize="11sp"
+                android:fontFamily="monospace"
+                android:textStyle="bold"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="4dp"
+                android:layout_marginBottom="12dp" />
+
+            <!-- Dynamic Countdown Display -->
+            <TextView
+                android:id="@+id/tvRemainingCountdown"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="02:00:00"
+                android:fontFamily="sans-serif-black"
+                android:textSize="44sp"
+                android:letterSpacing="0.03"
+                android:textColor="@color/m3_on_surface" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="REMAINING VIABLE POT LIFE"
+                android:fontFamily="monospace"
+                android:textSize="10sp"
+                android:textColor="@color/m3_on_surface_variant"
+                android:layout_marginBottom="12dp" />
+
+            <ProgressBar
+                android:id="@+id/pbCountdownProgress"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="12dp"
+                android:max="100"
+                android:progress="100"
+                android:progressTint="@color/m3_primary"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Calculated ASTM Metrics Grid -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:weightSum="3">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="POT LIFE"
+                        android:textSize="10sp"
+                        android:fontFamily="monospace"
+                        android:textColor="@color/m3_on_surface_variant" />
+                    <TextView
+                        android:id="@+id/tvPotLifeVal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="120 min"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/m3_on_surface" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="INITIAL SET"
+                        android:textSize="10sp"
+                        android:fontFamily="monospace"
+                        android:textColor="@color/m3_on_surface_variant" />
+                    <TextView
+                        android:id="@+id/tvInitialSetVal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="180 min"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/m3_on_surface" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="TOOL WINDOW"
+                        android:textSize="10sp"
+                        android:fontFamily="monospace"
+                        android:textColor="@color/m3_on_surface_variant" />
+                    <TextView
+                        android:id="@+id/tvToolingWindowVal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="45 min"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/m3_on_surface" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 3-Phase State Containers -->
+            <LinearLayout
+                android:id="@+id/llEmptyState"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="16dp"
+                android:visibility="visible">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Configure mix and job microclimate below, then tap 'Start Batch Timer' to monitor pot life tactile thresholds."
+                    android:textSize="12sp"
+                    android:textColor="@color/m3_on_surface_variant" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/llActiveState"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="16dp"
+                android:visibility="gone">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Live batch monitoring active. Haptic alert triggers when entering joint tooling strike window."
+                    android:textSize="12sp"
+                    android:textColor="@color/m3_success" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/llResultState"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="16dp"
+                android:visibility="gone">
+                <TextView
+                    android:id="@+id/tvInspectionSummary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Batch Completed. Ready for QA log archival."
+                    android:textSize="12sp"
+                    android:textColor="@color/m3_on_surface"
+                    android:layout_marginBottom="8dp" />
+                <Button
+                    android:id="@+id/btnSaveSession"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="Archive Batch to Inspection Log"
+                    android:backgroundTint="@color/m3_primary"
+                    android:textColor="@color/m3_on_primary" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Timer Action Deck -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <Button
+                android:id="@+id/btnStartTimer"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="2"
+                android:text="Start Batch Timer"
+                android:backgroundTint="@color/m3_primary"
+                android:textColor="@color/m3_on_primary"
+                android:layout_marginEnd="8dp" />
+
+            <Button
+                android:id="@+id/btnResetTimer"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="Reset"
+                android:backgroundTint="@color/m3_surface_container_high"
+                android:textColor="@color/m3_on_surface" />
+        </LinearLayout>
+
+        <!-- Control Deck: Specifications & Microclimate Input Fields -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@color/m3_surface_container"
+            android:padding="16dp"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="MATERIAL CLASSIFICATION (ASTM C270 / ANSI)"
+                android:fontFamily="monospace"
+                android:textSize="11sp"
+                android:textColor="@color/m3_on_surface_variant"
+                android:layout_marginBottom="8dp" />
+
+            <RadioGroup
+                android:id="@+id/rgMaterial"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp">
+
+                <RadioButton
+                    android:id="@+id/rbTypeS"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Type S Mortar (1800 psi Structural / Heavy Loads)"
+                    android:checked="true"
+                    android:textColor="@color/m3_on_surface" />
+
+                <RadioButton
+                    android:id="@+id/rbTypeN"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Type N Mortar (750 psi Veneer &amp; General Masonry)"
+                    android:textColor="@color/m3_on_surface" />
+
+                <RadioButton
+                    android:id="@+id/rbTypeM"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Type M Mortar (2500 psi Below-grade / Foundations)"
+                    android:textColor="@color/m3_on_surface" />
+
+                <RadioButton
+                    android:id="@+id/rbCementGrout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Sanded Cementitious Tile Grout (ANSI A118.6)"
+                    android:textColor="@color/m3_on_surface" />
+
+                <RadioButton
+                    android:id="@+id/rbEpoxyGrout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Chemical-Resistant Epoxy Grout (ANSI A118.3)"
+                    android:textColor="@color/m3_on_surface" />
+            </RadioGroup>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="JOB-SITE MICROCLIMATE OFFSETS"
+                android:fontFamily="monospace"
+                android:textSize="11sp"
+                android:textColor="@color/m3_on_surface_variant"
+                android:layout_marginBottom="8dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="16dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginEnd="8dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Temperature (°F)"
+                        android:textSize="12sp"
+                        android:textColor="@color/m3_on_surface" />
+
+                    <EditText
+                        android:id="@+id/etTemperature"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:inputType="numberDecimal|numberSigned"
+                        android:text="72.0"
+                        android:textColor="@color/m3_on_surface"
+                        android:background="@color/m3_surface"
+                        android:padding="8dp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Relative Humidity (%)"
+                        android:textSize="12sp"
+                        android:textColor="@color/m3_on_surface" />
+
+                    <EditText
+                        android:id="@+id/etHumidity"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:inputType="numberDecimal"
+                        android:text="50.0"
+                        android:textColor="@color/m3_on_surface"
+                        android:background="@color/m3_surface"
+                        android:padding="8dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="CHEMICAL ADMIXTURE PROFILE"
+                android:fontFamily="monospace"
+                android:textSize="11sp"
+                android:textColor="@color/m3_on_surface_variant"
+                android:layout_marginBottom="8dp" />
+
+            <RadioGroup
+                android:id="@+id/rgAdditive"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="16dp">
+
+                <RadioButton
+                    android:id="@+id/rbAdditiveNone"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="None (Standard)"
+                    android:checked="true"
+                    android:textColor="@color/m3_on_surface"
+                    android:layout_marginEnd="12dp" />
+
+                <RadioButton
+                    android:id="@+id/rbAdditiveAccelerator"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Accelerator (-40%)"
+                    android:textColor="@color/m3_on_surface"
+                    android:layout_marginEnd="12dp" />
+
+                <RadioButton
+                    android:id="@+id/rbAdditiveRetarder"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Retarder (+50%)"
+                    android:textColor="@color/m3_on_surface" />
+            </RadioGroup>
+
+            <Button
+                android:id="@+id/btnCalculate"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="Sync Telemetry &amp; Microclimate"
+                android:backgroundTint="@color/m3_primary"
+                android:textColor="@color/m3_on_primary" />
+        </LinearLayout>
+
+        <!-- Auxiliary Deck: Compliance Inspection History -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@color/m3_surface_container"
+            android:padding="16dp"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="JOB-SITE COMPLIANCE LOGS (TAP TO INSPECT)"
+                android:fontFamily="monospace"
+                android:textSize="11sp"
+                android:textColor="@color/m3_on_surface_variant"
+                android:layout_marginBottom="8dp" />
+
+            <LinearLayout
+                android:id="@+id/llRecentSessionsContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+
+        <!-- Pro Tier & Monetization Section -->
+        <Button
+            android:id="@+id/btnUnlockPro"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="Unlock Lifetime Pro ($3.99)"
+            android:backgroundTint="@color/m3_surface_container_highest"
+            android:textColor="@color/m3_on_surface"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Bottom Ad Container -->
+        <LinearLayout
+            android:id="@+id/llAdContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="12dp"
+            android:background="@color/m3_surface_container">
+
+            <TextView
+                android:id="@+id/tvAdNotice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="MuckCure Offline Core Utility • Tap for Pro Updates at apps.kimrosil.com"
+                android:textSize="11sp"
+                android:textColor="@color/m3_on_surface_variant" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
