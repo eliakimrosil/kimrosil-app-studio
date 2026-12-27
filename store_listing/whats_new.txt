@@ -1,0 +1,5 @@
+Initial release of RunSheet v1.0.0.
+- Active stage dashboard with target runtime chronometers
+- Pipeline sequencer supporting multi-phase workflows
+- Built-in templates for broadcast and operational procedures
+- Complete offline functionality with zero data collection

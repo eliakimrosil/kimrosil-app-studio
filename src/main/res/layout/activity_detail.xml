@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?android:attr/colorBackground">
+
+    <Toolbar
+        android:id="@+id/toolbarDetail"
+        android:layout_width="match_parent"
+        android:layout_height="?android:attr/actionBarSize"
+        android:background="#1E2429"
+        android:navigationContentDescription="Back to Master Dashboard" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="STAGE GATE IDENTITY"
+                android:typeface="monospace"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="?android:attr/textColorSecondary" />
+
+            <EditText
+                android:id="@+id/etStageName"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="4dp"
+                android:hint="Stage Title (e.g. Master Control Automation)"
+                android:maxLength="80"
+                android:singleLine="true"
+                android:contentDescription="Stage Title Input" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="TARGET RUNTIME CALIBRATION (MINUTES)"
+                android:typeface="monospace"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="?android:attr/textColorSecondary" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="4dp">
+
+                <Button
+                    android:id="@+id/btnDurationMinus"
+                    android:layout_width="56dp"
+                    android:layout_height="48dp"
+                    android:text="-1"
+                    android:textStyle="bold"
+                    android:contentDescription="Decrease Target Runtime by 1 Minute" />
+
+                <EditText
+                    android:id="@+id/etTargetDurationMinutes"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginEnd="8dp"
+                    android:gravity="center"
+                    android:inputType="number"
+                    android:text="15"
+                    android:typeface="monospace"
+                    android:contentDescription="Stage Target Duration In Minutes" />
+
+                <Button
+                    android:id="@+id/btnDurationPlus"
+                    android:layout_width="56dp"
+                    android:layout_height="48dp"
+                    android:text="+1"
+                    android:textStyle="bold"
+                    android:contentDescription="Increase Target Runtime by 1 Minute" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="GATE STATUS OVERRIDE"
+                android:typeface="monospace"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="?android:attr/textColorSecondary" />
+
+            <RadioGroup
+                android:id="@+id/rgStageStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="4dp">
+
+                <RadioButton
+                    android:id="@+id/rbReady"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="READY (Queued Gate)" />
+
+                <RadioButton
+                    android:id="@+id/rbInProgress"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="IN_PROGRESS (Chronometer Active)" />
+
+                <RadioButton
+                    android:id="@+id/rbHold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="HOLD (Temporarily Suspended)" />
+
+                <RadioButton
+                    android:id="@+id/rbBlocked"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="BLOCKED (Impediment Logged)" />
+
+                <RadioButton
+                    android:id="@+id/rbCompleted"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="COMPLETED (Gate Cleared)" />
+            </RadioGroup>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="BLOCKER &amp; IMPEDIMENT ANNOTATIONS"
+                android:typeface="monospace"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="?android:attr/textColorSecondary" />
+
+            <EditText
+                android:id="@+id/etBlockerNotes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minLines="2"
+                android:layout_marginTop="4dp"
+                android:hint="Describe any active blockers or operational holds..."
+                android:contentDescription="Blocker Notes Text Input" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="SUBTASK CHECKLIST ITEMS"
+                android:typeface="monospace"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="?android:attr/textColorSecondary" />
+
+            <LinearLayout
+                android:id="@+id/llSubtaskList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="6dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp">
+
+                <EditText
+                    android:id="@+id/etNewSubtask"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:hint="Add checklist item..."
+                    android:singleLine="true"
+                    android:contentDescription="New Checklist Item Input" />
+
+                <Button
+                    android:id="@+id/btnAddSubtask"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="8dp"
+                    android:text="+ Add"
+                    android:contentDescription="Add Checklist Item" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="28dp">
+
+                <Button
+                    android:id="@+id/btnDeleteStage"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    android:text="Delete Stage"
+                    android:backgroundTint="#B71C1C"
+                    android:textColor="#FFFFFF"
+                    android:contentDescription="Delete Stage Gate" />
+
+                <Button
+                    android:id="@+id/btnSaveStage"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1.6"
+                    android:layout_marginStart="10dp"
+                    android:text="Save &amp; Commit"
+                    android:backgroundTint="#00C853"
+                    android:textColor="#FFFFFF"
+                    android:contentDescription="Save and Commit Stage Gate Changes" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

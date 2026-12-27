@@ -1,0 +1,452 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?android:attr/colorBackground">
+
+    <!-- TopBar Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:background="#1E2429">
+
+        <Spinner
+            android:id="@+id/spnWorkflows"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1"
+            android:contentDescription="Select Active Run Sheet Workflow" />
+
+        <Button
+            android:id="@+id/btnNewWorkflow"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginStart="6dp"
+            android:text="+ Blank"
+            android:textSize="12sp"
+            android:contentDescription="Create New Blank Run Sheet" />
+
+        <Button
+            android:id="@+id/btnPresets"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:text="Presets"
+            android:textSize="12sp"
+            android:contentDescription="Load Production Preset Template" />
+
+        <Button
+            android:id="@+id/btnThemeToggle"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:text="Theme"
+            android:textSize="12sp"
+            android:contentDescription="Toggle App Theme Auto Light Dark" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <!-- Empty State Guidance Container -->
+            <LinearLayout
+                android:id="@+id/llEmptyState"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="24dp"
+                android:layout_marginTop="16dp"
+                android:background="#161B22"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="[ RUNSHEET OFFLINE ENGINE ]"
+                    android:textStyle="bold"
+                    android:typeface="monospace"
+                    android:textColor="#80D8FF"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="No Active Run Sheet Loaded"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="?android:attr/textColorPrimary" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="center"
+                    android:text="Load an executive production preset or create a blank workflow to initiate stage-gate chronometers."
+                    android:textSize="13sp"
+                    android:textColor="?android:attr/textColorSecondary" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginTop="16dp">
+
+                    <Button
+                        android:id="@+id/btnLoadPresetBroadcast"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Load: Live Broadcast Run"
+                        android:contentDescription="Load Live Broadcast Preset" />
+
+                    <Button
+                        android:id="@+id/btnLoadPresetSprint"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="Load: Sprint Release Dispatch"
+                        android:contentDescription="Load Sprint Release Preset" />
+
+                    <Button
+                        android:id="@+id/btnLoadPresetAudit"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="Load: Field Safety Audit"
+                        android:contentDescription="Load Field Safety Audit Preset" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Active Stage HeroCard -->
+            <LinearLayout
+                android:id="@+id/cardActiveStage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:background="#12181F"
+                android:elevation="4dp"
+                android:layout_marginBottom="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:id="@+id/tvActiveStageOrder"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="STAGE 01"
+                        android:typeface="monospace"
+                        android:textStyle="bold"
+                        android:textColor="#00E676"
+                        android:textSize="13sp" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1" />
+
+                    <TextView
+                        android:id="@+id/tvActiveStageStatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:paddingTop="3dp"
+                        android:paddingBottom="3dp"
+                        android:text="IN PROGRESS"
+                        android:typeface="monospace"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFFFFF"
+                        android:background="#00C853" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvActiveStageName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Pre-Show System Check"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="?android:attr/textColorPrimary" />
+
+                <!-- Monospace Chronometer Display -->
+                <TextView
+                    android:id="@+id/tvChronometer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="00:00.0"
+                    android:textSize="36sp"
+                    android:textStyle="bold"
+                    android:typeface="monospace"
+                    android:textColor="#00E676"
+                    android:gravity="center"
+                    android:contentDescription="Real-time Stage Chronometer Readout" />
+
+                <ProgressBar
+                    android:id="@+id/pbStageElapsed"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="8dp"
+                    android:max="100"
+                    android:progress="0" />
+
+                <TextView
+                    android:id="@+id/tvTargetTelemetry"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:gravity="center"
+                    android:text="TARGET: 15 MIN | GATE #1"
+                    android:typeface="monospace"
+                    android:textSize="12sp"
+                    android:textColor="?android:attr/textColorSecondary" />
+
+                <!-- Tactile Stage Controls -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="14dp">
+
+                    <Button
+                        android:id="@+id/btnHoldStage"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_weight="1"
+                        android:text="HOLD"
+                        android:textStyle="bold"
+                        android:backgroundTint="#37474F"
+                        android:textColor="#FFFFFF"
+                        android:contentDescription="Hold or Resume Active Stage Gate" />
+
+                    <Button
+                        android:id="@+id/btnAdvanceStage"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_weight="1.4"
+                        android:layout_marginStart="10dp"
+                        android:text="ADVANCE STAGE ▶"
+                        android:textStyle="bold"
+                        android:backgroundTint="#00C853"
+                        android:textColor="#FFFFFF"
+                        android:contentDescription="Commit and Advance to Next Gate" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Control Deck Rapid Strip -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="12dp">
+
+                <Button
+                    android:id="@+id/btnAddStage"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:text="+ Add Stage"
+                    android:textSize="12sp"
+                    android:contentDescription="Append New Stage Gate" />
+
+                <Button
+                    android:id="@+id/btnResetRun"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    android:text="Reset Run"
+                    android:textSize="12sp"
+                    android:contentDescription="Reset All Stage Timers to Zero" />
+
+                <Button
+                    android:id="@+id/btnExportRun"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    android:text="Export Log"
+                    android:textSize="12sp"
+                    android:contentDescription="Export Telemetry Report" />
+            </LinearLayout>
+
+            <!-- Auxiliary Deck Metrics Strip -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="10dp"
+                android:background="#1E242B"
+                android:layout_marginBottom="12dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="TOTAL RUN"
+                        android:textSize="10sp"
+                        android:typeface="monospace"
+                        android:textColor="?android:attr/textColorSecondary" />
+
+                    <TextView
+                        android:id="@+id/tvTotalElapsedMetric"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="00:00.0"
+                        android:textStyle="bold"
+                        android:typeface="monospace"
+                        android:textSize="13sp"
+                        android:textColor="?android:attr/textColorPrimary" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="GATES CLEARED"
+                        android:textSize="10sp"
+                        android:typeface="monospace"
+                        android:textColor="?android:attr/textColorSecondary" />
+
+                    <TextView
+                        android:id="@+id/tvCompletedCountMetric"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0 / 0"
+                        android:textStyle="bold"
+                        android:typeface="monospace"
+                        android:textSize="13sp"
+                        android:textColor="?android:attr/textColorPrimary" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1.2"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="PACE DELTA"
+                        android:textSize="10sp"
+                        android:typeface="monospace"
+                        android:textColor="?android:attr/textColorSecondary" />
+
+                    <TextView
+                        android:id="@+id/tvScheduleDeltaMetric"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0s (ON TIME)"
+                        android:textStyle="bold"
+                        android:typeface="monospace"
+                        android:textSize="13sp"
+                        android:textColor="#00E676" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1.4"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="NEXT CUE"
+                        android:textSize="10sp"
+                        android:typeface="monospace"
+                        android:textColor="?android:attr/textColorSecondary" />
+
+                    <TextView
+                        android:id="@+id/tvNextCueMetric"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="None"
+                        android:singleLine="true"
+                        android:ellipsize="end"
+                        android:textStyle="bold"
+                        android:textSize="12sp"
+                        android:textColor="?android:attr/textColorPrimary" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Pipeline Sequencer Header -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="STAGE PIPELINE SEQUENCER"
+                android:typeface="monospace"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="?android:attr/textColorSecondary"
+                android:layout_marginBottom="6dp" />
+
+            <!-- Pipeline Stage List Container -->
+            <LinearLayout
+                android:id="@+id/llPipelineContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Bottom Commercial Ad Container -->
+    <LinearLayout
+        android:id="@+id/llAdContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="8dp"
+        android:background="#0D1117">
+
+        <TextView
+            android:id="@+id/tvAdNotice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="RunSheet Pro by KimRosil Studios • Tap to Upgrade"
+            android:textSize="11sp"
+            android:typeface="monospace"
+            android:textColor="#80D8FF"
+            android:contentDescription="Commercial Upgrade Notice" />
+    </LinearLayout>
+
+</LinearLayout>
