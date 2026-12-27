@@ -1,0 +1,13 @@
+[
+  {
+    "name": "Standard 3/4 Pipe Brazing Calculation",
+    "inputs": {
+      "etTubeOd": "0.750",
+      "etSocketDepth": "0.625"
+    },
+    "action_id": "btnSaveJob",
+    "assert_outputs": {
+      "tvHeroGrams": "g"
+    }
+  }
+]
