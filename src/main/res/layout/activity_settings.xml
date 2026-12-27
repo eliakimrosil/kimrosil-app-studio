@@ -353,7 +353,7 @@
                         android:text="Sign in with Google"
                         android:textSize="14sp"
                         android:fontFamily="@font/jakarta_semibold"
-                        android:textColor="@color/text_on_accent"
+                        android:textColor="?attr/colorAccentOnFill"
                         android:background="@drawable/btn_primary"
                         android:stateListAnimator="@null"
                         android:elevation="0dp" />
@@ -376,104 +376,220 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:background="@drawable/card_surface"
-                android:padding="12dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp"
                 android:layout_marginBottom="22dp">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp">
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:layout_gravity="center_vertical"
+                        android:background="@drawable/bg_segmented_container" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="horizontal"
+                        android:paddingStart="4dp"
+                        android:paddingEnd="4dp">
+
+                        <FrameLayout
+                            android:id="@+id/btnThemeLight"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:clickable="true"
+                            android:focusable="true">
+
+                            <LinearLayout
+                                android:id="@+id/pillLight"
+                                android:layout_width="match_parent"
+                                android:layout_height="36dp"
+                                android:layout_gravity="center"
+                                android:orientation="horizontal"
+                                android:gravity="center"
+                                android:background="@drawable/bg_segmented_inactive">
+
+                                <ImageView
+                                    android:id="@+id/iconLight"
+                                    android:layout_width="15dp"
+                                    android:layout_height="15dp"
+                                    android:src="@drawable/ic_sun"
+                                    android:layout_marginEnd="6dp"
+                                    android:contentDescription="@null" />
+
+                                <TextView
+                                    android:id="@+id/labelLight"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Light"
+                                    android:textSize="13sp"
+                                    android:fontFamily="@font/jakarta_medium"
+                                    android:textColor="@color/text_secondary" />
+                            </LinearLayout>
+                        </FrameLayout>
+
+                        <FrameLayout
+                            android:id="@+id/btnThemeDark"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:layout_marginStart="3dp"
+                            android:layout_marginEnd="3dp"
+                            android:clickable="true"
+                            android:focusable="true">
+
+                            <LinearLayout
+                                android:id="@+id/pillDark"
+                                android:layout_width="match_parent"
+                                android:layout_height="36dp"
+                                android:layout_gravity="center"
+                                android:orientation="horizontal"
+                                android:gravity="center"
+                                android:background="@drawable/bg_segmented_inactive">
+
+                                <ImageView
+                                    android:id="@+id/iconDark"
+                                    android:layout_width="15dp"
+                                    android:layout_height="15dp"
+                                    android:src="@drawable/ic_moon"
+                                    android:layout_marginEnd="6dp"
+                                    android:contentDescription="@null" />
+
+                                <TextView
+                                    android:id="@+id/labelDark"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Dark"
+                                    android:textSize="13sp"
+                                    android:fontFamily="@font/jakarta_medium"
+                                    android:textColor="@color/text_secondary" />
+                            </LinearLayout>
+                        </FrameLayout>
+
+                        <FrameLayout
+                            android:id="@+id/btnThemeAuto"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:clickable="true"
+                            android:focusable="true">
+
+                            <LinearLayout
+                                android:id="@+id/pillAuto"
+                                android:layout_width="match_parent"
+                                android:layout_height="36dp"
+                                android:layout_gravity="center"
+                                android:orientation="horizontal"
+                                android:gravity="center"
+                                android:background="@drawable/bg_segmented_inactive">
+
+                                <ImageView
+                                    android:id="@+id/iconAuto"
+                                    android:layout_width="15dp"
+                                    android:layout_height="15dp"
+                                    android:src="@drawable/ic_theme_auto"
+                                    android:layout_marginEnd="6dp"
+                                    android:contentDescription="@null" />
+
+                                <TextView
+                                    android:id="@+id/labelAuto"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Auto"
+                                    android:textSize="13sp"
+                                    android:fontFamily="@font/jakarta_medium"
+                                    android:textColor="@color/text_secondary" />
+                            </LinearLayout>
+                        </FrameLayout>
+                    </LinearLayout>
+                </FrameLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/divider_subtle"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginEnd="4dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="12dp" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="46dp"
+                    android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:background="@drawable/bg_segmented_container"
-                    android:padding="4dp">
+                    android:gravity="center_vertical"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp"
+                    android:layout_marginBottom="6dp">
 
-                    <LinearLayout
-                        android:id="@+id/btnThemeLight"
+                    <TextView
                         android:layout_width="0dp"
-                        android:layout_height="match_parent"
+                        android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:orientation="horizontal"
-                        android:gravity="center"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:background="@drawable/bg_segmented_inactive">
+                        android:text="Accent color"
+                        android:textSize="14sp"
+                        android:fontFamily="@font/jakarta_medium"
+                        android:textColor="@color/text_primary" />
 
-                        <ImageView
-                            android:id="@+id/iconLight"
-                            android:layout_width="15dp"
-                            android:layout_height="15dp"
-                            android:src="@drawable/ic_sun"
-                            android:layout_marginEnd="6dp"
-                            android:contentDescription="@null" />
+                    <TextView
+                        android:id="@+id/tvAccentName"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Matcha"
+                        android:textSize="12.5sp"
+                        android:fontFamily="@font/jakarta_semibold"
+                        android:textColor="@color/text_secondary" />
+                </LinearLayout>
 
-                        <TextView
-                            android:id="@+id/labelLight"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Light"
-                            android:textSize="13sp"
-                            android:fontFamily="@font/jakarta_medium"
-                            android:textColor="@color/text_secondary" />
-                    </LinearLayout>
+                <!-- 6 Curated Calm Paper Swatches (49x48dp hitboxes, 28dp circles) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
 
-                    <LinearLayout
-                        android:id="@+id/btnThemeDark"
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:orientation="horizontal"
-                        android:gravity="center"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:layout_marginStart="3dp"
-                        android:layout_marginEnd="3dp"
-                        android:background="@drawable/bg_segmented_inactive">
+                    <FrameLayout android:id="@+id/btnSwatchMatcha" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:clickable="true" android:focusable="true" android:contentDescription="Matcha color scheme">
+                        <View android:id="@+id/ringSwatchMatcha" android:layout_width="36dp" android:layout_height="36dp" android:layout_gravity="center" />
+                        <View android:id="@+id/dotSwatchMatcha" android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center" />
+                        <ImageView android:id="@+id/chkSwatchMatcha" android:layout_width="14dp" android:layout_height="14dp" android:layout_gravity="center" android:src="@drawable/ic_check" android:visibility="gone" android:contentDescription="@null" />
+                    </FrameLayout>
 
-                        <ImageView
-                            android:id="@+id/iconDark"
-                            android:layout_width="15dp"
-                            android:layout_height="15dp"
-                            android:src="@drawable/ic_moon"
-                            android:layout_marginEnd="6dp"
-                            android:contentDescription="@null" />
+                    <FrameLayout android:id="@+id/btnSwatchSky" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:clickable="true" android:focusable="true" android:contentDescription="Sky color scheme">
+                        <View android:id="@+id/ringSwatchSky" android:layout_width="36dp" android:layout_height="36dp" android:layout_gravity="center" />
+                        <View android:id="@+id/dotSwatchSky" android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center" />
+                        <ImageView android:id="@+id/chkSwatchSky" android:layout_width="14dp" android:layout_height="14dp" android:layout_gravity="center" android:src="@drawable/ic_check" android:visibility="gone" android:contentDescription="@null" />
+                    </FrameLayout>
 
-                        <TextView
-                            android:id="@+id/labelDark"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Dark"
-                            android:textSize="13sp"
-                            android:fontFamily="@font/jakarta_medium"
-                            android:textColor="@color/text_secondary" />
-                    </LinearLayout>
+                    <FrameLayout android:id="@+id/btnSwatchLavender" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:clickable="true" android:focusable="true" android:contentDescription="Lavender color scheme">
+                        <View android:id="@+id/ringSwatchLavender" android:layout_width="36dp" android:layout_height="36dp" android:layout_gravity="center" />
+                        <View android:id="@+id/dotSwatchLavender" android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center" />
+                        <ImageView android:id="@+id/chkSwatchLavender" android:layout_width="14dp" android:layout_height="14dp" android:layout_gravity="center" android:src="@drawable/ic_check" android:visibility="gone" android:contentDescription="@null" />
+                    </FrameLayout>
 
-                    <LinearLayout
-                        android:id="@+id/btnThemeAuto"
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:orientation="horizontal"
-                        android:gravity="center"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:background="@drawable/bg_segmented_inactive">
+                    <FrameLayout android:id="@+id/btnSwatchBlush" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:clickable="true" android:focusable="true" android:contentDescription="Blush color scheme">
+                        <View android:id="@+id/ringSwatchBlush" android:layout_width="36dp" android:layout_height="36dp" android:layout_gravity="center" />
+                        <View android:id="@+id/dotSwatchBlush" android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center" />
+                        <ImageView android:id="@+id/chkSwatchBlush" android:layout_width="14dp" android:layout_height="14dp" android:layout_gravity="center" android:src="@drawable/ic_check" android:visibility="gone" android:contentDescription="@null" />
+                    </FrameLayout>
 
-                        <ImageView
-                            android:id="@+id/iconAuto"
-                            android:layout_width="15dp"
-                            android:layout_height="15dp"
-                            android:src="@drawable/ic_theme_auto"
-                            android:layout_marginEnd="6dp"
-                            android:contentDescription="@null" />
+                    <FrameLayout android:id="@+id/btnSwatchHoney" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:clickable="true" android:focusable="true" android:contentDescription="Honey color scheme">
+                        <View android:id="@+id/ringSwatchHoney" android:layout_width="36dp" android:layout_height="36dp" android:layout_gravity="center" />
+                        <View android:id="@+id/dotSwatchHoney" android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center" />
+                        <ImageView android:id="@+id/chkSwatchHoney" android:layout_width="14dp" android:layout_height="14dp" android:layout_gravity="center" android:src="@drawable/ic_check" android:visibility="gone" android:contentDescription="@null" />
+                    </FrameLayout>
 
-                        <TextView
-                            android:id="@+id/labelAuto"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Auto"
-                            android:textSize="13sp"
-                            android:fontFamily="@font/jakarta_medium"
-                            android:textColor="@color/text_secondary" />
-                    </LinearLayout>
+                    <FrameLayout android:id="@+id/btnSwatchGraphite" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:clickable="true" android:focusable="true" android:contentDescription="Graphite color scheme">
+                        <View android:id="@+id/ringSwatchGraphite" android:layout_width="36dp" android:layout_height="36dp" android:layout_gravity="center" />
+                        <View android:id="@+id/dotSwatchGraphite" android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center" />
+                        <ImageView android:id="@+id/chkSwatchGraphite" android:layout_width="14dp" android:layout_height="14dp" android:layout_gravity="center" android:src="@drawable/ic_check" android:visibility="gone" android:contentDescription="@null" />
+                    </FrameLayout>
                 </LinearLayout>
             </LinearLayout>
 

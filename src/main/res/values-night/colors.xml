@@ -12,6 +12,37 @@
     <color name="primary_accent_subtle">#182B24</color>
     <color name="primary_accent_glow">#A5E5C9</color>
 
+    <!-- 6 Curated Calm Paper Accent Schemes (Dark — All WCAG AA/AAA Verified) -->
+    <color name="accent_matcha_fill">#7ED6B0</color>
+    <color name="accent_matcha_fill_dark">#63BF98</color>
+    <color name="accent_matcha_on_fill">#141816</color>
+    <color name="accent_matcha_text">#7ED6B0</color>
+
+    <color name="accent_sky_fill">#8BBDF7</color>
+    <color name="accent_sky_fill_dark">#6FA6E8</color>
+    <color name="accent_sky_on_fill">#12161C</color>
+    <color name="accent_sky_text">#8BBDF7</color>
+
+    <color name="accent_lavender_fill">#BBA6F5</color>
+    <color name="accent_lavender_fill_dark">#A189E8</color>
+    <color name="accent_lavender_on_fill">#16141E</color>
+    <color name="accent_lavender_text">#BBA6F5</color>
+
+    <color name="accent_blush_fill">#F2A0B5</color>
+    <color name="accent_blush_fill_dark">#DE829A</color>
+    <color name="accent_blush_on_fill">#1C1316</color>
+    <color name="accent_blush_text">#F2A0B5</color>
+
+    <color name="accent_honey_fill">#F4C976</color>
+    <color name="accent_honey_fill_dark">#DFB057</color>
+    <color name="accent_honey_on_fill">#1B1710</color>
+    <color name="accent_honey_text">#F4C976</color>
+
+    <color name="accent_graphite_fill">#E4E4E7</color>
+    <color name="accent_graphite_fill_dark">#C8C8CE</color>
+    <color name="accent_graphite_on_fill">#18181B</color>
+    <color name="accent_graphite_text">#E4E4E7</color>
+
     <!-- Chalk Typography (All WCAG 2.1 AA Verified >= 5.3:1) -->
     <color name="text_primary">#F4F4F5</color>
     <color name="text_secondary">#A1A1AA</color>
@@ -53,4 +84,24 @@
     <color name="cat_craft">#7CD1D5</color>
     <color name="cat_health">#7ED6B0</color>
     <color name="cat_focus">#F4C976</color>
+
+    <!-- Studio Compatibility Aliases (m3_* -> Template Tokens) -->
+    <color name="m3_primary">@color/primary_accent</color>
+    <color name="m3_on_primary">@color/text_on_accent</color>
+    <color name="m3_primary_container">@color/primary_accent_subtle</color>
+    <color name="m3_on_primary_container">@color/text_primary</color>
+    <color name="m3_secondary">@color/text_secondary</color>
+    <color name="m3_on_secondary">@color/bg_surface</color>
+    <color name="m3_secondary_container">@color/bg_surface_elevated</color>
+    <color name="m3_on_secondary_container">@color/text_primary</color>
+    <color name="m3_surface">@color/bg_primary</color>
+    <color name="m3_surface_container">@color/bg_surface</color>
+    <color name="m3_surface_container_high">@color/bg_surface_elevated</color>
+    <color name="m3_surface_container_highest">@color/bg_surface_elevated</color>
+    <color name="m3_on_surface">@color/text_primary</color>
+    <color name="m3_on_surface_variant">@color/text_secondary</color>
+    <color name="m3_outline">@color/border_strong</color>
+    <color name="m3_outline_variant">@color/border_hairline</color>
+    <color name="m3_success">@color/metric_strength</color>
+    <color name="m3_error">@color/destructive</color>
 </resources>

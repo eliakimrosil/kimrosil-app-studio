@@ -12,6 +12,37 @@
     <color name="primary_accent_subtle">#E8F6F0</color>
     <color name="primary_accent_glow">#95DBBC</color>
 
+    <!-- 6 Curated Calm Paper Accent Schemes (Light — All WCAG AA/AAA Verified) -->
+    <color name="accent_matcha_fill">#6CC29E</color>
+    <color name="accent_matcha_fill_dark">#54AA86</color>
+    <color name="accent_matcha_on_fill">#18181B</color>
+    <color name="accent_matcha_text">#236B4E</color>
+
+    <color name="accent_sky_fill">#7BAFE8</color>
+    <color name="accent_sky_fill_dark">#6297D3</color>
+    <color name="accent_sky_on_fill">#18181B</color>
+    <color name="accent_sky_text">#275A9E</color>
+
+    <color name="accent_lavender_fill">#A994EB</color>
+    <color name="accent_lavender_fill_dark">#8F77DB</color>
+    <color name="accent_lavender_on_fill">#18181B</color>
+    <color name="accent_lavender_text">#563FA3</color>
+
+    <color name="accent_blush_fill">#E892A8</color>
+    <color name="accent_blush_fill_dark">#D4768E</color>
+    <color name="accent_blush_on_fill">#18181B</color>
+    <color name="accent_blush_text">#9E344E</color>
+
+    <color name="accent_honey_fill">#EBB85E</color>
+    <color name="accent_honey_fill_dark">#D6A043</color>
+    <color name="accent_honey_on_fill">#18181B</color>
+    <color name="accent_honey_text">#8A500D</color>
+
+    <color name="accent_graphite_fill">#27272A</color>
+    <color name="accent_graphite_fill_dark">#18181B</color>
+    <color name="accent_graphite_on_fill">#FFFFFF</color>
+    <color name="accent_graphite_text">#27272A</color>
+
     <!-- Ink Typography (All WCAG 2.1 AA Verified >= 4.5:1) -->
     <color name="text_primary">#18181B</color>
     <color name="text_secondary">#52525B</color>
@@ -31,8 +62,8 @@
     <color name="destructive_subtle">#FCE7EC</color>
 
     <!-- Habit Scoring & Telemetry -->
-    <color name="metric_strength">#2A7A5A</color>
-    <color name="metric_streak">#A66316</color>
+    <color name="metric_strength">#236B4E</color>
+    <color name="metric_streak">#93550E</color>
     <color name="metric_completions">#2F66AE</color>
     <color name="progress_track">#E5E3DC</color>
 
@@ -53,4 +84,24 @@
     <color name="cat_craft">#24767A</color>
     <color name="cat_health">#2A7A5A</color>
     <color name="cat_focus">#A66316</color>
+
+    <!-- Studio Compatibility Aliases (m3_* -> Template Tokens) -->
+    <color name="m3_primary">@color/primary_accent</color>
+    <color name="m3_on_primary">@color/text_on_accent</color>
+    <color name="m3_primary_container">@color/primary_accent_subtle</color>
+    <color name="m3_on_primary_container">@color/text_primary</color>
+    <color name="m3_secondary">@color/text_secondary</color>
+    <color name="m3_on_secondary">@color/bg_surface</color>
+    <color name="m3_secondary_container">@color/bg_surface_elevated</color>
+    <color name="m3_on_secondary_container">@color/text_primary</color>
+    <color name="m3_surface">@color/bg_primary</color>
+    <color name="m3_surface_container">@color/bg_surface</color>
+    <color name="m3_surface_container_high">@color/bg_surface_elevated</color>
+    <color name="m3_surface_container_highest">@color/bg_surface_elevated</color>
+    <color name="m3_on_surface">@color/text_primary</color>
+    <color name="m3_on_surface_variant">@color/text_secondary</color>
+    <color name="m3_outline">@color/border_strong</color>
+    <color name="m3_outline_variant">@color/border_hairline</color>
+    <color name="m3_success">@color/metric_strength</color>
+    <color name="m3_error">@color/destructive</color>
 </resources>

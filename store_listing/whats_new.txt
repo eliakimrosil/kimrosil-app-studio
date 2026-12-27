@@ -1,2 +1,2 @@
-Release v1.3.0 - KR Habits
-Complete Calm Paper UI redesign: Plus Jakarta Sans typography, Matcha Sage & 8 soft pastel stationery colors, 7-day rhythm strip, interactive 10-week heatmap, full-screen Settings, and unified 24dp vector icons
+Release v1.4.0 - KR Habits
+Added 6 selectable Calm Paper accent color schemes (Matcha, Sky, Lavender, Blush, Honey, Graphite) in Settings -> Appearance, updating the momentum ring, 7-day rhythm strip, switches, and primary controls in both Light and Dark modes.

@@ -49,7 +49,7 @@ public class RingProgressView extends View {
         progressPaint.setStyle(Paint.Style.STROKE);
         progressPaint.setStrokeWidth(strokeWidthPx);
         progressPaint.setStrokeCap(Paint.Cap.ROUND);
-        progressPaint.setColor(getContext().getColor(R.color.primary_accent));
+        progressPaint.setColor(AccentPalette.resolveAttrColor(getContext(), R.attr.colorAccentFill, R.color.primary_accent));
     }
 
     public void setAccentColor(int color) {

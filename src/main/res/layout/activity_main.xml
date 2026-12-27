@@ -81,7 +81,7 @@
                     android:layout_height="20dp"
                     android:layout_gravity="center"
                     android:src="@drawable/ic_add"
-                    android:tint="@color/text_on_accent"
+                    android:tint="?attr/colorAccentOnFill"
                     android:contentDescription="@null" />
             </FrameLayout>
         </FrameLayout>
@@ -312,7 +312,7 @@
                         android:text="Create Habit"
                         android:textSize="14sp"
                         android:fontFamily="@font/jakarta_semibold"
-                        android:textColor="@color/text_on_accent"
+                        android:textColor="?attr/colorAccentOnFill"
                         android:background="@drawable/btn_primary"
                         android:stateListAnimator="@null"
                         android:elevation="0dp" />

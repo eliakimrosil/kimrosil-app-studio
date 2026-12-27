@@ -172,7 +172,7 @@
             android:text="@string/action_save"
             android:textSize="14sp"
             android:fontFamily="@font/jakarta_semibold"
-            android:textColor="@color/text_on_accent"
+            android:textColor="?attr/colorAccentOnFill"
             android:background="@drawable/btn_primary"
             android:stateListAnimator="@null"
             android:elevation="0dp" />

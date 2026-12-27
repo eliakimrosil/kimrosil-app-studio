@@ -1,10 +1,10 @@
 # 🧪 Functional Logic & Verification Report: Kr Habit
-*Executed on 2026-12-28 00:41:20 on Device: 127.0.0.1:5555*
+*Executed on 2026-12-28 04:15:25 on Device: 127.0.0.1:5555*
 
 ## 📊 Logic Stability Verdict: **PASSED** (10.0/10.0)
-- **Target Package**: `com.kimrosil.krhabit` (PID: `24054`)
-- **Cold-Start Launch Latency**: `181 ms`
-- **Total Interactive Viewport Nodes**: `37`
+- **Target Package**: `com.kimrosil.krhabit` (PID: `21835`)
+- **Cold-Start Launch Latency**: `175 ms`
+- **Total Interactive Viewport Nodes**: `160`
 
 ## 🛡️ Test Suite Results
 | Test Category | Verdict | Description |

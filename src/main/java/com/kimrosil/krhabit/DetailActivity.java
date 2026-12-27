@@ -64,6 +64,7 @@ public class DetailActivity extends Activity {
         } else {
             setTheme(R.style.AppTheme);
         }
+        AccentPalette.applyOverlay(this);
 
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_detail);

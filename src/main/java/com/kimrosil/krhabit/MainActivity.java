@@ -47,6 +47,7 @@ public class MainActivity extends Activity {
     private DatabaseHelper dbHelper;
     private FirebaseSyncEngine syncEngine;
     private int themeMode = 0; // 0 = Auto, 1 = Light, 2 = Dark
+    private String accentScheme = AccentPalette.MATCHA;
 
     private View viewSyncDot;
     private TextView tvSyncIndicator;
@@ -91,6 +92,7 @@ public class MainActivity extends Activity {
         } else {
             setTheme(R.style.AppTheme);
         }
+        accentScheme = AccentPalette.applyOverlay(this);
 
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
@@ -164,7 +166,8 @@ public class MainActivity extends Activity {
         super.onResume();
         SharedPreferences sp = getSharedPreferences("kr_habit_theme", Context.MODE_PRIVATE);
         int savedMode = sp.getInt("theme_mode", 0);
-        if (savedMode != themeMode) {
+        String savedAccent = AccentPalette.getSavedScheme(this);
+        if (savedMode != themeMode || !savedAccent.equals(accentScheme)) {
             recreate();
             return;
         }

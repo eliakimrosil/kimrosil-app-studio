@@ -37,6 +37,7 @@ public class SettingsActivity extends Activity {
     private DatabaseHelper dbHelper;
     private FirebaseSyncEngine syncEngine;
     private int themeMode = 0; // 0 = Auto, 1 = Light, 2 = Dark
+    private String accentScheme = AccentPalette.MATCHA;
 
     private TextView tvUserName;
     private TextView tvUserEmail;
@@ -72,6 +73,7 @@ public class SettingsActivity extends Activity {
         } else {
             setTheme(R.style.AppTheme);
         }
+        accentScheme = AccentPalette.applyOverlay(this);
 
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_settings);
@@ -124,10 +126,13 @@ public class SettingsActivity extends Activity {
         layoutSignedInActions = findViewById(R.id.layoutSettingsSignedInActions);
         layoutSignedOutActions = findViewById(R.id.layoutSettingsSignedOutActions);
 
-        // Appearance segmented controls
+        // Appearance segmented controls (48dp invisible hitboxes + sleek 36dp pills)
         View btnAuto = findViewById(R.id.btnThemeAuto);
         View btnLight = findViewById(R.id.btnThemeLight);
         View btnDark = findViewById(R.id.btnThemeDark);
+        View pillAuto = findViewById(R.id.pillAuto);
+        View pillLight = findViewById(R.id.pillLight);
+        View pillDark = findViewById(R.id.pillDark);
         TextView tvAuto = findViewById(R.id.labelAuto);
         TextView tvLight = findViewById(R.id.labelLight);
         TextView tvDark = findViewById(R.id.labelDark);
@@ -136,7 +141,7 @@ public class SettingsActivity extends Activity {
         ImageView ivDark = findViewById(R.id.iconDark);
 
         updateThemeSegments(
-                new View[]{btnAuto, btnLight, btnDark},
+                new View[]{pillAuto, pillLight, pillDark},
                 new TextView[]{tvAuto, tvLight, tvDark},
                 new ImageView[]{ivAuto, ivLight, ivDark}
         );
@@ -162,6 +167,8 @@ public class SettingsActivity extends Activity {
                 setThemeMode(2);
             }
         });
+
+        setupAccentSwatches();
 
         // Cloud Sync actions
         Button btnSignIn = findViewById(R.id.btnSettingsSignIn);
@@ -361,12 +368,93 @@ public class SettingsActivity extends Activity {
         }
     }
 
+    private void setupAccentSwatches() {
+        TextView tvAccentName = findViewById(R.id.tvAccentName);
+        if (tvAccentName != null) {
+            tvAccentName.setText(AccentPalette.getLabel(accentScheme));
+        }
+
+        int[] btnIds = {
+                R.id.btnSwatchMatcha, R.id.btnSwatchSky, R.id.btnSwatchLavender,
+                R.id.btnSwatchBlush, R.id.btnSwatchHoney, R.id.btnSwatchGraphite
+        };
+        int[] ringIds = {
+                R.id.ringSwatchMatcha, R.id.ringSwatchSky, R.id.ringSwatchLavender,
+                R.id.ringSwatchBlush, R.id.ringSwatchHoney, R.id.ringSwatchGraphite
+        };
+        int[] dotIds = {
+                R.id.dotSwatchMatcha, R.id.dotSwatchSky, R.id.dotSwatchLavender,
+                R.id.dotSwatchBlush, R.id.dotSwatchHoney, R.id.dotSwatchGraphite
+        };
+        int[] chkIds = {
+                R.id.chkSwatchMatcha, R.id.chkSwatchSky, R.id.chkSwatchLavender,
+                R.id.chkSwatchBlush, R.id.chkSwatchHoney, R.id.chkSwatchGraphite
+        };
+
+        float density = getResources().getDisplayMetrics().density;
+        int hairlineColor = getColor(R.color.border_hairline);
+
+        for (int i = 0; i < AccentPalette.IDS.length; i++) {
+            final String id = AccentPalette.IDS[i];
+            boolean selected = id.equals(accentScheme);
+            int fillColor = AccentPalette.getFillColor(this, id);
+            int onFillColor = AccentPalette.getOnFillColor(this, id);
+
+            View btn = findViewById(btnIds[i]);
+            View ring = findViewById(ringIds[i]);
+            View dot = findViewById(dotIds[i]);
+            ImageView chk = findViewById(chkIds[i]);
+
+            if (dot != null) {
+                GradientDrawable dotBg = new GradientDrawable();
+                dotBg.setShape(GradientDrawable.OVAL);
+                dotBg.setColor(fillColor);
+                dotBg.setStroke(Math.max(1, Math.round(1f * density)), hairlineColor);
+                dot.setBackground(dotBg);
+            }
+
+            if (ring != null) {
+                if (selected) {
+                    GradientDrawable ringBg = new GradientDrawable();
+                    ringBg.setShape(GradientDrawable.OVAL);
+                    ringBg.setColor(Color.TRANSPARENT);
+                    ringBg.setStroke(Math.max(2, Math.round(1.5f * density)), fillColor);
+                    ring.setBackground(ringBg);
+                    ring.setVisibility(View.VISIBLE);
+                } else {
+                    ring.setVisibility(View.INVISIBLE);
+                }
+            }
+
+            if (chk != null) {
+                chk.setImageTintList(ColorStateList.valueOf(onFillColor));
+                chk.setVisibility(selected ? View.VISIBLE : View.GONE);
+            }
+
+            if (btn != null) {
+                btn.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        v.performHapticFeedback(HapticFeedbackConstants.CONFIRM);
+                        if (!id.equals(accentScheme)) {
+                            accentScheme = id;
+                            AccentPalette.saveScheme(SettingsActivity.this, id);
+                            recreate();
+                            overridePendingTransition(0, 0);
+                        }
+                    }
+                });
+            }
+        }
+    }
+
     private void setThemeMode(int mode) {
         if (themeMode != mode) {
             themeMode = mode;
             SharedPreferences sp = getSharedPreferences("kr_habit_theme", Context.MODE_PRIVATE);
             sp.edit().putInt("theme_mode", themeMode).apply();
             recreate();
+            overridePendingTransition(0, 0);
         }
     }
 
@@ -379,7 +467,7 @@ public class SettingsActivity extends Activity {
         } catch (Throwable ignored) {
         }
 
-        int activeColor = getColor(R.color.text_on_accent);
+        int activeColor = AccentPalette.resolveAttrColor(this, R.attr.colorAccentOnFill, R.color.text_on_accent);
         int inactiveColor = getColor(R.color.text_secondary);
 
         for (int i = 0; i < 3; i++) {

@@ -66,22 +66,25 @@ public class WeekRhythmView extends View {
         trackPaint.setStrokeWidth(2.4f * density);
         trackPaint.setColor(context.getColor(R.color.progress_track));
 
+        int accentFill = AccentPalette.resolveAttrColor(context, R.attr.colorAccentFill, R.color.primary_accent);
+        int onAccent = AccentPalette.resolveAttrColor(context, R.attr.colorAccentOnFill, R.color.text_on_accent);
+
         arcPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         arcPaint.setStyle(Paint.Style.STROKE);
         arcPaint.setStrokeWidth(2.6f * density);
         arcPaint.setStrokeCap(Paint.Cap.ROUND);
-        arcPaint.setColor(context.getColor(R.color.primary_accent));
+        arcPaint.setColor(accentFill);
 
         fillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         fillPaint.setStyle(Paint.Style.FILL);
-        fillPaint.setColor(context.getColor(R.color.primary_accent));
+        fillPaint.setColor(accentFill);
 
         checkPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         checkPaint.setStyle(Paint.Style.STROKE);
         checkPaint.setStrokeWidth(2.0f * density);
         checkPaint.setStrokeCap(Paint.Cap.ROUND);
         checkPaint.setStrokeJoin(Paint.Join.ROUND);
-        checkPaint.setColor(context.getColor(R.color.text_on_accent));
+        checkPaint.setColor(onAccent);
 
         todayPillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         todayPillPaint.setStyle(Paint.Style.FILL);
