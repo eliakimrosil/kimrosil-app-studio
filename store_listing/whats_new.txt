@@ -1,0 +1,5 @@
+Initial release of Cadence (v1.0.0).
+- Daily habit dashboard with one-tap toggle check-ins
+- 30-day streak heatmap and historical metrics
+- Categorization for Mind, Body, Craft, and Focus routines
+- Private, on-device SQLite storage with zero cloud dependencies
