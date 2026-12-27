@@ -1,2 +1,1 @@
-Release v1.1.0 - TorqueSpec
-Initial release of TorqueSpec: precision fastener torque calculator and thread pitch ledger
+Initial release of TorqueSpec v1.0.0 featuring offline SAE and metric fastener torque tables, thread pitch references, surface lubrication factor adjustments, and multi-unit conversions.

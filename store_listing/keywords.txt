@@ -1,1 +1,1 @@
-bolt torque chart, fastener torque specs, mechanic reference, tap drill chart, bolt tightening torque, thread pitch guide, metric bolt torque, sae grade torque
+bolt torque spec, torque table, fastener torque chart, metric bolt torque, sae grade torque, thread pitch chart, tap drill size, clamp load calculator, mechanic torque reference

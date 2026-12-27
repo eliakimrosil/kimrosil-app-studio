@@ -1,1 +1,1 @@
-Offline bolt torque charts and fastener specs for mechanics and machinists.
+Offline bolt torque tables and fastener tightening specs for mechanics.
