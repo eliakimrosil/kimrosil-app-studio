@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 500" width="1024" height="500">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E1A24" />
+      <stop offset="60%" stop-color="#080D14" />
+      <stop offset="100%" stop-color="#020408" />
+    </linearGradient>
+    <radialGradient id="glowGrad" cx="25%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FFFFFF" stroke-width="0.5" stroke-opacity="0.04"/>
+    </pattern>
+  </defs>
+
+  <rect width="1024" height="500" fill="url(#bgGrad)" />
+  <rect width="1024" height="500" fill="url(#glowGrad)" />
+  <rect width="1024" height="500" fill="url(#grid)" />
+
+  <g transform="translate(80, 130)">
+    <rect x="-10" y="-10" width="260" height="260" rx="54" fill="#00E5FF" fill-opacity="0.12" />
+    <rect x="0" y="0" width="240" height="240" rx="48" fill="#0E1A24" stroke="#00E5FF" stroke-width="2" stroke-opacity="0.4" />
+    <g transform="translate(20, 20) scale(1.85185)">
+      <path fill="#152938" d="M0,0h108v108h-108z" /><path fill="#1D394E" android:fillAlpha="0.55" d="M54,12 C77.196,12 96,30.804 96,54 C96,77.196 77.196,96 54,96 C30.804,96 12,77.196 12,54 C12,30.804 30.804,12 54,12 Z" /><path fill="#254760" android:fillAlpha="0.4" d="M54,20 C72.778,20 88,35.222 88,54 C88,72.778 72.778,88 54,88 C35.222,88 20,72.778 20,54 C20,35.222 35.222,20 54,20 Z" /><path stroke="#38BDF8" android:strokeAlpha="0.15" stroke-width="1" d="M24,54h60 M54,24v60" />
+      <path fill="#193549" d="M54,22 C67,22 82,27 82,41 C82,60 54,84 54,84 C54,84 26,60 26,41 C26,27 41,22 54,22 Z" /><path stroke="#38BDF8" stroke-width="2" android:strokeAlpha="0.4" d="M54,24 C65,24 80,28.5 80,41 C80,58.5 54,81 54,81 C54,81 28,58.5 28,41 C28,28.5 43,24 54,24 Z" /><path fill="#E0F2FE" d="M32,68 C38,62 46,63 52,67 C58,71 66,72 74,66 C75.5,64.8 77,66.4 75.8,67.8 C69.5,75 59,74 53,69.5 C47,65 40,65.5 33.5,70.5 C32.2,71.5 30.8,69.2 32,68 Z" /><path fill="#38BDF8" d="M35,67 C40,63.5 46,64.5 51,68 C53,69.5 55,70.5 58,70.8 C54,68.5 48,67 43,65 C39,63.5 36,65 35,67 Z" /><path fill="#F8FAFC" d="M47,27 L61,27 L58,40 L50,40 Z" /><path fill="#0284C7" d="M50,40 L58,40 L56,48 L52,48 Z" /><path fill="#38BDF8" d="M52,48 L56,48 L54,54 Z" /><path stroke="#00E5FF" stroke-width="1.75" stroke-linecap="round" d="M38,42 C42,38 48,36 54,36 C60,36 66,38 70,42" /><path stroke="#00E5FF" stroke-width="1.75" stroke-linecap="round" d="M35,49 C40,44 47,42 54,42 C61,42 68,44 73,49" /><path fill="#22D3EE" d="M68,31 L69.5,35 L73.5,36.5 L69.5,38 L68,42 L66.5,38 L62.5,36.5 L66.5,35 Z" /><path fill="#38BDF8" d="M38,56 L39,58.5 L41.5,59.5 L39,60.5 L38,63 L37,60.5 L34.5,59.5 L37,58.5 Z" />
+    </g>
+  </g>
+
+  <g transform="translate(390, 150)">
+    <rect x="0" y="0" width="210" height="28" rx="6" fill="#00E5FF" fill-opacity="0.15" />
+    <text x="12" y="19" font-family="sans-serif" font-size="12" font-weight="bold" fill="#00E5FF" letter-spacing="2">KIMROSIL APP STUDIO</text>
+    <text x="0" y="85" font-family="sans-serif" font-size="44" font-weight="900" fill="#FFFFFF" letter-spacing="-0.5">Caulk Bead & Skin Sentinel</text>
+    <text x="0" y="125" font-family="sans-serif" font-size="19" fill="#94A3B8">Offline workshop and tiling assistant tracking cau...</text>
+
+    <g transform="translate(0, 165)">
+      <rect x="0" y="0" width="135" height="34" rx="17" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+      <text x="16" y="22" font-family="sans-serif" font-size="12" font-weight="bold" fill="#38BDF8">⚡ 100% OFFLINE</text>
+      <rect x="145" y="0" width="160" height="34" rx="17" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+      <text x="160" y="22" font-family="sans-serif" font-size="12" font-weight="bold" fill="#34D399">🛡️ NO SUBSCRIPTION</text>
+      <rect x="315" y="0" width="165" height="34" rx="17" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+      <text x="330" y="22" font-family="sans-serif" font-size="12" font-weight="bold" fill="#F472B6">🔒 PRIVATE &amp; LOCAL</text>
+    </g>
+  </g>
+</svg>

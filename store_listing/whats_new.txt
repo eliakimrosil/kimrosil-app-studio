@@ -1,0 +1,5 @@
+Initial release of Caulk Bead & Skin Sentinel.
+- Environmental compensation calculator for silicone, polyurethane, and acrylic caulks.
+- Quick Settings tile support for rapid timer starts.
+- High-contrast jobsite interface with custom audio and haptic alerts.
+- Complete offline functionality with zero external account requirements.
