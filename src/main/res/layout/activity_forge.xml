@@ -1,0 +1,391 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/m3_surface"
+    android:fitsSystemWindows="true">
+
+    <!-- Header App Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp"
+        android:background="@color/m3_surface_container">
+
+        <Button
+            android:id="@+id/btnBack"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:text="←"
+            android:textSize="20sp"
+            android:textColor="@color/m3_on_surface"
+            android:background="?android:attr/selectableItemBackgroundBorderless" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Cozy Forest Forge"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="@color/m3_on_surface" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Weapons • Armor • Magic Altar"
+                android:textSize="12sp"
+                android:textColor="@color/m3_on_surface_variant" />
+        </LinearLayout>
+
+        <!-- Current Resources Badge -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/card_m3"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="4dp">
+
+            <TextView
+                android:id="@+id/tvForgeGold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🌰 60"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="@color/m3_tertiary"
+                android:layout_marginEnd="8dp" />
+
+            <TextView
+                android:id="@+id/tvForgeDew"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="💧 15"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="@color/m3_primary" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- 1. Weapon Forge Card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/card_m3"
+                android:padding="16dp"
+                android:layout_marginBottom="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="⚔️ Blade Anvil"
+                        android:textSize="17sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/m3_primary" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1" />
+
+                    <TextView
+                        android:id="@+id/tvWeaponTierStars"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Tier I ★"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/m3_tertiary" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvWeaponName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Acorn Dagger"
+                    android:textSize="19sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/m3_on_surface"
+                    android:layout_marginTop="6dp" />
+
+                <TextView
+                    android:id="@+id/tvWeaponStats"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="ATK: +24 • CRIT: 5%"
+                    android:textSize="13sp"
+                    android:textColor="@color/m3_on_surface_variant" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/m3_outline_variant"
+                    android:layout_marginVertical="10dp" />
+
+                <TextView
+                    android:id="@+id/tvWeaponNextDesc"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Next: Bramble Thornblade (+12 ATK, +4% CRIT)"
+                    android:textSize="13sp"
+                    android:textColor="@color/m3_primary" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginTop="12dp">
+
+                    <TextView
+                        android:id="@+id/tvWeaponCost"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Cost: 45 🌰 | 6 💧"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/m3_on_surface" />
+
+                    <Button
+                        android:id="@+id/btnUpgradeWeapon"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:text="🔨 Reforge"
+                        android:textSize="13sp"
+                        android:textColor="@color/m3_on_primary"
+                        android:background="@drawable/btn_m3_primary"
+                        android:paddingHorizontal="16dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 2. Armor Armory Card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/card_m3"
+                android:padding="16dp"
+                android:layout_marginBottom="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🛡️ Weaver Loom"
+                        android:textSize="17sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/m3_primary" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1" />
+
+                    <TextView
+                        android:id="@+id/tvArmorTierStars"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Tier I ★"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/m3_tertiary" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvArmorName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Cloverleaf Tunic"
+                    android:textSize="19sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/m3_on_surface"
+                    android:layout_marginTop="6dp" />
+
+                <TextView
+                    android:id="@+id/tvArmorStats"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="DEF: +7 • Bonus HP: +0"
+                    android:textSize="13sp"
+                    android:textColor="@color/m3_on_surface_variant" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/m3_outline_variant"
+                    android:layout_marginVertical="10dp" />
+
+                <TextView
+                    android:id="@+id/tvArmorNextDesc"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Next: Walnut Shell Plate (+45 HP, +8 DEF)"
+                    android:textSize="13sp"
+                    android:textColor="@color/m3_primary" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginTop="12dp">
+
+                    <TextView
+                        android:id="@+id/tvArmorCost"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Cost: 40 🌰 | 5 💧"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/m3_on_surface" />
+
+                    <Button
+                        android:id="@+id/btnUpgradeArmor"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:text="🛡️ Weave Plate"
+                        android:textSize="13sp"
+                        android:textColor="@color/m3_on_primary"
+                        android:background="@drawable/btn_m3_primary"
+                        android:paddingHorizontal="16dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 3. Magic Altar Card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/card_m3"
+                android:padding="16dp"
+                android:layout_marginBottom="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="✨ Magic Dewdrop Altar"
+                        android:textSize="17sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/m3_primary" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1" />
+
+                    <TextView
+                        android:id="@+id/tvMagicTierStars"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Spell I ★"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/m3_tertiary" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvMagicName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Dewdrop Shield"
+                    android:textSize="19sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/m3_on_surface"
+                    android:layout_marginTop="6dp" />
+
+                <TextView
+                    android:id="@+id/tvMagicStats"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Heal 35 HP + 25 Barrier • Cost: 15 MP"
+                    android:textSize="13sp"
+                    android:textColor="@color/m3_on_surface_variant" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/m3_outline_variant"
+                    android:layout_marginVertical="10dp" />
+
+                <TextView
+                    android:id="@+id/tvMagicNextDesc"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Next: Solar Flare (48 Radiant DMG, +15 Max MP)"
+                    android:textSize="13sp"
+                    android:textColor="@color/m3_primary" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginTop="12dp">
+
+                    <TextView
+                        android:id="@+id/tvMagicCost"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Cost: 55 🌰 | 10 💧"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/m3_on_surface" />
+
+                    <Button
+                        android:id="@+id/btnUpgradeMagic"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:text="✨ Infuse Spell"
+                        android:textSize="13sp"
+                        android:textColor="@color/m3_on_primary"
+                        android:background="@drawable/btn_m3_primary"
+                        android:paddingHorizontal="16dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

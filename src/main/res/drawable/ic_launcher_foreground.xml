@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group>
+        
+        <!-- Knight Shield: Polished Acorn Crest -->
+        <path
+            android:fillColor="#78350F"
+            android:strokeColor="#92400E"
+            android:strokeWidth="1.2"
+            android:pathData="M38,48 c0,-8 7,-14 16,-14 c9,0 16,6 16,14 c0,14 -16,26 -16,26 c0,0 -16,-12 -16,-26 z" />
+        <!-- Acorn Shield Cap Crosshatch -->
+        <path
+            android:fillColor="#451A03"
+            android:strokeColor="#78350F"
+            android:strokeWidth="1"
+            android:pathData="M38,48 c0,-8 7,-14 16,-14 c9,0 16,6 16,14 c0,2 -1,4 -2,5 c-4,-2 -9,-3 -14,-3 c-5,0 -11,1 -14,3 c-1,-1 -2,-3 -2,-5 z" />
+        <!-- Hero Leaf Sprout Plume on Top -->
+        <path
+            android:fillColor="#22C55E"
+            android:strokeColor="#16A34A"
+            android:strokeWidth="1.2"
+            android:pathData="M54,34 c-4,-12 4,-18 10,-20 c-2,6 2,12 -1,16 c-2,3 -6,4 -9,4 z" />
+        <path
+            android:fillColor="#86EFAC"
+            android:pathData="M54,34 c-1,-7 3,-11 7,-13 c-1,4 1,8 -1,10 c-1,2 -4,3 -6,3 z" />
+        <!-- Crossed Golden Sunblossom Blade -->
+        <path
+            android:fillColor="#FBBF24"
+            android:strokeColor="#D97706"
+            android:strokeWidth="1.2"
+            android:pathData="M66,28 L74,36 L48,62 L44,64 L42,60 L66,28 Z" />
+        <path
+            android:fillColor="#FEF3C7"
+            android:pathData="M68,30 L72,34 L50,56 L47,54 Z" />
+        <!-- Sword Hilt & Guard -->
+        <path
+            android:fillColor="#92400E"
+            android:pathData="M70,38 L76,32 L78,34 L72,40 Z" />
+        <path
+            android:fillColor="#451A03"
+            android:pathData="M74,30 L80,24 L82,26 L76,32 Z" />
+        <!-- Glistening Cyan Dewdrop Gem in Shield Center -->
+        <path
+            android:fillColor="#38BDF8"
+            android:pathData="M54,48 c0,0 -4,5 -4,8 a4,4 0 0 0 8,0 c0,-3 -4,-8 -4,-8 z" />
+        <path
+            android:fillColor="#E0F2FE"
+            android:pathData="M54,51 a1.5,1.5 0 1 0 3,0 a1.5,1.5 0 1 0 -3,0 z" />
+        
+    </group>
+</vector>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widgetRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/card_m3_high"
+    android:padding="12dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="🏕️ Campfire Sanctuary"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:textColor="@color/m3_primary" />
+
+        <TextView
+            android:id="@+id/tvWidgetDewdrops"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="💧 +12 Dew"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="@color/m3_tertiary" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvWidgetHeroStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Sprout Knight is resting peacefully."
+        android:textSize="11sp"
+        android:textColor="@color/m3_on_surface_variant"
+        android:layout_marginTop="4dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="8dp">
+
+        <Button
+            android:id="@+id/btnWidgetHarvest"
+            android:layout_width="0dp"
+            android:layout_height="38dp"
+            android:layout_weight="1"
+            android:text="💧 Harvest"
+            android:textSize="11sp"
+            android:textColor="@color/m3_on_primary"
+            android:background="@drawable/btn_m3_primary"
+            android:layout_marginEnd="4dp" />
+
+        <Button
+            android:id="@+id/btnWidgetRest"
+            android:layout_width="0dp"
+            android:layout_height="38dp"
+            android:layout_weight="1"
+            android:text="🏕️ Rest"
+            android:textSize="11sp"
+            android:textColor="@color/m3_on_surface"
+            android:background="@drawable/btn_m3_tonal" />
+    </LinearLayout>
+</LinearLayout>

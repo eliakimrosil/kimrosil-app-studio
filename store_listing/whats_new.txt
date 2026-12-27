@@ -1,0 +1,6 @@
+Action Combat Evolution v1.3.0!
+- Real-Time 60 FPS Fighting Arena: Freely move across the glade, jump over hazards, and execute evasive dodge rolls with invulnerability frames.
+- 3-Hit Combo Chain: String together Leaf Slashes, Acorn Jabs, and explosive Thorn Uppercut Finishers with screen shake.
+- Precision Parry System: Tap block within 220ms of enemy strikes to execute a Perfect Parry, triggering cyan shockwaves and stunning monsters.
+- Real-Time Enemy AI: Whimsical monsters telegraph attacks with visual alerts, lunges, and recovery windows.
+- Dual Tactile Control Pads: Ergonomic left thumb mobility cluster and right thumb fighting deck, plus full hardware keyboard/gamepad support.
