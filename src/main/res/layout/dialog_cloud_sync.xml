@@ -4,7 +4,7 @@
     android:layout_height="wrap_content"
     android:orientation="vertical"
     android:background="@drawable/card_surface"
-    android:padding="20dp">
+    android:padding="22dp">
 
     <!-- Header -->
     <LinearLayout
@@ -19,21 +19,28 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="Google Account"
-            android:textSize="18sp"
-            android:textStyle="bold"
+            android:textSize="20sp"
+            android:fontFamily="@font/jakarta_bold"
+            android:letterSpacing="-0.02"
             android:textColor="@color/text_primary" />
 
-        <Button
+        <FrameLayout
             android:id="@+id/btnCloseSyncDialog"
-            android:layout_width="38dp"
-            android:layout_height="38dp"
-            android:minWidth="38dp"
-            android:text="✕"
-            android:textSize="14sp"
-            android:textColor="@color/text_secondary"
-            android:background="@drawable/btn_icon"
-            android:stateListAnimator="@null"
-            android:elevation="0dp" />
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="@drawable/btn_icon_ghost"
+            android:contentDescription="Close">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_close"
+                android:tint="@color/text_secondary"
+                android:contentDescription="@null" />
+        </FrameLayout>
     </LinearLayout>
 
     <!-- User Account Profile Card -->
@@ -46,29 +53,39 @@
         android:padding="14dp"
         android:layout_marginBottom="14dp">
 
-        <!-- Avatar Container: Photo or Initial Fallback -->
         <FrameLayout
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:layout_marginEnd="12dp">
+            android:layout_width="46dp"
+            android:layout_height="46dp"
+            android:layout_marginEnd="12dp"
+            android:background="@drawable/btn_icon">
+
+            <ImageView
+                android:id="@+id/ivUserAvatarIcon"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_person"
+                android:tint="@color/text_primary"
+                android:contentDescription="@null" />
 
             <TextView
                 android:id="@+id/tvUserAvatar"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
                 android:gravity="center"
-                android:text="👤"
-                android:textSize="20sp"
-                android:textStyle="bold"
+                android:textSize="17sp"
+                android:fontFamily="@font/jakarta_bold"
                 android:textColor="@color/text_primary"
-                android:background="@drawable/bg_avatar_placeholder" />
+                android:visibility="gone" />
 
             <ImageView
                 android:id="@+id/ivUserAvatar"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="1dp"
                 android:scaleType="centerCrop"
-                android:visibility="gone" />
+                android:visibility="gone"
+                android:contentDescription="@null" />
         </FrameLayout>
 
         <LinearLayout
@@ -83,15 +100,16 @@
                 android:layout_height="wrap_content"
                 android:text="Not Signed In"
                 android:textSize="15sp"
-                android:textStyle="bold"
+                android:fontFamily="@font/jakarta_semibold"
                 android:textColor="@color/text_primary" />
 
             <TextView
                 android:id="@+id/tvUserEmail"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Sign in to sync habits across all your devices"
-                android:textSize="12sp"
+                android:text="Sync habits across your devices"
+                android:textSize="12.5sp"
+                android:fontFamily="@font/jakarta_regular"
                 android:textColor="@color/text_secondary"
                 android:maxLines="1"
                 android:ellipsize="end" />
@@ -103,12 +121,13 @@
         android:id="@+id/tvSyncStatusDetails"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Offline Mode • Local SQLite active"
-        android:textSize="12sp"
-        android:textColor="@color/text_tertiary"
-        android:layout_marginBottom="14dp" />
+        android:text="Local storage only"
+        android:textSize="12.5sp"
+        android:fontFamily="@font/jakarta_medium"
+        android:textColor="@color/text_secondary"
+        android:layout_marginBottom="16dp" />
 
-    <!-- Container for Signed-Out State -->
+    <!-- Signed-Out Actions -->
     <LinearLayout
         android:id="@+id/layoutSignedOutActions"
         android:layout_width="match_parent"
@@ -119,20 +138,21 @@
             android:id="@+id/btnPickGoogleAccountDevice"
             android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:text="Select Google Account on Device"
+            android:text="Select Google Account"
             android:textSize="14sp"
-            android:textStyle="bold"
+            android:fontFamily="@font/jakarta_semibold"
             android:textColor="@color/text_on_accent"
             android:background="@drawable/btn_primary"
             android:stateListAnimator="@null"
             android:elevation="0dp"
-            android:layout_marginBottom="12dp" />
+            android:layout_marginBottom="14dp" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Or sync using your Google email address:"
-            android:textSize="12sp"
+            android:text="Or enter your email"
+            android:textSize="12.5sp"
+            android:fontFamily="@font/jakarta_medium"
             android:textColor="@color/text_secondary"
             android:layout_marginBottom="6dp" />
 
@@ -144,13 +164,15 @@
             <EditText
                 android:id="@+id/etGoogleAccountEmail"
                 android:layout_width="0dp"
-                android:layout_height="44dp"
+                android:layout_height="48dp"
                 android:layout_weight="1"
                 android:background="@drawable/edittext_bg"
-                android:paddingHorizontal="12dp"
-                android:hint="eliakimrosilarts@gmail.com"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:hint="name@gmail.com"
                 android:inputType="textEmailAddress"
-                android:textSize="13sp"
+                android:textSize="13.5sp"
+                android:fontFamily="@font/jakarta_regular"
                 android:textColor="@color/text_primary"
                 android:textColorHint="@color/text_tertiary"
                 android:layout_marginEnd="8dp" />
@@ -158,11 +180,12 @@
             <Button
                 android:id="@+id/btnConnectManualEmail"
                 android:layout_width="wrap_content"
-                android:layout_height="44dp"
-                android:paddingHorizontal="16dp"
+                android:layout_height="48dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
                 android:text="Connect"
-                android:textSize="13sp"
-                android:textStyle="bold"
+                android:textSize="13.5sp"
+                android:fontFamily="@font/jakarta_semibold"
                 android:textColor="@color/text_on_accent"
                 android:background="@drawable/btn_primary"
                 android:stateListAnimator="@null"
@@ -170,7 +193,7 @@
         </LinearLayout>
     </LinearLayout>
 
-    <!-- Container for Signed-In State -->
+    <!-- Signed-In Actions -->
     <LinearLayout
         android:id="@+id/layoutSignedInActions"
         android:layout_width="match_parent"
@@ -181,23 +204,24 @@
         <Button
             android:id="@+id/btnSwitchGoogleAccount"
             android:layout_width="match_parent"
-            android:layout_height="46dp"
+            android:layout_height="48dp"
             android:text="Switch Google Account"
-            android:textSize="13sp"
-            android:textStyle="bold"
+            android:textSize="13.5sp"
+            android:fontFamily="@font/jakarta_semibold"
             android:textColor="@color/text_primary"
             android:background="@drawable/btn_secondary"
             android:stateListAnimator="@null"
             android:elevation="0dp"
-            android:layout_marginBottom="8dp" />
+            android:layout_marginBottom="10dp" />
 
         <Button
             android:id="@+id/btnGoogleSignOut"
             android:layout_width="match_parent"
-            android:layout_height="44dp"
-            android:text="Sign Out (Keep Local Only)"
-            android:textSize="13sp"
-            android:textColor="@color/cat_body"
+            android:layout_height="46dp"
+            android:text="Sign Out"
+            android:textSize="13.5sp"
+            android:fontFamily="@font/jakarta_semibold"
+            android:textColor="@color/destructive"
             android:background="@drawable/btn_icon"
             android:stateListAnimator="@null"
             android:elevation="0dp" />

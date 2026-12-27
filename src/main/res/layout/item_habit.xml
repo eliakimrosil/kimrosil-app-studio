@@ -3,140 +3,157 @@
     android:id="@+id/cardHabitItem"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
     android:background="@drawable/card_surface"
     android:paddingStart="14dp"
-    android:paddingEnd="12dp"
-    android:paddingTop="10dp"
-    android:paddingBottom="10dp"
+    android:paddingEnd="10dp"
+    android:paddingTop="11dp"
+    android:paddingBottom="11dp"
     android:layout_marginBottom="8dp">
 
-    <!-- Row 1: Habit Title & Inline Badges on Left | Compact Check-In Button on Right -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical">
+    <!-- Left Architectural Pigment Bar -->
+    <View
+        android:id="@+id/viewAccentBar"
+        android:layout_width="3.5dp"
+        android:layout_height="34dp"
+        android:layout_marginEnd="13dp" />
 
-        <!-- Title & Badges Sub-Container -->
-        <LinearLayout
-            android:layout_width="0dp"
+    <!-- Center Content Column -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingEnd="8dp">
+
+        <!-- Habit Title -->
+        <TextView
+            android:id="@+id/tvHabitTitle"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
+            android:text="Drink 2L Water"
+            android:textSize="15.5sp"
+            android:fontFamily="@font/jakarta_semibold"
+            android:letterSpacing="-0.01"
+            android:textColor="@color/text_primary"
+            android:maxLines="1"
+            android:ellipsize="end" />
+
+        <!-- Quiet Vector-Icon Metadata Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="center_vertical"
-            android:paddingEnd="10dp">
+            android:layout_marginTop="4dp">
 
-            <TextView
-                android:id="@+id/tvHabitTitle"
-                android:layout_width="0dp"
+            <!-- Reminder Time (Only shown when enabled) -->
+            <LinearLayout
+                android:id="@+id/layoutReminderMeta"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Drink 2L Water"
-                android:textSize="15sp"
-                android:textStyle="bold"
-                android:textColor="@color/text_primary"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginEnd="7dp"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="12.5dp"
+                    android:layout_height="12.5dp"
+                    android:src="@drawable/ic_bell"
+                    android:tint="@color/text_tertiary"
+                    android:layout_marginEnd="4dp"
+                    android:contentDescription="@null" />
+
+                <TextView
+                    android:id="@+id/tvReminderBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="8:00 AM"
+                    android:textSize="12sp"
+                    android:fontFamily="@font/jakarta_medium"
+                    android:fontFeatureSettings="tnum"
+                    android:textColor="@color/text_secondary" />
+            </LinearLayout>
+
+            <!-- Active Streak (Only shown when streak > 0) -->
+            <LinearLayout
+                android:id="@+id/layoutStreakMeta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginEnd="7dp"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="13dp"
+                    android:layout_height="13dp"
+                    android:src="@drawable/ic_flame"
+                    android:tint="@color/metric_streak"
+                    android:layout_marginEnd="3dp"
+                    android:contentDescription="@null" />
+
+                <TextView
+                    android:id="@+id/tvStreakBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0d"
+                    android:textSize="12sp"
+                    android:fontFamily="@font/jakarta_semibold"
+                    android:fontFeatureSettings="tnum"
+                    android:textColor="@color/metric_streak" />
+            </LinearLayout>
+
+            <!-- Quiet Frequency & Strength Meta -->
+            <TextView
+                android:id="@+id/tvMetaSummary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Daily"
+                android:textSize="12sp"
+                android:fontFamily="@font/jakarta_medium"
+                android:fontFeatureSettings="tnum"
+                android:textColor="@color/text_tertiary"
                 android:maxLines="1"
                 android:ellipsize="end" />
-
-            <!-- Compact Reminder Bell Badge -->
-            <TextView
-                android:id="@+id/tvReminderBadge"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="🔔 08:00 AM"
-                android:textSize="11sp"
-                android:textStyle="bold"
-                android:textColor="@color/primary_accent"
-                android:background="@drawable/chip_reminder"
-                android:paddingStart="6dp"
-                android:paddingEnd="6dp"
-                android:paddingTop="2dp"
-                android:paddingBottom="2dp"
-                android:layout_marginStart="6dp"
-                android:visibility="gone" />
-
-            <!-- Compact Streak Flame Pill -->
-            <TextView
-                android:id="@+id/tvStreakBadge"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="🔥 0d"
-                android:textSize="11sp"
-                android:textStyle="bold"
-                android:textColor="@color/metric_streak"
-                android:background="@drawable/chip_streak"
-                android:paddingStart="6dp"
-                android:paddingEnd="6dp"
-                android:paddingTop="2dp"
-                android:paddingBottom="2dp"
-                android:layout_marginStart="6dp" />
         </LinearLayout>
 
-        <!-- Compact 40x40dp Check-In Button -->
-        <Button
-            android:id="@+id/btnCheckIn"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:minWidth="40dp"
-            android:minHeight="40dp"
-            android:text="✓"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:textColor="@color/text_secondary"
-            android:background="@drawable/btn_checkin_pending"
-            android:stateListAnimator="@null"
-            android:elevation="0dp"
-            android:padding="0dp" />
-    </LinearLayout>
-
-    <!-- Row 2: Frequency & Strength Score on Left | 14-Day Micro Heatmap on Right -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:layout_marginTop="6dp">
-
-        <TextView
-            android:id="@+id/tvFrequencyTarget"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Daily"
-            android:textSize="11sp"
-            android:textColor="@color/text_tertiary" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text=" • "
-            android:textSize="11sp"
-            android:textColor="@color/text_tertiary" />
-
-        <TextView
-            android:id="@+id/tvStrengthScore"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="85%"
-            android:textSize="11sp"
-            android:textStyle="bold"
-            android:textColor="@color/metric_strength" />
-
-        <!-- 14-Day Micro Heatmap Dots Container -->
+        <!-- 14-Day Micro Consistency Strip -->
         <LinearLayout
             android:id="@+id/layoutMicroHeatmap"
-            android:layout_width="0dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="end|center_vertical"
-            android:orientation="horizontal" />
+            android:orientation="horizontal"
+            android:gravity="start|center_vertical"
+            android:layout_marginTop="7dp" />
     </LinearLayout>
 
-    <!-- Hidden description element for compatibility -->
-    <TextView
-        android:id="@+id/tvHabitDesc"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:visibility="gone" />
+    <!-- Signature Circular Momentum Check-In Control (48dp touch target, 38dp visual ring) -->
+    <FrameLayout
+        android:id="@+id/btnCheckIn"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="Toggle habit completion">
+
+        <FrameLayout
+            android:id="@+id/viewCheckCircle"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_gravity="center">
+
+            <ImageView
+                android:id="@+id/ivCheckIcon"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_check"
+                android:visibility="invisible"
+                android:contentDescription="@null" />
+        </FrameLayout>
+    </FrameLayout>
 
 </LinearLayout>

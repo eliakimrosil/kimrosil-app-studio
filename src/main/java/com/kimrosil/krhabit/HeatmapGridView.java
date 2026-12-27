@@ -2,149 +2,314 @@ package com.kimrosil.krhabit;
 
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.RectF;
+import android.graphics.Typeface;
 import android.util.AttributeSet;
+import android.view.HapticFeedbackConstants;
+import android.view.MotionEvent;
 import android.view.View;
 
-import java.util.ArrayList;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
+import java.util.Set;
 
 /**
- * HeatmapGridView renders a multi-week consistency matrix.
+ * Calendar-aligned 10-Week Consistency Heatmap with real weekday rows (Mon–Sun),
+ * accurate month headers, Today outline anchor, and interactive tap-to-toggle backfill.
  */
 public class HeatmapGridView extends View {
 
+    public interface OnDayToggleListener {
+        void onDayToggled(String dateStr);
+    }
+
+    private static final int ROWS = 7;  // Mon (0) .. Sun (6)
+    private static final int COLS = 10; // 10 calendar weeks (~70 days)
+    private static final String[] ROW_LABELS = {"M", "", "W", "", "F", "", "S"};
+
     private Paint paintCell;
-    private Paint paintText;
-    private RectF rectCell;
+    private Paint paintTodayStroke;
+    private Paint paintLabel;
+    private final RectF rectCell = new RectF();
 
-    private List<Boolean> historyData = new ArrayList<>();
-    private int rows = 7; // 7 days of the week
-    private int cols = 9; // ~9 weeks (63 days)
+    private final Set<String> completedDates = new HashSet<>();
+    private final String[][] cellDates = new String[COLS][ROWS];
+    private final boolean[][] cellFuture = new boolean[COLS][ROWS];
+    private final String[] colMonthLabels = new String[COLS];
 
-    private int colorLevel0 = 0xFF18241D;
-    private int colorLevel1 = 0xFF114528;
-    private int colorLevel2 = 0xFF059669;
-    private int colorLevel3 = 0xFF00E676;
+    private int colorEmpty;
+    private int colorDone;
+    private int colorTodayRing;
+    private float density;
+
+    // Layout metrics cached for hit-testing
+    private float gridStartX, gridStartY, cellSize, cellSpacing;
+    private OnDayToggleListener dayToggleListener;
 
     public HeatmapGridView(Context context) {
         super(context);
-        init();
+        init(context);
     }
 
     public HeatmapGridView(Context context, AttributeSet attrs) {
         super(context, attrs);
-        init();
+        init(context);
     }
 
     public HeatmapGridView(Context context, AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
-        init();
+        init(context);
     }
 
-    private void init() {
+    private void init(Context context) {
+        density = context.getResources().getDisplayMetrics().density;
+
+        colorEmpty = context.getColor(R.color.heatmap_0);
+        colorDone = context.getColor(R.color.primary_accent);
+        colorTodayRing = context.getColor(R.color.text_primary);
+
         paintCell = new Paint(Paint.ANTI_ALIAS_FLAG);
-        paintText = new Paint(Paint.ANTI_ALIAS_FLAG);
-        paintText.setTextSize(26f);
-        paintText.setColor(0xFF94A3B8);
+        paintCell.setStyle(Paint.Style.FILL);
 
-        rectCell = new RectF();
+        paintTodayStroke = new Paint(Paint.ANTI_ALIAS_FLAG);
+        paintTodayStroke.setStyle(Paint.Style.STROKE);
+        paintTodayStroke.setStrokeWidth(1.6f * density);
+        paintTodayStroke.setColor(colorTodayRing);
 
-        // Resolve colors from resources if available
+        paintLabel = new Paint(Paint.ANTI_ALIAS_FLAG);
+        paintLabel.setTextSize(10.5f * density);
+        paintLabel.setColor(context.getColor(R.color.text_tertiary));
         try {
-            colorLevel0 = getContext().getColor(R.color.heatmap_0);
-            colorLevel1 = getContext().getColor(R.color.heatmap_1);
-            colorLevel2 = getContext().getColor(R.color.heatmap_2);
-            colorLevel3 = getContext().getColor(R.color.heatmap_3);
+            Typeface tf = context.getResources().getFont(R.font.jakarta_medium);
+            if (tf != null) paintLabel.setTypeface(tf);
         } catch (Throwable ignored) {
         }
+
+        buildCalendarMatrix();
     }
 
-    public void setHistory(List<Boolean> history) {
-        if (history != null) {
-            this.historyData = new ArrayList<>(history);
-        } else {
-            this.historyData.clear();
+    private void buildCalendarMatrix() {
+        SimpleDateFormat isoFmt = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
+        SimpleDateFormat monthFmt = new SimpleDateFormat("MMM", Locale.US);
+
+        Calendar today = Calendar.getInstance();
+        today.set(Calendar.HOUR_OF_DAY, 0);
+        today.set(Calendar.MINUTE, 0);
+        today.set(Calendar.SECOND, 0);
+        today.set(Calendar.MILLISECOND, 0);
+        long todayMs = today.getTimeInMillis();
+
+        // Map Calendar.DAY_OF_WEEK (Sun=1, Mon=2..Sat=7) -> Mon=0..Sun=6
+        int dow = today.get(Calendar.DAY_OF_WEEK);
+        int todayRow = (dow == Calendar.SUNDAY) ? 6 : (dow - Calendar.MONDAY);
+
+        // Start of current week (Monday)
+        Calendar startMonday = (Calendar) today.clone();
+        startMonday.add(Calendar.DAY_OF_YEAR, -todayRow);
+        // Go back (COLS - 1) weeks
+        startMonday.add(Calendar.WEEK_OF_YEAR, -(COLS - 1));
+
+        int prevMonth = -1;
+        for (int c = 0; c < COLS; c++) {
+            colMonthLabels[c] = null;
+            for (int r = 0; r < ROWS; r++) {
+                Calendar cellCal = (Calendar) startMonday.clone();
+                cellCal.add(Calendar.DAY_OF_YEAR, c * 7 + r);
+                cellDates[c][r] = isoFmt.format(cellCal.getTime());
+                cellFuture[c][r] = cellCal.getTimeInMillis() > todayMs;
+
+                int m = cellCal.get(Calendar.MONTH);
+                if (r == 0 && m != prevMonth) {
+                    colMonthLabels[c] = monthFmt.format(cellCal.getTime());
+                    prevMonth = m;
+                }
+            }
         }
+    }
+
+    public void setOnDayToggleListener(OnDayToggleListener listener) {
+        this.dayToggleListener = listener;
+    }
+
+    public void setCompletedDates(Set<String> dates) {
+        completedDates.clear();
+        if (dates != null) {
+            completedDates.addAll(dates);
+        }
+        buildCalendarMatrix();
+        invalidate();
+    }
+
+    /**
+     * Backward-compatible setter from chronological boolean history ending today.
+     */
+    public void setHistory(List<Boolean> history) {
+        completedDates.clear();
+        if (history != null && !history.isEmpty()) {
+            SimpleDateFormat isoFmt = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
+            Calendar cal = Calendar.getInstance();
+            int n = history.size();
+            for (int i = 0; i < n; i++) {
+                Boolean done = history.get(i);
+                if (done != null && done) {
+                    Calendar c = (Calendar) cal.clone();
+                    c.add(Calendar.DAY_OF_YEAR, -(n - 1 - i));
+                    completedDates.add(isoFmt.format(c.getTime()));
+                }
+            }
+        }
+        buildCalendarMatrix();
         invalidate();
     }
 
     public void setAccentColor(int color) {
-        this.colorLevel3 = color;
-        this.colorLevel2 = blendColors(color, colorLevel0, 0.65f);
-        this.colorLevel1 = blendColors(color, colorLevel0, 0.35f);
+        this.colorDone = color;
         invalidate();
     }
 
-    private int blendColors(int fg, int bg, float ratio) {
-        float inv = 1f - ratio;
-        int r = (int) (android.graphics.Color.red(fg) * ratio + android.graphics.Color.red(bg) * inv);
-        int g = (int) (android.graphics.Color.green(fg) * ratio + android.graphics.Color.green(bg) * inv);
-        int b = (int) (android.graphics.Color.blue(fg) * ratio + android.graphics.Color.blue(bg) * inv);
-        return android.graphics.Color.rgb(r, g, b);
+    public int countVisibleCompletions() {
+        int count = 0;
+        for (int c = 0; c < COLS; c++) {
+            for (int r = 0; r < ROWS; r++) {
+                if (!cellFuture[c][r] && completedDates.contains(cellDates[c][r])) {
+                    count++;
+                }
+            }
+        }
+        return count;
+    }
+
+    public int countVisibleActiveDays() {
+        int count = 0;
+        for (int c = 0; c < COLS; c++) {
+            for (int r = 0; r < ROWS; r++) {
+                if (!cellFuture[c][r]) count++;
+            }
+        }
+        return count;
     }
 
     @Override
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
+        float w = getWidth();
+        float h = getHeight();
+        if (w <= 0 || h <= 0) return;
 
-        int totalDays = rows * cols; // 63 days
-        float width = getWidth();
-        float height = getHeight();
+        String todayStr = DatabaseHelper.getTodayDateString();
 
-        if (width <= 0 || height <= 0) return;
+        float leftLabelSpace = 20f * density;
+        float topLabelSpace = 18f * density;
+        float rightPad = 2f * density;
+        float bottomPad = 4f * density;
 
-        float paddingLeft = 16f;
-        float paddingTop = 12f;
-        float paddingRight = 16f;
-        float paddingBottom = 12f;
+        float availW = w - leftLabelSpace - rightPad;
+        float availH = h - topLabelSpace - bottomPad;
 
-        float availableWidth = width - paddingLeft - paddingRight;
-        float availableHeight = height - paddingTop - paddingBottom;
+        cellSpacing = 5f * density;
+        float maxCellW = (availW - (COLS - 1) * cellSpacing) / COLS;
+        float maxCellH = (availH - (ROWS - 1) * cellSpacing) / ROWS;
+        cellSize = Math.max(4f * density, Math.min(maxCellW, maxCellH));
 
-        float spacing = 8f;
-        float cellWidth = (availableWidth - (cols - 1) * spacing) / cols;
-        float cellHeight = (availableHeight - (rows - 1) * spacing) / rows;
-        float cellSize = Math.min(cellWidth, cellHeight);
+        float totalGridW = COLS * cellSize + (COLS - 1) * cellSpacing;
+        float totalGridH = ROWS * cellSize + (ROWS - 1) * cellSpacing;
 
-        // Center matrix
-        float startX = paddingLeft + (availableWidth - (cols * cellSize + (cols - 1) * spacing)) / 2f;
-        float startY = paddingTop + (availableHeight - (rows * cellSize + (rows - 1) * spacing)) / 2f;
+        gridStartX = leftLabelSpace + Math.max(0f, (availW - totalGridW) / 2f);
+        gridStartY = topLabelSpace + Math.max(0f, (availH - totalGridH) / 2f);
 
-        int dataSize = historyData.size();
+        float cornerR = Math.min(4.5f * density, cellSize * 0.28f);
 
-        for (int c = 0; c < cols; c++) {
-            for (int r = 0; r < rows; r++) {
-                int dayIndex = c * rows + r;
-                int dataIndex = dataSize - totalDays + dayIndex;
-
-                boolean completed = false;
-                if (dataIndex >= 0 && dataIndex < dataSize) {
-                    Boolean val = historyData.get(dataIndex);
-                    completed = val != null && val;
+        // Draw Month Headers (prevent cramped adjacent labels on 1-week stub columns)
+        paintLabel.setTextAlign(Paint.Align.LEFT);
+        int lastDrawnCol = -3;
+        for (int c = 0; c < COLS; c++) {
+            if (colMonthLabels[c] != null) {
+                // Skip column 0 stub label if column 1 immediately starts a new month
+                if (c == 0 && COLS > 1 && colMonthLabels[1] != null) {
+                    continue;
                 }
-
-                float left = startX + c * (cellSize + spacing);
-                float top = startY + r * (cellSize + spacing);
-                float right = left + cellSize;
-                float bottom = top + cellSize;
-
-                rectCell.set(left, top, right, bottom);
-
-                if (completed) {
-                    paintCell.setColor(colorLevel3);
-                } else if (dataIndex >= 0 && dataIndex < dataSize) {
-                    paintCell.setColor(colorLevel0);
-                } else {
-                    // Pre-creation historical dates
-                    paintCell.setColor(colorLevel0);
-                    paintCell.setAlpha(80);
+                if (c - lastDrawnCol >= 2) {
+                    float x = gridStartX + c * (cellSize + cellSpacing);
+                    canvas.drawText(colMonthLabels[c], x, gridStartY - 6f * density, paintLabel);
+                    lastDrawnCol = c;
                 }
-
-                canvas.drawRoundRect(rectCell, 8f, 8f, paintCell);
-                paintCell.setAlpha(255);
             }
         }
+
+        // Draw Weekday Row Labels
+        paintLabel.setTextAlign(Paint.Align.CENTER);
+        Paint.FontMetrics fm = paintLabel.getFontMetrics();
+        float textCenterOffset = -(fm.ascent + fm.descent) / 2f;
+        for (int r = 0; r < ROWS; r++) {
+            if (!ROW_LABELS[r].isEmpty()) {
+                float cy = gridStartY + r * (cellSize + cellSpacing) + (cellSize / 2f);
+                canvas.drawText(ROW_LABELS[r], gridStartX - 12f * density, cy + textCenterOffset, paintLabel);
+            }
+        }
+
+        // Draw Calendar Cells
+        for (int c = 0; c < COLS; c++) {
+            for (int r = 0; r < ROWS; r++) {
+                float left = gridStartX + c * (cellSize + cellSpacing);
+                float top = gridStartY + r * (cellSize + cellSpacing);
+                rectCell.set(left, top, left + cellSize, top + cellSize);
+
+                if (cellFuture[c][r]) {
+                    paintCell.setColor(colorEmpty);
+                    paintCell.setAlpha(70);
+                    canvas.drawRoundRect(rectCell, cornerR, cornerR, paintCell);
+                    paintCell.setAlpha(255);
+                    continue;
+                }
+
+                String dateStr = cellDates[c][r];
+                boolean done = completedDates.contains(dateStr);
+                boolean isToday = todayStr.equals(dateStr);
+
+                paintCell.setColor(done ? colorDone : colorEmpty);
+                paintCell.setAlpha(255);
+                canvas.drawRoundRect(rectCell, cornerR, cornerR, paintCell);
+
+                if (isToday) {
+                    float inset = 1.0f * density;
+                    rectCell.inset(inset, inset);
+                    paintTodayStroke.setColor(done ? HabitColors.getContrastIconColor(colorDone) : colorTodayRing);
+                    paintTodayStroke.setAlpha(done ? 180 : 140);
+                    canvas.drawRoundRect(rectCell, Math.max(2f, cornerR - inset), Math.max(2f, cornerR - inset), paintTodayStroke);
+                }
+            }
+        }
+    }
+
+    @Override
+    public boolean onTouchEvent(MotionEvent event) {
+        if (dayToggleListener == null) return super.onTouchEvent(event);
+
+        if (event.getAction() == MotionEvent.ACTION_UP) {
+            float x = event.getX();
+            float y = event.getY();
+            float step = cellSize + cellSpacing;
+            if (step > 0 && x >= gridStartX && y >= gridStartY) {
+                int c = (int) ((x - gridStartX) / step);
+                int r = (int) ((y - gridStartY) / step);
+                if (c >= 0 && c < COLS && r >= 0 && r < ROWS && !cellFuture[c][r]) {
+                    float cellLocalX = (x - gridStartX) - c * step;
+                    float cellLocalY = (y - gridStartY) - r * step;
+                    if (cellLocalX <= cellSize + cellSpacing * 0.5f && cellLocalY <= cellSize + cellSpacing * 0.5f) {
+                        performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
+                        dayToggleListener.onDayToggled(cellDates[c][r]);
+                        return true;
+                    }
+                }
+            }
+        } else if (event.getAction() == MotionEvent.ACTION_DOWN) {
+            return true;
+        }
+        return super.onTouchEvent(event);
     }
 }

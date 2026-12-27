@@ -6,91 +6,121 @@
     android:background="@color/bg_primary"
     android:fitsSystemWindows="true">
 
-    <!-- Top Action Bar -->
+    <!-- Seamless Editorial Top Header -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
-        android:paddingTop="12dp"
-        android:paddingBottom="12dp"
-        android:background="@color/bg_surface">
+        android:paddingStart="20dp"
+        android:paddingEnd="14dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="8dp"
+        android:background="@color/bg_primary">
 
         <LinearLayout
             android:id="@+id/layoutBrandHeader"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:clickable="true"
+            android:focusable="true">
 
             <TextView
                 android:id="@+id/tvAppBrand"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/app_name"
-                android:textSize="22sp"
-                android:textStyle="bold"
+                android:textSize="25sp"
+                android:fontFamily="@font/jakarta_bold"
+                android:letterSpacing="-0.03"
                 android:textColor="@color/text_primary" />
 
-            <TextView
-                android:id="@+id/tvSyncIndicator"
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="● Local Storage"
-                android:textSize="11sp"
-                android:textColor="@color/text_tertiary" />
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="2dp">
+
+                <View
+                    android:id="@+id/viewSyncDot"
+                    android:layout_width="6dp"
+                    android:layout_height="6dp"
+                    android:layout_marginEnd="6dp" />
+
+                <TextView
+                    android:id="@+id/tvSyncIndicator"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Today · Local"
+                    android:textSize="12.5sp"
+                    android:fontFamily="@font/jakarta_medium"
+                    android:textColor="@color/text_secondary" />
+            </LinearLayout>
         </LinearLayout>
 
-        <!-- New Habit Action Button -->
-        <ImageButton
+        <!-- Primary Add Habit Button (48dp touch target, 40dp visual squircle) -->
+        <FrameLayout
             android:id="@+id/btnAddNewHabit"
-            android:layout_width="38dp"
-            android:layout_height="38dp"
-            android:layout_marginEnd="8dp"
-            android:background="@drawable/btn_icon"
-            android:src="@drawable/ic_add"
-            android:tint="@color/primary_accent"
-            android:scaleType="centerInside"
-            android:padding="8dp"
-            android:contentDescription="New Habit"
-            android:stateListAnimator="@null"
-            android:elevation="0dp" />
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="New Habit">
 
-        <!-- Unified Google Account & Settings Avatar Button -->
+            <FrameLayout
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center"
+                android:background="@drawable/btn_primary">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_add"
+                    android:tint="@color/text_on_accent"
+                    android:contentDescription="@null" />
+            </FrameLayout>
+        </FrameLayout>
+
+        <!-- Unified Account & Settings Button (48dp touch target, 40dp matching squircle) -->
         <FrameLayout
             android:id="@+id/btnAccount"
-            android:layout_width="38dp"
-            android:layout_height="38dp"
-            android:background="@drawable/btn_icon"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:clickable="true"
             android:focusable="true"
             android:contentDescription="Settings and Account">
 
-            <TextView
-                android:id="@+id/tvTopBarAvatarText"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:text="👤"
-                android:textSize="14sp"
-                android:textColor="@color/text_primary" />
-
-            <ImageView
-                android:id="@+id/ivTopBarAvatar"
-                android:layout_width="28dp"
-                android:layout_height="28dp"
+            <FrameLayout
+                android:layout_width="40dp"
+                android:layout_height="40dp"
                 android:layout_gravity="center"
-                android:scaleType="centerCrop"
-                android:visibility="gone" />
+                android:background="@drawable/btn_icon">
+
+                <ImageView
+                    android:id="@+id/ivTopBarAvatarPlaceholder"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_person"
+                    android:tint="@color/text_primary"
+                    android:contentDescription="@null" />
+
+                <ImageView
+                    android:id="@+id/ivTopBarAvatar"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="1dp"
+                    android:scaleType="centerCrop"
+                    android:visibility="gone"
+                    android:contentDescription="@null" />
+            </FrameLayout>
         </FrameLayout>
     </LinearLayout>
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="@color/border_hairline" />
 
     <com.kimrosil.krhabit.PullToRefreshLayout
         android:id="@+id/pullToRefreshLayout"
@@ -102,180 +132,201 @@
             android:id="@+id/mainScrollView"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:fillViewport="true">
+            android:fillViewport="true"
+            android:overScrollMode="ifContentScrolls"
+            android:scrollbars="none">
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp">
-
-            <!-- Telemetry 3-Column Card Row with Circular Ring Gauge (krhabit.jpg) -->
             <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:background="@drawable/card_surface"
-                android:paddingTop="12dp"
-                android:paddingBottom="12dp"
-                android:paddingStart="8dp"
-                android:paddingEnd="8dp"
-                android:layout_marginBottom="12dp">
-
-                <!-- Column 1: Daily Progress with Ring Gauge (krhabit.jpg) -->
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:layout_gravity="center_vertical"
-                    android:orientation="vertical">
-
-                    <FrameLayout
-                        android:layout_width="62dp"
-                        android:layout_height="62dp"
-                        android:layout_marginBottom="4dp">
-
-                        <com.kimrosil.krhabit.RingProgressView
-                            android:id="@+id/ringProgressView"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent" />
-
-                        <TextView
-                            android:id="@+id/tvDailyProgressValue"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center"
-                            android:text="0%"
-                            android:textSize="16sp"
-                            android:textStyle="bold"
-                            android:textColor="@color/text_primary" />
-                    </FrameLayout>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/label_daily_progress"
-                        android:textSize="11sp"
-                        android:textColor="@color/text_secondary"
-                        android:gravity="center" />
-                </LinearLayout>
-
-                <View
-                    android:layout_width="1dp"
-                    android:layout_height="48dp"
-                    android:layout_gravity="center_vertical"
-                    android:background="@color/border_hairline" />
-
-                <!-- Column 2: Active Habits -->
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:layout_gravity="center_vertical"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:id="@+id/tvTotalHabitsValue"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="0"
-                        android:textSize="22sp"
-                        android:textStyle="bold"
-                        android:textColor="@color/text_primary" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/label_total_habits"
-                        android:textSize="11sp"
-                        android:textColor="@color/text_secondary"
-                        android:gravity="center"
-                        android:layout_marginTop="6dp" />
-                </LinearLayout>
-
-                <View
-                    android:layout_width="1dp"
-                    android:layout_height="48dp"
-                    android:layout_gravity="center_vertical"
-                    android:background="@color/border_hairline" />
-
-                <!-- Column 3: Top Streak -->
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:layout_gravity="center_vertical"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:id="@+id/tvTopStreakValue"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="0d"
-                        android:textSize="22sp"
-                        android:textStyle="bold"
-                        android:textColor="@color/metric_streak" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/label_best_streak"
-                        android:textSize="11sp"
-                        android:textColor="@color/text_secondary"
-                        android:gravity="center"
-                        android:layout_marginTop="6dp" />
-                </LinearLayout>
-            </LinearLayout>
-
-            <!-- Habit List / Empty State Container -->
-            <LinearLayout
-                android:id="@+id/layoutEmptyState"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:gravity="center"
-                android:padding="32dp"
-                android:visibility="gone"
-                android:background="@drawable/card_surface">
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="32dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
+                <!-- Unified Daily Momentum & 7-Day Rhythm Card -->
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="🌱"
-                    android:textSize="44sp"
-                    android:layout_marginBottom="12dp" />
+                    android:orientation="vertical"
+                    android:background="@drawable/card_surface"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="18dp"
+                    android:paddingTop="16dp"
+                    android:paddingBottom="14dp"
+                    android:layout_marginBottom="20dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="No habits tracked yet"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:textColor="@color/text_primary"
-                    android:layout_marginBottom="6dp" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
 
-                <TextView
-                    android:layout_width="wrap_content"
+                        <FrameLayout
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:layout_marginEnd="16dp">
+
+                            <com.kimrosil.krhabit.RingProgressView
+                                android:id="@+id/ringProgressView"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent" />
+
+                            <TextView
+                                android:id="@+id/tvDailyProgressValue"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:text="0%"
+                                android:textSize="13.5sp"
+                                android:fontFamily="@font/jakarta_bold"
+                                android:fontFeatureSettings="tnum"
+                                android:textColor="@color/text_primary" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvSummaryHeadline"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="0 of 0 completed"
+                                android:textSize="17sp"
+                                android:fontFamily="@font/jakarta_bold"
+                                android:letterSpacing="-0.02"
+                                android:fontFeatureSettings="tnum"
+                                android:textColor="@color/text_primary" />
+
+                            <TextView
+                                android:id="@+id/tvSummarySubtitle"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Tap any ring to check in"
+                                android:textSize="12.5sp"
+                                android:fontFamily="@font/jakarta_medium"
+                                android:fontFeatureSettings="tnum"
+                                android:textColor="@color/text_secondary"
+                                android:layout_marginTop="3dp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/divider_subtle"
+                        android:layout_marginTop="14dp"
+                        android:layout_marginBottom="10dp" />
+
+                    <!-- 7-Day Rhythm Strip -->
+                    <com.kimrosil.krhabit.WeekRhythmView
+                        android:id="@+id/weekRhythmView"
+                        android:layout_width="match_parent"
+                        android:layout_height="54dp" />
+                </LinearLayout>
+
+                <!-- Quiet Section Header -->
+                <LinearLayout
+                    android:id="@+id/layoutListHeader"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Tap '+' in the top bar to create your first daily routine and build your habit strength."
-                    android:textSize="13sp"
-                    android:textColor="@color/text_secondary"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingStart="2dp"
+                    android:paddingEnd="2dp"
+                    android:layout_marginBottom="10dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Routines"
+                        android:textSize="13.5sp"
+                        android:fontFamily="@font/jakarta_semibold"
+                        android:textColor="@color/text_secondary" />
+
+                    <TextView
+                        android:id="@+id/tvRemainingStatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=""
+                        android:textSize="12.5sp"
+                        android:fontFamily="@font/jakarta_medium"
+                        android:fontFeatureSettings="tnum"
+                        android:textColor="@color/text_tertiary" />
+                </LinearLayout>
+
+                <!-- Refined Empty State -->
+                <LinearLayout
+                    android:id="@+id/layoutEmptyState"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
                     android:gravity="center"
-                    android:lineSpacingExtra="3dp" />
+                    android:paddingStart="28dp"
+                    android:paddingEnd="28dp"
+                    android:paddingTop="36dp"
+                    android:paddingBottom="32dp"
+                    android:visibility="gone"
+                    android:background="@drawable/card_surface">
+
+                    <ImageView
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:src="@drawable/ic_empty_habits"
+                        android:layout_marginBottom="16dp"
+                        android:contentDescription="@null" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Start your first routine"
+                        android:textSize="17sp"
+                        android:fontFamily="@font/jakarta_bold"
+                        android:letterSpacing="-0.02"
+                        android:textColor="@color/text_primary"
+                        android:layout_marginBottom="6dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Small daily actions build lasting momentum. Create a habit to begin tracking."
+                        android:textSize="13.5sp"
+                        android:fontFamily="@font/jakarta_regular"
+                        android:textColor="@color/text_secondary"
+                        android:gravity="center"
+                        android:lineSpacingExtra="3dp"
+                        android:layout_marginBottom="20dp" />
+
+                    <Button
+                        android:id="@+id/btnEmptyCreateHabit"
+                        android:layout_width="wrap_content"
+                        android:layout_height="46dp"
+                        android:minWidth="148dp"
+                        android:paddingStart="22dp"
+                        android:paddingEnd="22dp"
+                        android:text="Create Habit"
+                        android:textSize="14sp"
+                        android:fontFamily="@font/jakarta_semibold"
+                        android:textColor="@color/text_on_accent"
+                        android:background="@drawable/btn_primary"
+                        android:stateListAnimator="@null"
+                        android:elevation="0dp" />
+                </LinearLayout>
+
+                <!-- Dynamic Habit Container (Reorderable via Long-Press Drag-and-Drop) -->
+                <com.kimrosil.krhabit.ReorderableLinearLayout
+                    android:id="@+id/habitListContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
             </LinearLayout>
-
-            <!-- Dynamic Habit Container (Reorderable via Long-Press Drag-and-Drop) -->
-            <com.kimrosil.krhabit.ReorderableLinearLayout
-                android:id="@+id/habitListContainer"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical" />
-
-        </LinearLayout>
-    </ScrollView>
+        </ScrollView>
     </com.kimrosil.krhabit.PullToRefreshLayout>
 
 </LinearLayout>

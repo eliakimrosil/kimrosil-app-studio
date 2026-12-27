@@ -330,7 +330,12 @@ public class ReorderableLinearLayout extends LinearLayout {
                             int pt = view.getPaddingTop();
                             int pr = view.getPaddingRight();
                             int pb = view.getPaddingBottom();
-                            view.setBackgroundResource(R.drawable.card_surface);
+                            int normalBg = R.drawable.card_surface;
+                            Object bgTag = view.getTag(R.id.cardHabitItem);
+                            if (bgTag instanceof Integer) {
+                                normalBg = (Integer) bgTag;
+                            }
+                            view.setBackgroundResource(normalBg);
                             view.setPadding(pl, pt, pr, pb);
                         }
                     })

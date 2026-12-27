@@ -4,73 +4,68 @@
     android:layout_height="wrap_content"
     android:orientation="vertical"
     android:background="@drawable/card_surface"
-    android:padding="20dp">
+    android:padding="22dp">
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Edit Habit"
-        android:textSize="18sp"
-        android:textStyle="bold"
+        android:textSize="20sp"
+        android:fontFamily="@font/jakarta_bold"
+        android:letterSpacing="-0.02"
         android:textColor="@color/text_primary"
-        android:layout_marginBottom="16dp" />
+        android:layout_marginBottom="18dp" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="HABIT NAME"
-        android:textSize="11sp"
-        android:textStyle="bold"
-        android:textColor="@color/text_tertiary"
-        android:layout_marginBottom="4dp" />
+        android:text="Name"
+        android:textSize="13sp"
+        android:fontFamily="@font/jakarta_semibold"
+        android:textColor="@color/text_secondary"
+        android:layout_marginBottom="6dp" />
 
     <EditText
         android:id="@+id/etEditHabitTitle"
         android:layout_width="match_parent"
         android:layout_height="48dp"
         android:hint="@string/hint_habit_title"
-        android:textSize="14sp"
+        android:textSize="14.5sp"
+        android:fontFamily="@font/jakarta_medium"
         android:textColor="@color/text_primary"
         android:textColorHint="@color/text_tertiary"
         android:background="@drawable/edittext_bg"
-        android:paddingStart="12dp"
-        android:paddingEnd="12dp"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
         android:inputType="textCapSentences"
         android:maxLines="1"
-        android:layout_marginBottom="14dp" />
+        android:layout_marginBottom="16dp" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="COLOR ACCENT"
-        android:textSize="11sp"
-        android:textStyle="bold"
-        android:textColor="@color/text_tertiary"
-        android:layout_marginBottom="6dp" />
+        android:text="Color"
+        android:textSize="13sp"
+        android:fontFamily="@font/jakarta_semibold"
+        android:textColor="@color/text_secondary"
+        android:layout_marginBottom="8dp" />
 
-    <HorizontalScrollView
+    <LinearLayout
+        android:id="@+id/layoutEditColorPicker"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:scrollbars="none"
-        android:overScrollMode="never"
-        android:layout_marginBottom="14dp">
-
-        <LinearLayout
-            android:id="@+id/layoutEditColorPicker"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical" />
-    </HorizontalScrollView>
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="16dp" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="DAILY REMINDER"
-        android:textSize="11sp"
-        android:textStyle="bold"
-        android:textColor="@color/text_tertiary"
-        android:layout_marginBottom="4dp" />
+        android:text="Daily reminder"
+        android:textSize="13sp"
+        android:fontFamily="@font/jakarta_semibold"
+        android:textColor="@color/text_secondary"
+        android:layout_marginBottom="6dp" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -78,32 +73,45 @@
         android:orientation="horizontal"
         android:gravity="center_vertical"
         android:background="@drawable/edittext_bg"
-        android:paddingStart="12dp"
+        android:paddingStart="14dp"
         android:paddingEnd="10dp"
-        android:layout_marginBottom="14dp">
+        android:layout_marginBottom="16dp">
+
+        <ImageView
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:src="@drawable/ic_bell"
+            android:tint="@color/text_secondary"
+            android:layout_marginEnd="10dp"
+            android:contentDescription="@null" />
 
         <TextView
             android:id="@+id/tvEditReminderLabel"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Reminder Off"
+            android:text="Off"
             android:textSize="14sp"
+            android:fontFamily="@font/jakarta_medium"
             android:textColor="@color/text_primary" />
 
         <Button
             android:id="@+id/btnEditPickReminderTime"
             android:layout_width="wrap_content"
             android:layout_height="34dp"
-            android:text="🔔 08:00 AM"
-            android:textSize="12sp"
-            android:textColor="@color/primary_accent"
+            android:minWidth="48dp"
+            android:text="8:00 AM"
+            android:textSize="12.5sp"
+            android:fontFamily="@font/jakarta_semibold"
+            android:fontFeatureSettings="tnum"
+            android:textColor="@color/text_primary"
             android:background="@drawable/btn_reminder_time"
             android:paddingStart="10dp"
             android:paddingEnd="10dp"
             android:visibility="gone"
             android:layout_marginEnd="8dp"
-            android:stateListAnimator="@null" />
+            android:stateListAnimator="@null"
+            android:elevation="0dp" />
 
         <Switch
             android:id="@+id/switchEditReminder"
@@ -114,41 +122,42 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="NOTES OR ROUTINE CUE"
-        android:textSize="11sp"
-        android:textStyle="bold"
-        android:textColor="@color/text_tertiary"
-        android:layout_marginBottom="4dp" />
+        android:text="Note or cue"
+        android:textSize="13sp"
+        android:fontFamily="@font/jakarta_semibold"
+        android:textColor="@color/text_secondary"
+        android:layout_marginBottom="6dp" />
 
     <EditText
         android:id="@+id/etEditHabitDesc"
         android:layout_width="match_parent"
         android:layout_height="48dp"
         android:hint="@string/hint_habit_desc"
-        android:textSize="14sp"
+        android:textSize="14.5sp"
+        android:fontFamily="@font/jakarta_regular"
         android:textColor="@color/text_primary"
         android:textColorHint="@color/text_tertiary"
         android:background="@drawable/edittext_bg"
-        android:paddingStart="12dp"
-        android:paddingEnd="12dp"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
         android:inputType="textCapSentences"
         android:maxLines="1"
-        android:layout_marginBottom="20dp" />
+        android:layout_marginBottom="22dp" />
 
     <!-- Action Buttons -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="end">
+        android:orientation="horizontal">
 
         <Button
             android:id="@+id/btnCancelEdit"
-            android:layout_width="wrap_content"
-            android:layout_height="44dp"
-            android:minWidth="80dp"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
             android:text="@string/action_cancel"
             android:textSize="14sp"
+            android:fontFamily="@font/jakarta_semibold"
             android:textColor="@color/text_secondary"
             android:background="@drawable/btn_secondary"
             android:stateListAnimator="@null"
@@ -157,12 +166,12 @@
 
         <Button
             android:id="@+id/btnSaveEditHabit"
-            android:layout_width="wrap_content"
-            android:layout_height="44dp"
-            android:minWidth="100dp"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1.3"
             android:text="@string/action_save"
             android:textSize="14sp"
-            android:textStyle="bold"
+            android:fontFamily="@font/jakarta_semibold"
             android:textColor="@color/text_on_accent"
             android:background="@drawable/btn_primary"
             android:stateListAnimator="@null"

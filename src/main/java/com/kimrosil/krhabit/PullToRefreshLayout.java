@@ -15,8 +15,8 @@ import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 import android.view.animation.DecelerateInterpolator;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.ProgressBar;
-import android.widget.TextView;
 
 /**
  * Pure native, ultra-lightweight pull-to-refresh layout for KR Habits.
@@ -30,7 +30,7 @@ public class PullToRefreshLayout extends FrameLayout {
 
     private View targetView;
     private FrameLayout indicatorContainer;
-    private TextView tvArrow;
+    private ImageView ivArrow;
     private ProgressBar progressBar;
 
     private int touchSlop;
@@ -103,14 +103,14 @@ public class PullToRefreshLayout extends FrameLayout {
         indicatorContainer.setVisibility(View.GONE);
         indicatorContainer.setTranslationY(-indicatorSize * 2);
 
-        tvArrow = new TextView(context);
-        LayoutParams lpArrow = new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
-        tvArrow.setLayoutParams(lpArrow);
-        tvArrow.setGravity(Gravity.CENTER);
-        tvArrow.setText("↓");
-        tvArrow.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17);
-        tvArrow.setTextColor(context.getColor(R.color.primary_accent));
-        indicatorContainer.addView(tvArrow);
+        ivArrow = new ImageView(context);
+        int arrowSize = (int) dpToPx(20);
+        LayoutParams lpArrow = new LayoutParams(arrowSize, arrowSize);
+        lpArrow.gravity = Gravity.CENTER;
+        ivArrow.setLayoutParams(lpArrow);
+        ivArrow.setImageResource(R.drawable.ic_arrow_down);
+        ivArrow.setImageTintList(ColorStateList.valueOf(context.getColor(R.color.primary_accent)));
+        indicatorContainer.addView(ivArrow);
 
         progressBar = new ProgressBar(context);
         int pbSize = (int) dpToPx(22);
@@ -302,9 +302,9 @@ public class PullToRefreshLayout extends FrameLayout {
             targetView.setTranslationY(dragDistance * 0.4f);
         }
 
-        if (tvArrow != null) {
-            tvArrow.setVisibility(View.VISIBLE);
-            tvArrow.setRotation(progress * 180f);
+        if (ivArrow != null) {
+            ivArrow.setVisibility(View.VISIBLE);
+            ivArrow.setRotation(progress * 180f);
         }
         if (progressBar != null) {
             progressBar.setVisibility(View.GONE);
@@ -329,7 +329,7 @@ public class PullToRefreshLayout extends FrameLayout {
 
         performHapticFeedback(HapticFeedbackConstants.CONFIRM);
 
-        if (tvArrow != null) tvArrow.setVisibility(View.GONE);
+        if (ivArrow != null) ivArrow.setVisibility(View.GONE);
         if (progressBar != null) progressBar.setVisibility(View.VISIBLE);
 
         animateToResting(new Runnable() {
@@ -395,9 +395,9 @@ public class PullToRefreshLayout extends FrameLayout {
                     public void onAnimationEnd(Animator animation) {
                         indicatorContainer.setVisibility(View.GONE);
                         if (progressBar != null) progressBar.setVisibility(View.GONE);
-                        if (tvArrow != null) {
-                            tvArrow.setVisibility(View.VISIBLE);
-                            tvArrow.setRotation(0);
+                        if (ivArrow != null) {
+                            ivArrow.setVisibility(View.VISIBLE);
+                            ivArrow.setRotation(0);
                         }
                         currentDragDistance = 0f;
                         hapticFired = false;
@@ -417,7 +417,7 @@ public class PullToRefreshLayout extends FrameLayout {
             if (indicatorContainer != null) {
                 indicatorContainer.setVisibility(View.VISIBLE);
                 indicatorContainer.bringToFront();
-                if (tvArrow != null) tvArrow.setVisibility(View.GONE);
+                if (ivArrow != null) ivArrow.setVisibility(View.GONE);
                 if (progressBar != null) progressBar.setVisibility(View.VISIBLE);
             }
             startRefreshing();

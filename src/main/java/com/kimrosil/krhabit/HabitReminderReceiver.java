@@ -141,7 +141,7 @@ public class HabitReminderReceiver extends BroadcastReceiver {
                 .setAutoCancel(true)
                 .setShowWhen(true)
                 .setWhen(System.currentTimeMillis())
-                .setColor(Color.parseColor("#059669"));
+                .setColor(Color.parseColor("#6CC29E"));
 
         // BigTextStyle for expandable description
         Notification.BigTextStyle bigTextStyle = new Notification.BigTextStyle()

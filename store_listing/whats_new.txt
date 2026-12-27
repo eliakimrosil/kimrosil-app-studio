@@ -1,2 +1,2 @@
-Release v1.2.35 - KR Habits
-Bespoke habit momentum notification icon and interactive check-in action
+Release v1.3.0 - KR Habits
+Complete Calm Paper UI redesign: Plus Jakarta Sans typography, Matcha Sage & 8 soft pastel stationery colors, 7-day rhythm strip, interactive 10-week heatmap, full-screen Settings, and unified 24dp vector icons

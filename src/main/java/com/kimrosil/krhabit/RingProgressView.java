@@ -10,8 +10,7 @@ import android.view.View;
 import android.view.animation.DecelerateInterpolator;
 
 /**
- * RingProgressView renders a sleek circular gauge for Today's Progress,
- * matching the visual style from Pictures/krhabit.jpg.
+ * Refined circular momentum progress gauge echoing the KR Habits icon geometry.
  */
 public class RingProgressView extends View {
 
@@ -19,6 +18,7 @@ public class RingProgressView extends View {
     private Paint progressPaint;
     private final RectF arcBounds = new RectF();
     private float currentProgress = 0f;
+    private float strokeWidthPx;
     private ValueAnimator animator;
 
     public RingProgressView(Context context) {
@@ -38,18 +38,23 @@ public class RingProgressView extends View {
 
     private void init() {
         float density = getResources().getDisplayMetrics().density;
-        float strokeWidth = 4.5f * density;
+        strokeWidthPx = 5.0f * density;
 
         trackPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         trackPaint.setStyle(Paint.Style.STROKE);
-        trackPaint.setStrokeWidth(strokeWidth);
+        trackPaint.setStrokeWidth(strokeWidthPx);
         trackPaint.setColor(getContext().getColor(R.color.progress_track));
 
         progressPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         progressPaint.setStyle(Paint.Style.STROKE);
-        progressPaint.setStrokeWidth(strokeWidth);
+        progressPaint.setStrokeWidth(strokeWidthPx);
         progressPaint.setStrokeCap(Paint.Cap.ROUND);
         progressPaint.setColor(getContext().getColor(R.color.primary_accent));
+    }
+
+    public void setAccentColor(int color) {
+        progressPaint.setColor(color);
+        invalidate();
     }
 
     public void setProgress(float targetProgress, boolean animate) {
@@ -63,8 +68,8 @@ public class RingProgressView extends View {
 
         if (animator != null && animator.isRunning()) animator.cancel();
         animator = ValueAnimator.ofFloat(this.currentProgress, clamped);
-        animator.setDuration(450);
-        animator.setInterpolator(new DecelerateInterpolator());
+        animator.setDuration(420);
+        animator.setInterpolator(new DecelerateInterpolator(2.0f));
         animator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
             @Override
             public void onAnimationUpdate(ValueAnimator animation) {
@@ -86,19 +91,15 @@ public class RingProgressView extends View {
     @Override
     protected void onSizeChanged(int w, int h, int oldw, int oldh) {
         super.onSizeChanged(w, h, oldw, oldh);
-        float density = getResources().getDisplayMetrics().density;
-        float strokeWidth = 4.5f * density;
-        float halfStroke = (strokeWidth / 2f) + (2f * density);
-        arcBounds.set(halfStroke, halfStroke, w - halfStroke, h - halfStroke);
+        float inset = (strokeWidthPx / 2f) + (1.5f * getResources().getDisplayMetrics().density);
+        arcBounds.set(inset, inset, w - inset, h - inset);
     }
 
     @Override
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        // Draw 360-degree background track
         canvas.drawOval(arcBounds, trackPaint);
 
-        // Draw progress arc starting from top (-90 degrees)
         if (currentProgress > 0f) {
             float sweepAngle = (currentProgress / 100f) * 360f;
             canvas.drawArc(arcBounds, -90f, sweepAngle, false, progressPaint);

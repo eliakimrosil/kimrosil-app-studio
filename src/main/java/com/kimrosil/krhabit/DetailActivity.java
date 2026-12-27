@@ -8,24 +8,29 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.content.res.ColorStateList;
 import android.content.res.Configuration;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.HapticFeedbackConstants;
 import android.view.LayoutInflater;
 import android.view.View;
-import android.widget.ArrayAdapter;
+import android.view.Window;
+import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.CompoundButton;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.Spinner;
 import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.TimePicker;
 import android.widget.Toast;
 
-import java.util.List;
+import java.util.Set;
 
 public class DetailActivity extends Activity {
 
@@ -77,7 +82,7 @@ public class DetailActivity extends Activity {
     }
 
     private void initViews() {
-        Button btnBack = findViewById(R.id.btnBack);
+        View btnBack = findViewById(R.id.btnBack);
         btnBack.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -86,7 +91,7 @@ public class DetailActivity extends Activity {
             }
         });
 
-        Button btnEdit = findViewById(R.id.btnEditHabit);
+        View btnEdit = findViewById(R.id.btnEditHabit);
         btnEdit.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -95,7 +100,7 @@ public class DetailActivity extends Activity {
             }
         });
 
-        Button btnDelete = findViewById(R.id.btnDeleteHabit);
+        View btnDelete = findViewById(R.id.btnDeleteHabit);
         btnDelete.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -106,43 +111,118 @@ public class DetailActivity extends Activity {
     }
 
     private void loadHabitData() {
-        DatabaseHelper.HabitItem item = dbHelper.getHabitByUuid(habitUuid);
+        final DatabaseHelper.HabitItem item = dbHelper.getHabitByUuid(habitUuid);
         if (item == null) {
             finish();
             return;
         }
 
+        View viewColorDot = findViewById(R.id.viewDetailColorDot);
         TextView tvTitle = findViewById(R.id.tvDetailTitle);
         TextView tvCategory = findViewById(R.id.tvDetailCategory);
+        View btnTodayToggle = findViewById(R.id.btnDetailTodayToggle);
+        ImageView ivTodayCheck = findViewById(R.id.ivDetailTodayCheck);
+        TextView tvTodayToggle = findViewById(R.id.tvDetailTodayToggle);
+
         TextView tvStrength = findViewById(R.id.tvDetailStrength);
         TextView tvCurrentStreak = findViewById(R.id.tvDetailCurrentStreak);
         TextView tvBestStreak = findViewById(R.id.tvDetailBestStreak);
+        TextView tvTotalCompletions = findViewById(R.id.tvDetailTotalCompletions);
+        TextView tvPeriodCount = findViewById(R.id.tvHeatmapPeriodCount);
         TextView tvNotes = findViewById(R.id.tvDetailNotes);
+        View viewLegendEmpty = findViewById(R.id.viewLegendEmpty);
+        View viewLegendDone = findViewById(R.id.viewLegendDone);
         HeatmapGridView heatmapView = findViewById(R.id.heatmapView);
+
+        final int displayColor = HabitColors.resolveDisplayColor(this, item.colorHex);
+        final int readableTextColor = HabitColors.resolveTextColor(this, item.colorHex);
+        if (viewColorDot != null) {
+            viewColorDot.setBackground(HabitColors.createDotDrawable(displayColor));
+        }
 
         tvTitle.setText(item.title);
         String freqText = item.targetDaysPerWeek == 7 ? "Daily" : item.targetDaysPerWeek + "x / week";
         if (item.reminderEnabled) {
-            tvCategory.setText("🔔 " + ReminderManager.formatReminderTime(item.reminderHour, item.reminderMinute) + " • " + freqText);
+            tvCategory.setText(freqText + " · Reminder " + ReminderManager.formatReminderTime(item.reminderHour, item.reminderMinute));
         } else {
-            tvCategory.setText(freqText + " • No reminder");
+            tvCategory.setText(freqText);
         }
 
+        // Quick Today Toggle Bar
+        if (item.isCompletedToday) {
+            btnTodayToggle.setBackground(HabitColors.createRoundedOutlineDrawable(this, displayColor, 12f));
+            tvTodayToggle.setText("Completed Today");
+            tvTodayToggle.setTextColor(readableTextColor);
+            ivTodayCheck.setVisibility(View.VISIBLE);
+            ivTodayCheck.setImageTintList(ColorStateList.valueOf(readableTextColor));
+        } else {
+            btnTodayToggle.setBackground(HabitColors.createRoundedAccentDrawable(this, displayColor, 12f));
+            int contrastInk = HabitColors.getContrastIconColor(displayColor);
+            tvTodayToggle.setText("Mark Today Done");
+            tvTodayToggle.setTextColor(contrastInk);
+            ivTodayCheck.setVisibility(View.VISIBLE);
+            ivTodayCheck.setImageTintList(ColorStateList.valueOf(contrastInk));
+        }
+
+        btnTodayToggle.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                v.performHapticFeedback(HapticFeedbackConstants.CONFIRM);
+                dbHelper.toggleCheckIn(habitUuid, DatabaseHelper.getTodayDateString());
+                loadHabitData();
+                syncIfSignedIn();
+            }
+        });
+
+        // Metrics
         tvStrength.setText(HabitMath.formatStrength(item.strengthScore));
-        int habitColor = HabitColors.parseColor(item.colorHex);
-        heatmapView.setAccentColor(habitColor);
-        tvStrength.setTextColor(habitColor);
+        tvStrength.setTextColor(readableTextColor);
         tvCurrentStreak.setText(item.currentStreak + "d");
         tvBestStreak.setText(item.bestStreak + "d");
+        if (tvTotalCompletions != null) {
+            tvTotalCompletions.setText(item.totalCompletions + (item.totalCompletions == 1 ? " day" : " days"));
+        }
 
         if (item.description != null && !item.description.trim().isEmpty()) {
             tvNotes.setText(item.description);
         } else {
-            tvNotes.setText("No ritual notes specified.");
+            tvNotes.setText("No notes added yet. Tap edit to add a routine cue.");
         }
 
-        // Setup Reminder Card
-        final DatabaseHelper.HabitItem currentItem = item;
+        // Calendar Heatmap + Interactive Backfill
+        Set<String> completedDates = dbHelper.getCompletedDatesSet(habitUuid);
+        heatmapView.setAccentColor(displayColor);
+        heatmapView.setCompletedDates(completedDates);
+        heatmapView.setOnDayToggleListener(new HeatmapGridView.OnDayToggleListener() {
+            @Override
+            public void onDayToggled(String dateStr) {
+                dbHelper.toggleCheckIn(habitUuid, dateStr);
+                loadHabitData();
+                syncIfSignedIn();
+            }
+        });
+
+        if (tvPeriodCount != null) {
+            tvPeriodCount.setText(heatmapView.countVisibleCompletions() + " / " + heatmapView.countVisibleActiveDays() + " days");
+        }
+
+        float density = getResources().getDisplayMetrics().density;
+        if (viewLegendEmpty != null) {
+            GradientDrawable gd = new GradientDrawable();
+            gd.setShape(GradientDrawable.RECTANGLE);
+            gd.setCornerRadius(2.5f * density);
+            gd.setColor(getColor(R.color.heatmap_0));
+            viewLegendEmpty.setBackground(gd);
+        }
+        if (viewLegendDone != null) {
+            GradientDrawable gd = new GradientDrawable();
+            gd.setShape(GradientDrawable.RECTANGLE);
+            gd.setCornerRadius(2.5f * density);
+            gd.setColor(displayColor);
+            viewLegendDone.setBackground(gd);
+        }
+
+        // Reminder Controls
         final Switch switchReminder = findViewById(R.id.switchDetailReminder);
         final TextView tvReminderStatus = findViewById(R.id.tvDetailReminderStatus);
         final Button btnPickTime = findViewById(R.id.btnDetailPickTime);
@@ -151,8 +231,8 @@ public class DetailActivity extends Activity {
             switchReminder.setOnCheckedChangeListener(null);
             switchReminder.setChecked(item.reminderEnabled);
             btnPickTime.setVisibility(item.reminderEnabled ? View.VISIBLE : View.GONE);
-            btnPickTime.setText("🔔 " + ReminderManager.formatReminderTime(item.reminderHour, item.reminderMinute));
-            tvReminderStatus.setText(item.reminderEnabled ? "Active at " + ReminderManager.formatReminderTime(item.reminderHour, item.reminderMinute) : "Reminder Off");
+            btnPickTime.setText(ReminderManager.formatReminderTime(item.reminderHour, item.reminderMinute));
+            tvReminderStatus.setText(item.reminderEnabled ? "Scheduled daily" : "Off");
 
             switchReminder.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
                 @Override
@@ -162,16 +242,15 @@ public class DetailActivity extends Activity {
                             requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 101);
                         }
                     }
-                    currentItem.reminderEnabled = isChecked;
-                    dbHelper.updateReminder(habitUuid, isChecked, currentItem.reminderHour, currentItem.reminderMinute);
+                    item.reminderEnabled = isChecked;
+                    dbHelper.updateReminder(habitUuid, isChecked, item.reminderHour, item.reminderMinute);
                     if (isChecked) {
-                        ReminderManager.scheduleReminder(DetailActivity.this, currentItem);
+                        ReminderManager.scheduleReminder(DetailActivity.this, item);
                     } else {
                         ReminderManager.cancelReminder(DetailActivity.this, habitUuid);
                     }
                     loadHabitData();
-                    FirebaseSyncEngine syncEngine = new FirebaseSyncEngine(DetailActivity.this, dbHelper);
-                    if (syncEngine.isSignedIn()) syncEngine.syncWithFirestore(null);
+                    syncIfSignedIn();
                 }
             });
 
@@ -181,29 +260,43 @@ public class DetailActivity extends Activity {
                     new TimePickerDialog(DetailActivity.this, new TimePickerDialog.OnTimeSetListener() {
                         @Override
                         public void onTimeSet(TimePicker view, int hourOfDay, int minute) {
-                            currentItem.reminderHour = hourOfDay;
-                            currentItem.reminderMinute = minute;
-                            currentItem.reminderEnabled = true;
+                            item.reminderHour = hourOfDay;
+                            item.reminderMinute = minute;
+                            item.reminderEnabled = true;
                             dbHelper.updateReminder(habitUuid, true, hourOfDay, minute);
-                            ReminderManager.scheduleReminder(DetailActivity.this, currentItem);
+                            ReminderManager.scheduleReminder(DetailActivity.this, item);
                             loadHabitData();
-                            FirebaseSyncEngine syncEngine = new FirebaseSyncEngine(DetailActivity.this, dbHelper);
-                            if (syncEngine.isSignedIn()) syncEngine.syncWithFirestore(null);
+                            syncIfSignedIn();
                         }
-                    }, currentItem.reminderHour, currentItem.reminderMinute, false).show();
+                    }, item.reminderHour, item.reminderMinute, false).show();
                 }
             });
         }
+    }
 
-        // Load 60-day chronological history into heatmap
-        List<Boolean> history = dbHelper.getChronologicalHistory(habitUuid, 63);
-        heatmapView.setHistory(history);
+    private void syncIfSignedIn() {
+        FirebaseSyncEngine syncEngine = new FirebaseSyncEngine(DetailActivity.this, dbHelper);
+        if (syncEngine.isSignedIn()) {
+            syncEngine.syncWithFirestore(null);
+        }
+    }
+
+    private void styleCleanDialog(AlertDialog dialog) {
+        Window window = dialog.getWindow();
+        if (window != null) {
+            window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            WindowManager.LayoutParams lp = window.getAttributes();
+            int screenWidth = getResources().getDisplayMetrics().widthPixels;
+            int marginPx = (int) (36 * getResources().getDisplayMetrics().density);
+            lp.width = screenWidth - marginPx;
+            window.setAttributes(lp);
+        }
     }
 
     private void confirmDelete() {
         new AlertDialog.Builder(this)
                 .setTitle("Delete Habit")
-                .setMessage("Are you sure you want to delete this habit and all its history? This action cannot be undone.")
+                .setMessage("Remove this habit and all of its check-in history? This cannot be undone.")
                 .setPositiveButton("Delete", new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
@@ -253,14 +346,14 @@ public class DetailActivity extends Activity {
         final int[] reminderTime = new int[]{item.reminderHour, item.reminderMinute};
         switchReminder.setChecked(item.reminderEnabled);
         btnPickTime.setVisibility(item.reminderEnabled ? View.VISIBLE : View.GONE);
-        btnPickTime.setText("🔔 " + ReminderManager.formatReminderTime(reminderTime[0], reminderTime[1]));
-        tvReminderLabel.setText(item.reminderEnabled ? "Daily at" : "Reminder Off");
+        btnPickTime.setText(ReminderManager.formatReminderTime(reminderTime[0], reminderTime[1]));
+        tvReminderLabel.setText(item.reminderEnabled ? "Daily at" : "Off");
 
         switchReminder.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
                 btnPickTime.setVisibility(isChecked ? View.VISIBLE : View.GONE);
-                tvReminderLabel.setText(isChecked ? "Daily at" : "Reminder Off");
+                tvReminderLabel.setText(isChecked ? "Daily at" : "Off");
                 if (isChecked && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                     if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
                         requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 101);
@@ -277,7 +370,7 @@ public class DetailActivity extends Activity {
                     public void onTimeSet(TimePicker view, int hourOfDay, int minute) {
                         reminderTime[0] = hourOfDay;
                         reminderTime[1] = minute;
-                        btnPickTime.setText("🔔 " + ReminderManager.formatReminderTime(hourOfDay, minute));
+                        btnPickTime.setText(ReminderManager.formatReminderTime(hourOfDay, minute));
                     }
                 }, reminderTime[0], reminderTime[1], false).show();
             }
@@ -299,7 +392,7 @@ public class DetailActivity extends Activity {
                 boolean reminderOn = switchReminder.isChecked();
 
                 if (newTitle.isEmpty()) {
-                    etTitle.setError("Please enter a habit title");
+                    etTitle.setError("Please enter a habit name");
                     return;
                 }
 
@@ -317,16 +410,12 @@ public class DetailActivity extends Activity {
 
                 dialog.dismiss();
                 loadHabitData();
-                Toast.makeText(DetailActivity.this, "Habit updated!", Toast.LENGTH_SHORT).show();
-
-                // Trigger cloud auto-sync in background if signed in
-                FirebaseSyncEngine syncEngine = new FirebaseSyncEngine(DetailActivity.this, dbHelper);
-                if (syncEngine.isSignedIn()) {
-                    syncEngine.syncWithFirestore(null);
-                }
+                Toast.makeText(DetailActivity.this, "Habit updated", Toast.LENGTH_SHORT).show();
+                syncIfSignedIn();
             }
         });
 
         dialog.show();
+        styleCleanDialog(dialog);
     }
 }

@@ -37,7 +37,7 @@ public class ReminderManager {
                 channel.enableVibration(true);
                 channel.setShowBadge(true);
                 channel.enableLights(true);
-                channel.setLightColor(android.graphics.Color.parseColor("#059669"));
+                channel.setLightColor(android.graphics.Color.parseColor("#6CC29E"));
                 nm.createNotificationChannel(channel);
             }
         }

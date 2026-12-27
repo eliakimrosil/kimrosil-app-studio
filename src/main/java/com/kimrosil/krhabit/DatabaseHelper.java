@@ -438,6 +438,13 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             item.reminderEnabled = c.getInt(c.getColumnIndexOrThrow(COL_HABIT_REMINDER_ENABLED)) == 1;
             item.reminderHour = c.getInt(c.getColumnIndexOrThrow(COL_HABIT_REMINDER_HOUR));
             item.reminderMinute = c.getInt(c.getColumnIndexOrThrow(COL_HABIT_REMINDER_MINUTE));
+            int colorIdx = c.getColumnIndex(COL_HABIT_COLOR);
+            if (colorIdx >= 0 && !c.isNull(colorIdx)) {
+                item.colorHex = c.getString(colorIdx);
+            }
+            if (item.colorHex == null || item.colorHex.trim().isEmpty()) {
+                item.colorHex = HabitColors.getColorForIndex(item.position);
+            }
             item.createdAt = c.getLong(c.getColumnIndexOrThrow(COL_HABIT_CREATED_AT));
             item.updatedAt = c.getLong(c.getColumnIndexOrThrow(COL_HABIT_UPDATED_AT));
 
@@ -506,6 +513,20 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         item.strengthScore = HabitMath.computeHabitStrength(chronological);
         item.currentStreak = HabitMath.computeCurrentStreak(reversed);
         item.bestStreak = Math.max(item.currentStreak, HabitMath.computeBestStreak(chronological));
+    }
+
+    public Set<String> getCompletedDatesSet(String habitUuid) {
+        SQLiteDatabase db = getReadableDatabase();
+        Set<String> completedDates = new HashSet<>();
+        Cursor c = db.query(TABLE_HABIT_LOGS, new String[]{COL_LOG_DATE, COL_LOG_COMPLETED},
+                COL_LOG_HABIT_UUID + " = ?", new String[]{habitUuid}, null, null, null);
+        if (c != null && c.moveToFirst()) {
+            do {
+                if (c.getInt(1) == 1) completedDates.add(c.getString(0));
+            } while (c.moveToNext());
+            c.close();
+        }
+        return completedDates;
     }
 
     public List<Boolean> getChronologicalHistory(String habitUuid, int days) {

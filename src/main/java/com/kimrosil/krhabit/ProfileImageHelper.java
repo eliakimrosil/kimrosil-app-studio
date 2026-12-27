@@ -6,6 +6,7 @@ import android.graphics.BitmapFactory;
 import android.graphics.BitmapShader;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.RectF;
 import android.graphics.Shader;
 import android.os.Handler;
 import android.os.Looper;
@@ -23,7 +24,7 @@ import java.util.concurrent.Executors;
 
 /**
  * ProfileImageHelper fetches, transforms, and caches the user's Google / Gravatar
- * profile picture as a circular image with zero external dependencies.
+ * profile picture with zero external dependencies.
  */
 public class ProfileImageHelper {
 
@@ -36,6 +37,10 @@ public class ProfileImageHelper {
     }
 
     public static void loadProfileImage(final Context context, final String email, final ImageView targetView, final ImageCallback callback) {
+        loadProfileImage(context, email, targetView, false, callback);
+    }
+
+    public static void loadProfileImage(final Context context, final String email, final ImageView targetView, final boolean squircle, final ImageCallback callback) {
         if (email == null || email.trim().isEmpty() || !email.contains("@")) {
             return;
         }
@@ -49,12 +54,12 @@ public class ProfileImageHelper {
             try {
                 Bitmap cached = BitmapFactory.decodeFile(cacheFile.getAbsolutePath());
                 if (cached != null) {
-                    final Bitmap circular = getCircularBitmap(cached);
+                    final Bitmap styled = squircle ? getRoundedBitmap(cached, 0.27f) : getCircularBitmap(cached);
                     if (targetView != null) {
-                        targetView.setImageBitmap(circular);
+                        targetView.setImageBitmap(styled);
                     }
                     if (callback != null) {
-                        callback.onLoaded(circular);
+                        callback.onLoaded(styled);
                     }
                 }
             } catch (Exception ignored) {}
@@ -79,20 +84,19 @@ public class ProfileImageHelper {
                         conn.disconnect();
 
                         if (downloaded != null) {
-                            // Save to disk cache
                             try (FileOutputStream fos = new FileOutputStream(cacheFile)) {
                                 downloaded.compress(Bitmap.CompressFormat.PNG, 95, fos);
                             } catch (Exception ignored) {}
 
-                            final Bitmap circular = getCircularBitmap(downloaded);
+                            final Bitmap styled = squircle ? getRoundedBitmap(downloaded, 0.27f) : getCircularBitmap(downloaded);
                             mainHandler.post(new Runnable() {
                                 @Override
                                 public void run() {
                                     if (targetView != null) {
-                                        targetView.setImageBitmap(circular);
+                                        targetView.setImageBitmap(styled);
                                     }
                                     if (callback != null) {
-                                        callback.onLoaded(circular);
+                                        callback.onLoaded(styled);
                                     }
                                 }
                             });
@@ -116,6 +120,19 @@ public class ProfileImageHelper {
         paint.setShader(shader);
         float r = size / 2f;
         canvas.drawCircle(r, r, r, paint);
+        return output;
+    }
+
+    public static Bitmap getRoundedBitmap(Bitmap bitmap, float cornerFraction) {
+        if (bitmap == null) return null;
+        int size = Math.min(bitmap.getWidth(), bitmap.getHeight());
+        Bitmap output = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(output);
+        Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+        BitmapShader shader = new BitmapShader(bitmap, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
+        paint.setShader(shader);
+        float radius = size * cornerFraction;
+        canvas.drawRoundRect(new RectF(0, 0, size, size), radius, radius, paint);
         return output;
     }
 
