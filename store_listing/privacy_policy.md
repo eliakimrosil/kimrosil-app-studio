@@ -20,5 +20,5 @@ The Application requests only standard runtime features necessary for tactile sh
 
 ### 4. Contact
 If you have any questions regarding this Privacy Policy, contact us at:
-- Email: eliakimrosil@gmail.com
+- Email: eliakimrosilarts@gmail.com
 - Web: https://apps.kimrosil.com/lash-gage/
