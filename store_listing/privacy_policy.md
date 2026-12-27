@@ -21,7 +21,7 @@ When using Google Sign-In, KR Habits requests basic profile information (display
 ### 3. Data Retention & Deletion (Google Play Compliance)
 You retain complete ownership of your data at all times:
 * **Local Data Deletion:** To delete all local habit records, clear the application storage in Android Settings or uninstall the app.
-* **Cloud Data Deletion:** If you synced habits with Google Cloud Firestore and wish to permanently delete your cloud records, you can disconnect and clear your data directly within the app, or email a data deletion request to **eliakimrosil@gmail.com** with your account email address. All associated cloud records will be permanently purged within 48 hours.
+* **Cloud Data Deletion:** If you synced habits with Google Cloud Firestore and wish to permanently delete your cloud records, you can disconnect and clear your data directly within the app, or email a data deletion request to **eliakimrosilarts@gmail.com** with your account email address. All associated cloud records will be permanently purged within 48 hours.
 
 ### 4. Software License
 KR Habits is proprietary freeware created and maintained by KimRosil App Studio.
