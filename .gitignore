@@ -1,4 +1,7 @@
 build/
 .gradle/
 *.apk
+*.aab
 *.idsig
+visual_audit/
+brutal_audit.png

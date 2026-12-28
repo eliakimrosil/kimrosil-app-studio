@@ -1,2 +1,2 @@
-Release v1.11.0 - KR Live Studio
-Added Dynamic Adaptive Bitrate (ABR), Mic & Game Audio Gain Mixer with Smart Voice Auto-Ducking, Privacy Shield BRB Slate Renderer, Simultaneous Local MP4 VOD Recording, RTMP Ping/Pong & Window Acknowledgement keep-alives, and 1-tap Mic/Shield/Rotate controls on the Floating Facecam PiP overlay.
+Release v1.12.0 - KR Live Studio
+v1.12.0: Broadcast Console UI redesign, 3x2 platform routing matrix, full-screen Settings with 6 Console Accents, and vector PiP controls

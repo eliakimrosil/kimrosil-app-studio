@@ -19,6 +19,7 @@ import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.content.pm.ServiceInfo;
+import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.graphics.Canvas;
 import android.graphics.Color;
@@ -27,6 +28,7 @@ import android.graphics.PixelFormat;
 import android.graphics.SurfaceTexture;
 import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.GradientDrawable;
 import android.hardware.camera2.CameraAccessException;
 import android.hardware.camera2.CameraCaptureSession;
 import android.hardware.camera2.CameraCharacteristics;
@@ -59,6 +61,9 @@ import android.os.PowerManager;
 import android.os.SystemClock;
 import android.provider.MediaStore;
 import android.provider.Settings;
+import android.text.Editable;
+import android.text.InputType;
+import android.text.TextWatcher;
 import android.util.DisplayMetrics;
 import android.util.Log;
 import android.view.Gravity;
@@ -68,7 +73,6 @@ import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.Surface;
 import android.view.TextureView;
-import android.text.InputType;
 import android.view.View;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
@@ -79,6 +83,7 @@ import android.widget.HorizontalScrollView;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.SeekBar;
 import android.widget.Switch;
 import android.widget.TextView;
@@ -116,48 +121,61 @@ public class MainActivity extends Activity {
     private static final int REQUEST_CODE_MEDIA_PROJECTION = 1001;
     private static final int REQUEST_CODE_PERMISSIONS = 1002;
     private static final int REQUEST_CODE_OVERLAY_PERMISSION = 1003;
+    private static final int REQUEST_CODE_SETTINGS = 1004;
     private static final String PREFS_NAME = "kim_live_studio_prefs";
     private static final String LEGACY_PREFS_NAME = "omnistream-live-studio_prefs";
 
-    // Header & Theming
-    private ImageButton btnSettings;
+    // Theme & Accent tracking
+    private int mAppliedThemeMode = 2;
+    private String mAppliedAccentScheme = AccentPalette.TITANIUM;
+    private long mLastDefaultsResetTs = 0L;
 
-    // Platform Presets
-    private Button btnPlatformYoutube;
-    private Button btnPlatformFacebook;
-    private Button btnPlatformTwitch;
-    private Button btnPlatformTiktok;
-    private Button btnPlatformKick;
-    private Button btnPlatformCustom;
+    // Header
+    private TextView tvAppSubtitle;
+    private View btnSettings;
+    private ScrollView mainScrollView;
+
+    // Studio Console Deck Tabs
+    private int selectedTab = 0; // 0: Stream, 1: Video, 2: Audio & Cam
+    private View[] tabHitboxes;
+    private View[] tabPills;
+    private ImageView[] tabIcons;
+    private TextView[] tabLabels;
+    private View panelStream;
+    private View panelVideo;
+    private View panelAudio;
+
+    // Platform Presets (hitboxes + visual pills)
+    private View[] platformHitboxes;
+    private TextView[] platformPills;
 
     // Configuration Inputs
     private TextView tvUrlLockBadge;
     private EditText etServerUrl;
     private EditText etStreamKey;
-    private Button btnToggleKeyVisibility;
-    private Button btnPasteKey;
+    private View btnToggleKeyVisibility;
+    private ImageView ivToggleKeyIcon;
+    private View btnPasteKey;
 
     // Platform Helper Portal & Quick Key
     private View layoutPlatformKeyHelper;
     private TextView tvPlatformHelperTitle;
     private TextView tvPlatformHelperHint;
-    private Button btnOpenPlatformPortal;
+    private View btnOpenPlatformPortal;
+    private TextView tvOpenPortalLabel;
 
-    // Video Resolution Chips
-    private Button btnRes1080p;
-    private Button btnRes720p;
-    private Button btnRes480p;
+    // Video Resolution Segmented Control
+    private View btnRes1080p, btnRes720p, btnRes480p;
+    private TextView pillRes1080p, pillRes720p, pillRes480p;
 
-    // Video Frame Cadence (FPS) Chips
-    private Button btnFps60;
-    private Button btnFps30;
-    private Button btnFps24;
+    // Video Frame Cadence (FPS) Segmented Control
+    private View btnFps60, btnFps30, btnFps24;
+    private TextView pillFps60, pillFps30, pillFps24;
     private TextView tvFpsBadge;
 
-    // Stream Orientation Chips
-    private Button btnOrientLandscape;
-    private Button btnOrientPortrait;
-    private Button btnOrientAuto;
+    // Stream Orientation Segmented Control
+    private View btnOrientLandscape, btnOrientPortrait, btnOrientAuto;
+    private TextView pillOrientLandscape, pillOrientPortrait, pillOrientAuto;
     private TextView tvOrientationBadge;
 
     public static final int ORIENT_LANDSCAPE = 0;
@@ -169,10 +187,8 @@ public class MainActivity extends Activity {
     // Bitrate Slider & Presets
     private SeekBar seekBitrate;
     private TextView tvBitrateValue;
-    private Button btnBitrate1500;
-    private Button btnBitrate2500;
-    private Button btnBitrate4500;
-    private Button btnBitrate6000;
+    private View btnBitrate1500, btnBitrate2500, btnBitrate4500, btnBitrate6000;
+    private TextView pillBitrate1500, pillBitrate2500, pillBitrate4500, pillBitrate6000;
     private TextView tvBitrateHint;
     private Switch switchAbr;
     private TextView tvAbrHint;
@@ -181,9 +197,8 @@ public class MainActivity extends Activity {
     private Switch switchMicAudio;
     private TextView tvMicStatusHint;
     private View layoutAudioModeRow;
-    private Button btnAudioMic;
-    private Button btnAudioInternal;
-    private Button btnAudioDual;
+    private View btnAudioMic, btnAudioInternal, btnAudioDual;
+    private TextView pillAudioMic, pillAudioInternal, pillAudioDual;
     public static final int AUDIO_MODE_MIC = 0;
     public static final int AUDIO_MODE_INTERNAL = 1;
     public static final int AUDIO_MODE_DUAL = 2;
@@ -203,36 +218,47 @@ public class MainActivity extends Activity {
     private TextView tvLocalRecordHint;
 
     private Switch switchFacecam;
-    private Button btnFlipCamera;
+    private View btnFlipCamera;
+    private TextView tvCameraLensBadge;
     private TextView tvOverlayStatus;
 
     // Telemetry Display, Hardware Health & VU Meter
-    private ImageView ivLiveBeacon;
+    private View layoutTallyPill;
+    private View ivLiveBeacon;
     private TextView tvLiveStatus;
     private TextView tvUptime;
     private TextView tvLiveBitrate;
     private TextView tvLiveFps;
     private TextView tvDroppedFrames;
     private View[] vuSegments;
+    private GradientDrawable[] vuDrawables;
     private TextView tvVuLevel;
     private TextView tvStreamHealth;
     private TextView tvThermalStatus;
-    private Button btnPrivacyShield;
 
-    // Action Controls
+    // Bottom Broadcast Control Dock
+    private View btnPrivacyShield;
+    private ImageView ivShieldIcon;
+    private TextView tvShieldLabel;
     private Button btnStartStopStream;
     public static final String ACTION_REQUEST_START_STREAM = "com.kimrosil.krlivestudio.REQUEST_START_STREAM";
     private boolean wasStartedFromFloatingCam = false;
 
     // Internal State
     private static final String PREF_STREAM_KEY_PREFIX = "pref_stream_key_platform_";
+    private static final String PREF_SERVER_URL_PREFIX = "pref_server_url_platform_";
     private boolean isKeyVisible = false;
+    private boolean isUpdatingTextProgrammatically = false;
     private SharedPreferences prefs;
-    private int selectedWidth = 1280;
-    private int selectedHeight = 720;
+    private int selectedWidth = 1920;
+    private int selectedHeight = 1080;
     private int selectedFps = 30;
     private int targetBitrateKbps = 2500;
     private int selectedPlatformIndex = 0; // 0: YT, 1: FB, 2: Twitch, 3: TikTok, 4: Kick, 5: Custom
+
+    private static final String[] PLATFORM_NAMES = {
+            "YouTube", "Facebook", "Twitch", "TikTok", "Kick", "Custom RTMP"
+    };
 
     private static final String[] PRESET_URLS = {
             "rtmp://a.rtmp.youtube.com/live2",
@@ -242,6 +268,11 @@ public class MainActivity extends Activity {
             "rtmps://fa723794b6f7.global-contribute.live-video.net:443/app/",
             ""
     };
+
+    private Typeface tfRegular;
+    private Typeface tfMedium;
+    private Typeface tfSemibold;
+    private Typeface tfBold;
 
     private final Handler uiHandler = new Handler(Looper.getMainLooper());
     private final Runnable telemetryRunnable = new Runnable() {
@@ -263,16 +294,16 @@ public class MainActivity extends Activity {
                 sp.edit().putInt("pref_theme_mode", 2).apply(); // Dark Mode Default
             }
         }
-        int mode = sp.getInt("pref_theme_mode", 2);
+        mAppliedThemeMode = sp.getInt("pref_theme_mode", 2);
         Configuration config = new Configuration(newBase.getResources().getConfiguration());
-        if (mode == 0) {
+        if (mAppliedThemeMode == 0) {
             int sysNight = Settings.Secure.getInt(newBase.getContentResolver(), "ui_night_mode", 0);
             if (sysNight == 2) {
                 config.uiMode = (config.uiMode & ~Configuration.UI_MODE_NIGHT_MASK) | Configuration.UI_MODE_NIGHT_YES;
             } else {
                 config.uiMode = (config.uiMode & ~Configuration.UI_MODE_NIGHT_MASK) | Configuration.UI_MODE_NIGHT_NO;
             }
-        } else if (mode == 1) {
+        } else if (mAppliedThemeMode == 1) {
             config.uiMode = (config.uiMode & ~Configuration.UI_MODE_NIGHT_MASK) | Configuration.UI_MODE_NIGHT_NO;
         } else {
             config.uiMode = (config.uiMode & ~Configuration.UI_MODE_NIGHT_MASK) | Configuration.UI_MODE_NIGHT_YES;
@@ -282,6 +313,15 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        if (mAppliedThemeMode == 1) {
+            setTheme(R.style.AppTheme_Light);
+        } else if (mAppliedThemeMode == 2) {
+            setTheme(R.style.AppTheme_Dark);
+        } else {
+            setTheme(R.style.AppTheme);
+        }
+        mAppliedAccentScheme = AccentPalette.applyOverlay(this);
+
         super.onCreate(savedInstanceState);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
@@ -302,15 +342,49 @@ public class MainActivity extends Activity {
         setContentView(R.layout.activity_main);
 
         prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
+        mLastDefaultsResetTs = prefs.getLong(SettingsActivity.PREF_DEFAULTS_RESET_TS, 0L);
         migrateLegacyPreferencesIfNeeded();
+        loadFonts();
         initViews();
         setupTheming();
         setupFacecamStateListener();
         loadSavedPreferences();
+
+        if (savedInstanceState != null) {
+            selectedTab = savedInstanceState.getInt("selected_tab", 0);
+            isKeyVisible = savedInstanceState.getBoolean("key_visible", false);
+            String savedKey = savedInstanceState.getString("draft_key", null);
+            String savedUrl = savedInstanceState.getString("draft_url", null);
+            if (savedUrl != null && etServerUrl != null) {
+                isUpdatingTextProgrammatically = true;
+                etServerUrl.setText(savedUrl);
+                isUpdatingTextProgrammatically = false;
+                updateUrlBadgeState();
+            }
+            if (savedKey != null && etStreamKey != null) {
+                isUpdatingTextProgrammatically = true;
+                etStreamKey.setText(savedKey);
+                isUpdatingTextProgrammatically = false;
+            }
+            applyKeyVisibility();
+        }
+        selectTab(selectedTab);
+        updatePrivacyShieldUi(StreamService.isPrivacyShieldActive());
+
         setupListeners();
         requestNecessaryPermissions();
         handleIntent(getIntent());
         uiHandler.postDelayed(() -> showOnboardingWalkthrough(false), 450);
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        saveCurrentPreferences();
+        outState.putInt("selected_tab", selectedTab);
+        outState.putBoolean("key_visible", isKeyVisible);
+        if (etServerUrl != null) outState.putString("draft_url", etServerUrl.getText().toString());
+        if (etStreamKey != null) outState.putString("draft_key", etStreamKey.getText().toString());
     }
 
     @Override
@@ -328,18 +402,29 @@ public class MainActivity extends Activity {
         }
     }
 
+    private void loadFonts() {
+        try {
+            tfRegular = getResources().getFont(R.font.jakarta_regular);
+            tfMedium = getResources().getFont(R.font.jakarta_medium);
+            tfSemibold = getResources().getFont(R.font.jakarta_semibold);
+            tfBold = getResources().getFont(R.font.jakarta_bold);
+        } catch (Throwable ignored) {}
+    }
+
     private void setupFacecamStateListener() {
         FloatingCamManager.getInstance(this).setStateListener(new FloatingCamManager.StateListener() {
             @Override
             public void onFacecamToggled(boolean isShowing) {
-                switchFacecam.setChecked(isShowing);
+                if (switchFacecam != null) switchFacecam.setChecked(isShowing);
                 updateOverlayStatus();
                 saveCurrentPreferences();
             }
 
             @Override
             public void onCameraFlipped(boolean isFront) {
-                btnFlipCamera.setText(isFront ? "FLIP: REAR" : "FLIP: FRONT");
+                if (tvCameraLensBadge != null) {
+                    tvCameraLensBadge.setText(isFront ? "Front" : "Rear");
+                }
             }
 
             @Override
@@ -367,12 +452,7 @@ public class MainActivity extends Activity {
 
             @Override
             public void onPrivacyShieldToggled(boolean isShield) {
-                runOnUiThread(() -> {
-                    if (btnPrivacyShield != null) {
-                        btnPrivacyShield.setText(isShield ? "🛡️ SHIELD: ON" : "🛡️ SHIELD: OFF");
-                        btnPrivacyShield.setTextColor(getColor(isShield ? R.color.studio_ruby : R.color.studio_cyan));
-                    }
-                });
+                runOnUiThread(() -> updatePrivacyShieldUi(isShield));
             }
         });
     }
@@ -419,58 +499,118 @@ public class MainActivity extends Activity {
     }
 
     private void initViews() {
+        tvAppSubtitle = findViewById(R.id.tvAppSubtitle);
         btnSettings = findViewById(R.id.btnSettings);
-        btnPlatformYoutube = findViewById(R.id.btnPlatformYoutube);
-        btnPlatformFacebook = findViewById(R.id.btnPlatformFacebook);
-        btnPlatformTwitch = findViewById(R.id.btnPlatformTwitch);
-        btnPlatformTiktok = findViewById(R.id.btnPlatformTiktok);
-        btnPlatformKick = findViewById(R.id.btnPlatformKick);
-        btnPlatformCustom = findViewById(R.id.btnPlatformCustom);
+        mainScrollView = findViewById(R.id.mainScrollView);
+
+        // Tabs & Panels
+        tabHitboxes = new View[] {
+                findViewById(R.id.tabStream),
+                findViewById(R.id.tabVideo),
+                findViewById(R.id.tabAudio)
+        };
+        tabPills = new View[] {
+                findViewById(R.id.pillTabStream),
+                findViewById(R.id.pillTabVideo),
+                findViewById(R.id.pillTabAudio)
+        };
+        tabIcons = new ImageView[] {
+                findViewById(R.id.iconTabStream),
+                findViewById(R.id.iconTabVideo),
+                findViewById(R.id.iconTabAudio)
+        };
+        tabLabels = new TextView[] {
+                findViewById(R.id.labelTabStream),
+                findViewById(R.id.labelTabVideo),
+                findViewById(R.id.labelTabAudio)
+        };
+        panelStream = findViewById(R.id.panelStream);
+        panelVideo = findViewById(R.id.panelVideo);
+        panelAudio = findViewById(R.id.panelAudio);
+
+        // Platform Pills
+        platformHitboxes = new View[] {
+                findViewById(R.id.btnPlatformYoutube),
+                findViewById(R.id.btnPlatformFacebook),
+                findViewById(R.id.btnPlatformTwitch),
+                findViewById(R.id.btnPlatformTiktok),
+                findViewById(R.id.btnPlatformKick),
+                findViewById(R.id.btnPlatformCustom)
+        };
+        platformPills = new TextView[] {
+                findViewById(R.id.pillPlatformYoutube),
+                findViewById(R.id.pillPlatformFacebook),
+                findViewById(R.id.pillPlatformTwitch),
+                findViewById(R.id.pillPlatformTiktok),
+                findViewById(R.id.pillPlatformKick),
+                findViewById(R.id.pillPlatformCustom)
+        };
 
         tvUrlLockBadge = findViewById(R.id.tvUrlLockBadge);
         etServerUrl = findViewById(R.id.etServerUrl);
         etStreamKey = findViewById(R.id.etStreamKey);
         btnToggleKeyVisibility = findViewById(R.id.btnToggleKeyVisibility);
+        ivToggleKeyIcon = findViewById(R.id.ivToggleKeyIcon);
         btnPasteKey = findViewById(R.id.btnPasteKey);
 
         layoutPlatformKeyHelper = findViewById(R.id.layoutPlatformKeyHelper);
         tvPlatformHelperTitle = findViewById(R.id.tvPlatformHelperTitle);
         tvPlatformHelperHint = findViewById(R.id.tvPlatformHelperHint);
         btnOpenPlatformPortal = findViewById(R.id.btnOpenPlatformPortal);
-        if (btnOpenPlatformPortal != null) {
-            btnOpenPlatformPortal.setOnClickListener(v -> {
-                v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
-                openPlatformPortal();
-            });
-        }
+        tvOpenPortalLabel = findViewById(R.id.tvOpenPortalLabel);
 
+        // Resolution
         btnRes1080p = findViewById(R.id.btnRes1080p);
         btnRes720p = findViewById(R.id.btnRes720p);
         btnRes480p = findViewById(R.id.btnRes480p);
+        pillRes1080p = findViewById(R.id.pillRes1080p);
+        pillRes720p = findViewById(R.id.pillRes720p);
+        pillRes480p = findViewById(R.id.pillRes480p);
 
+        // FPS
         btnFps60 = findViewById(R.id.btnFps60);
         btnFps30 = findViewById(R.id.btnFps30);
         btnFps24 = findViewById(R.id.btnFps24);
+        pillFps60 = findViewById(R.id.pillFps60);
+        pillFps30 = findViewById(R.id.pillFps30);
+        pillFps24 = findViewById(R.id.pillFps24);
         tvFpsBadge = findViewById(R.id.tvFpsBadge);
 
+        // Orientation
         btnOrientLandscape = findViewById(R.id.btnOrientLandscape);
         btnOrientPortrait = findViewById(R.id.btnOrientPortrait);
         btnOrientAuto = findViewById(R.id.btnOrientAuto);
+        pillOrientLandscape = findViewById(R.id.pillOrientLandscape);
+        pillOrientPortrait = findViewById(R.id.pillOrientPortrait);
+        pillOrientAuto = findViewById(R.id.pillOrientAuto);
         tvOrientationBadge = findViewById(R.id.tvOrientationBadge);
 
+        // Bitrate
         seekBitrate = findViewById(R.id.seekBitrate);
         tvBitrateValue = findViewById(R.id.tvBitrateValue);
         btnBitrate1500 = findViewById(R.id.btnBitrate1500);
         btnBitrate2500 = findViewById(R.id.btnBitrate2500);
         btnBitrate4500 = findViewById(R.id.btnBitrate4500);
         btnBitrate6000 = findViewById(R.id.btnBitrate6000);
+        pillBitrate1500 = findViewById(R.id.pillBitrate1500);
+        pillBitrate2500 = findViewById(R.id.pillBitrate2500);
+        pillBitrate4500 = findViewById(R.id.pillBitrate4500);
+        pillBitrate6000 = findViewById(R.id.pillBitrate6000);
         tvBitrateHint = findViewById(R.id.tvBitrateHint);
         switchAbr = findViewById(R.id.switchAbr);
         tvAbrHint = findViewById(R.id.tvAbrHint);
 
+        // Audio & Facecam
         switchMicAudio = findViewById(R.id.switchMicAudio);
         tvMicStatusHint = findViewById(R.id.tvMicStatusHint);
         layoutAudioModeRow = findViewById(R.id.layoutAudioModeRow);
+        btnAudioMic = findViewById(R.id.btnAudioMic);
+        btnAudioInternal = findViewById(R.id.btnAudioInternal);
+        btnAudioDual = findViewById(R.id.btnAudioDual);
+        pillAudioMic = findViewById(R.id.pillAudioMic);
+        pillAudioInternal = findViewById(R.id.pillAudioInternal);
+        pillAudioDual = findViewById(R.id.pillAudioDual);
+
         layoutAudioMixer = findViewById(R.id.layoutAudioMixer);
         layoutMicGainGroup = findViewById(R.id.layoutMicGainGroup);
         layoutInternalGainGroup = findViewById(R.id.layoutInternalGainGroup);
@@ -485,8 +625,11 @@ public class MainActivity extends Activity {
 
         switchFacecam = findViewById(R.id.switchFacecam);
         btnFlipCamera = findViewById(R.id.btnFlipCamera);
+        tvCameraLensBadge = findViewById(R.id.tvCameraLensBadge);
         tvOverlayStatus = findViewById(R.id.tvOverlayStatus);
 
+        // Monitor Telemetry
+        layoutTallyPill = findViewById(R.id.layoutTallyPill);
         ivLiveBeacon = findViewById(R.id.ivLiveBeacon);
         tvLiveStatus = findViewById(R.id.tvLiveStatus);
         tvUptime = findViewById(R.id.tvUptime);
@@ -506,16 +649,32 @@ public class MainActivity extends Activity {
                 findViewById(R.id.vuSeg9),
                 findViewById(R.id.vuSeg10)
         };
+        float density = getResources().getDisplayMetrics().density;
+        int offColor = getColor(R.color.vu_off);
+        vuDrawables = new GradientDrawable[vuSegments.length];
+        for (int i = 0; i < vuSegments.length; i++) {
+            GradientDrawable seg = new GradientDrawable();
+            seg.setShape(GradientDrawable.RECTANGLE);
+            seg.setCornerRadius(3f * density);
+            seg.setColor(offColor);
+            vuDrawables[i] = seg;
+            if (vuSegments[i] != null) {
+                vuSegments[i].setBackground(seg);
+            }
+        }
         tvVuLevel = findViewById(R.id.tvVuLevel);
         tvStreamHealth = findViewById(R.id.tvStreamHealth);
         tvThermalStatus = findViewById(R.id.tvThermalStatus);
+
+        // Master Dock
         btnPrivacyShield = findViewById(R.id.btnPrivacyShield);
-
-        btnAudioMic = findViewById(R.id.btnAudioMic);
-        btnAudioInternal = findViewById(R.id.btnAudioInternal);
-        btnAudioDual = findViewById(R.id.btnAudioDual);
-
+        ivShieldIcon = findViewById(R.id.ivShieldIcon);
+        tvShieldLabel = findViewById(R.id.tvShieldLabel);
         btnStartStopStream = findViewById(R.id.btnStartStopStream);
+
+        if (tvCameraLensBadge != null) {
+            tvCameraLensBadge.setText(FloatingCamManager.getInstance(this).isFrontCamera() ? "Front" : "Rear");
+        }
     }
 
     private void setupTheming() {
@@ -524,569 +683,93 @@ public class MainActivity extends Activity {
             if (controller != null) {
                 boolean isNight = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
                 if (!isNight) {
-                    controller.setSystemBarsAppearance(WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS,
-                            WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS);
+                    controller.setSystemBarsAppearance(
+                            WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS,
+                            WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS);
                 } else {
-                    controller.setSystemBarsAppearance(0, WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS);
+                    controller.setSystemBarsAppearance(0,
+                            WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS);
                 }
             }
         }
     }
 
-    private void showSettingsDialog() {
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_settings, null);
-        builder.setView(dialogView);
-        final AlertDialog dialog = builder.create();
-        if (dialog.getWindow() != null) {
-            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+    private void selectTab(int tabIndex) {
+        if (tabIndex < 0 || tabIndex > 2) tabIndex = 0;
+        selectedTab = tabIndex;
+
+        if (panelStream != null) panelStream.setVisibility(tabIndex == 0 ? View.VISIBLE : View.GONE);
+        if (panelVideo != null) panelVideo.setVisibility(tabIndex == 1 ? View.VISIBLE : View.GONE);
+        if (panelAudio != null) panelAudio.setVisibility(tabIndex == 2 ? View.VISIBLE : View.GONE);
+
+        int activeText = AccentPalette.resolveAttrColor(this, R.attr.colorAccentOnFill, R.color.text_on_accent);
+        int inactiveText = getColor(R.color.text_secondary);
+
+        for (int i = 0; i < 3; i++) {
+            boolean active = (i == tabIndex);
+            if (tabPills[i] != null) {
+                tabPills[i].setBackgroundResource(active ? R.drawable.bg_segmented_active : R.drawable.bg_segmented_inactive);
+            }
+            if (tabLabels[i] != null) {
+                tabLabels[i].setTextColor(active ? activeText : inactiveText);
+                if (active && tfSemibold != null) tabLabels[i].setTypeface(tfSemibold);
+                else if (!active && tfMedium != null) tabLabels[i].setTypeface(tfMedium);
+            }
+            if (tabIcons[i] != null) {
+                tabIcons[i].setImageTintList(ColorStateList.valueOf(active ? activeText : inactiveText));
+            }
         }
+    }
 
-        // Version Label
-        TextView tvVersion = dialogView.findViewById(R.id.tvSettingsVersion);
-        if (tvVersion != null) {
-            try {
-                String ver = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
-                tvVersion.setText("v" + ver + " • Native Live Streaming Studio");
-            } catch (Exception ignored) {}
+    private void styleSegmentPills(TextView[] pills, int activeIndex) {
+        int activeText = AccentPalette.resolveAttrColor(this, R.attr.colorAccentOnFill, R.color.text_on_accent);
+        int inactiveText = getColor(R.color.text_secondary);
+        for (int i = 0; i < pills.length; i++) {
+            if (pills[i] == null) continue;
+            boolean active = (i == activeIndex);
+            pills[i].setBackgroundResource(active ? R.drawable.bg_segmented_active : R.drawable.bg_segmented_inactive);
+            pills[i].setTextColor(active ? activeText : inactiveText);
+            if (active && tfSemibold != null) pills[i].setTypeface(tfSemibold);
+            else if (!active && tfMedium != null) pills[i].setTypeface(tfMedium);
         }
+    }
 
-        // Theme Mode Buttons
-        Button btnThemeDark = dialogView.findViewById(R.id.btnThemeDark);
-        Button btnThemeLight = dialogView.findViewById(R.id.btnThemeLight);
-        Button btnThemeAuto = dialogView.findViewById(R.id.btnThemeAuto);
-
-        int currentTheme = prefs.getInt("pref_theme_mode", 2); // 2: Dark, 1: Light, 0: Auto
-
-        updateThemeDialogButtons(btnThemeDark, btnThemeLight, btnThemeAuto, currentTheme);
-
-        btnThemeDark.setOnClickListener(v -> {
-            v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
-            dialog.dismiss();
-            setThemeMode(2);
-        });
-
-        btnThemeLight.setOnClickListener(v -> {
-            v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
-            dialog.dismiss();
-            setThemeMode(1);
-        });
-
-        btnThemeAuto.setOnClickListener(v -> {
-            v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
-            dialog.dismiss();
-            setThemeMode(0);
-        });
-
-        // Close Button
-        Button btnClose = dialogView.findViewById(R.id.btnCloseSettings);
-        if (btnClose != null) {
-            btnClose.setOnClickListener(v -> dialog.dismiss());
-        }
-
-        // Interactive Walkthrough Button
-        Button btnWalkthrough = dialogView.findViewById(R.id.btnSettingsWalkthrough);
-        if (btnWalkthrough != null) {
-            btnWalkthrough.setOnClickListener(v -> {
-                v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
-                dialog.dismiss();
-                showOnboardingWalkthrough(true);
-            });
-        }
-
-        // FAQ & Compatibility Specs Button
-        Button btnFaq = dialogView.findViewById(R.id.btnSettingsFaq);
-        if (btnFaq != null) {
-            btnFaq.setOnClickListener(v -> {
-                v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
-                dialog.dismiss();
-                showFaqAndCompatibilityDialog();
-            });
-        }
-
-        // Send Feedback Button
-        Button btnFeedback = dialogView.findViewById(R.id.btnSettingsFeedback);
-        if (btnFeedback != null) {
-            btnFeedback.setOnClickListener(v -> {
-                v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
-                dialog.dismiss();
-                showFeedbackDialog();
-            });
-        }
-
-        // Privacy Policy Link
-        Button btnPrivacy = dialogView.findViewById(R.id.btnSettingsPrivacy);
-        if (btnPrivacy != null) {
-            btnPrivacy.setOnClickListener(v -> {
-                v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
-                openWebUrl("https://apps.kimrosil.com/kim-live-studio/privacy.html");
-            });
-        }
-
-        // Studio Portal Link
-        Button btnShowcase = dialogView.findViewById(R.id.btnSettingsShowcase);
-        if (btnShowcase != null) {
-            btnShowcase.setOnClickListener(v -> {
-                v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
-                openWebUrl("https://apps.kimrosil.com/kim-live-studio/");
-            });
-        }
-
-        dialog.show();
+    private void updateHeaderSummary() {
+        if (tvAppSubtitle == null) return;
+        String platform = (selectedPlatformIndex >= 0 && selectedPlatformIndex < PLATFORM_NAMES.length)
+                ? PLATFORM_NAMES[selectedPlatformIndex]
+                : "RTMP";
+        tvAppSubtitle.setText(String.format(Locale.US, "%s · %dp %d fps · %,d kbps",
+                platform, selectedResPreset, selectedFps, targetBitrateKbps));
     }
 
     private void showOnboardingWalkthrough(boolean forceShow) {
-        if (isFinishing() || isDestroyed()) return;
-        if (!forceShow && prefs.getBoolean("pref_onboarding_completed", false)) {
-            return;
-        }
-        prefs.edit().putBoolean("pref_onboarding_completed", true).apply();
-
-        final String[] stepBadges = {
-                "STEP 1 OF 5 • STREAMING DESTINATION",
-                "STEP 2 OF 5 • VIDEO ENCODER & ABR",
-                "STEP 3 OF 5 • SMART AUDIO MIXER",
-                "STEP 4 OF 5 • FLOATING FACECAM & VOD",
-                "STEP 5 OF 5 • PRIVACY SHIELD & TELEMETRY"
-        };
-        final String[] stepTitles = {
-                "📡 Direct Multi-Platform RTMP/RTMPS",
-                "🎬 1080p/60fps & Dynamic ABR",
-                "🎚️ Mic, Game Audio & Auto-Ducking",
-                "📷 Floating Facecam PiP & Local MP4",
-                "🛡️ One-Tap Privacy Shield (BRB Slate)"
-        };
-        final String[] stepDescriptions = {
-                "Choose YouTube, Facebook, Twitch, TikTok, Kick, or Custom RTMP/RTMPS.\n\n"
-                        + "• Tap '🌐 OPEN CREATOR STUDIO' to copy your Stream Key directly from your platform dashboard.\n"
-                        + "• Tap 'PASTE' to securely store your key per platform.",
-                "Configure hardware H.264 encoding for your device and network:\n\n"
-                        + "• Pick 1080p, 720p, or 480p at 60/30/24 FPS.\n"
-                        + "• Choose 16:9 Landscape, 9:16 Portrait, or Auto canvas.\n"
-                        + "• Enable Dynamic Adaptive Bitrate (ABR) to automatically scale bitrate during Wi-Fi/5G congestion without dropping frames.",
-                "Tailor your broadcast audio on the fly—even while live:\n\n"
-                        + "• MIC ONLY: Voice commentary with adjustable 0–200% Mic Gain.\n"
-                        + "• GAME SOUND (Android 10+): Clean internal game audio while freeing your mic for in-game team chat.\n"
-                        + "• DUAL MIX: Combines voice + game audio with Smart Voice Auto-Ducking that lowers game volume when you speak.",
-                "Engage viewers while gaming or multitasking:\n\n"
-                        + "• Floating Facecam PiP: Drag anywhere, pinch to resize, tap '⇄' to flip camera, '▯' to cycle 3:4 / 16:9 / 1:1 / Circle mask, or '▶' to Go Live.\n"
-                        + "• Local MP4 Recording: Saves a zero-CPU hardware VOD copy directly to Movies/KRLiveStudio/.",
-                "Protect sensitive screens during a live broadcast:\n\n"
-                        + "• Tap '🛡️ SHIELD' in the top telemetry bar before entering passwords or switching apps.\n"
-                        + "• Viewers see a live 'PRIVACY SHIELD ACTIVE • BE RIGHT BACK' slate and audio is muted while your RTMP connection stays 100% online."
-        };
-        final View[] stepTargets = {
-                etStreamKey,
-                seekBitrate,
-                layoutAudioModeRow,
-                switchFacecam,
-                btnPrivacyShield
-        };
-
-        float density = getResources().getDisplayMetrics().density;
-        LinearLayout root = new LinearLayout(this);
-        root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundResource(R.drawable.card_m3);
-        int pad = (int) (20 * density);
-        root.setPadding(pad, pad, pad, pad);
-
-        // Header Row (Step Badge + Skip Button)
-        LinearLayout headerRow = new LinearLayout(this);
-        headerRow.setOrientation(LinearLayout.HORIZONTAL);
-        headerRow.setGravity(Gravity.CENTER_VERTICAL);
-
-        TextView tvBadge = new TextView(this);
-        tvBadge.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
-        tvBadge.setTextColor(getColor(R.color.studio_cyan));
-        tvBadge.setTextSize(10f);
-        tvBadge.setTypeface(Typeface.MONOSPACE, Typeface.BOLD);
-
-        Button btnSkip = new Button(this);
-        LinearLayout.LayoutParams skipLp = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT, (int) (30 * density));
-        btnSkip.setLayoutParams(skipLp);
-        btnSkip.setBackgroundResource(R.drawable.btn_m3_tonal);
-        btnSkip.setMinHeight(0);
-        btnSkip.setMinWidth(0);
-        btnSkip.setPadding((int) (12 * density), 0, (int) (12 * density), 0);
-        btnSkip.setText("SKIP");
-        btnSkip.setTextColor(getColor(R.color.studio_text_muted));
-        btnSkip.setTextSize(10f);
-        btnSkip.setTypeface(Typeface.DEFAULT_BOLD);
-
-        headerRow.addView(tvBadge);
-        headerRow.addView(btnSkip);
-        root.addView(headerRow);
-
-        // Step Title
-        TextView tvTitle = new TextView(this);
-        LinearLayout.LayoutParams titleLp = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        titleLp.topMargin = (int) (10 * density);
-        tvTitle.setLayoutParams(titleLp);
-        tvTitle.setTextColor(getColor(R.color.studio_text_primary));
-        tvTitle.setTextSize(16f);
-        tvTitle.setTypeface(Typeface.DEFAULT_BOLD);
-        root.addView(tvTitle);
-
-        // Step Body Card
-        LinearLayout bodyCard = new LinearLayout(this);
-        bodyCard.setOrientation(LinearLayout.VERTICAL);
-        bodyCard.setBackgroundResource(R.drawable.card_studio_recessed);
-        LinearLayout.LayoutParams bodyLp = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        bodyLp.topMargin = (int) (12 * density);
-        bodyLp.bottomMargin = (int) (16 * density);
-        bodyCard.setLayoutParams(bodyLp);
-        int cardPad = (int) (14 * density);
-        bodyCard.setPadding(cardPad, cardPad, cardPad, cardPad);
-
-        TextView tvDesc = new TextView(this);
-        tvDesc.setTextColor(getColor(R.color.studio_text_secondary));
-        tvDesc.setTextSize(12f);
-        tvDesc.setLineSpacing((int) (3 * density), 1.0f);
-        bodyCard.addView(tvDesc);
-        root.addView(bodyCard);
-
-        // Progress Dots / Bar Row
-        final View[] stepDots = new View[stepTitles.length];
-        LinearLayout dotsRow = new LinearLayout(this);
-        dotsRow.setOrientation(LinearLayout.HORIZONTAL);
-        dotsRow.setGravity(Gravity.CENTER);
-        LinearLayout.LayoutParams dotsRowLp = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        dotsRowLp.bottomMargin = (int) (14 * density);
-        dotsRow.setLayoutParams(dotsRowLp);
-        for (int i = 0; i < stepTitles.length; i++) {
-            View dot = new View(this);
-            LinearLayout.LayoutParams dotLp = new LinearLayout.LayoutParams((int) (24 * density), (int) (4 * density));
-            dotLp.leftMargin = (int) (3 * density);
-            dotLp.rightMargin = (int) (3 * density);
-            dot.setLayoutParams(dotLp);
-            stepDots[i] = dot;
-            dotsRow.addView(dot);
-        }
-        root.addView(dotsRow);
-
-        // Navigation Buttons Row (Back / Next)
-        LinearLayout navRow = new LinearLayout(this);
-        navRow.setOrientation(LinearLayout.HORIZONTAL);
-
-        Button btnBack = new Button(this);
-        LinearLayout.LayoutParams backLp = new LinearLayout.LayoutParams(0, (int) (38 * density), 1f);
-        backLp.rightMargin = (int) (6 * density);
-        btnBack.setLayoutParams(backLp);
-        btnBack.setBackgroundResource(R.drawable.btn_m3_tonal);
-        btnBack.setText("◀ BACK");
-        btnBack.setTextColor(getColor(R.color.studio_text_secondary));
-        btnBack.setTextSize(11f);
-        btnBack.setTypeface(Typeface.DEFAULT_BOLD);
-
-        Button btnNext = new Button(this);
-        LinearLayout.LayoutParams nextLp = new LinearLayout.LayoutParams(0, (int) (38 * density), 1.4f);
-        nextLp.leftMargin = (int) (6 * density);
-        btnNext.setLayoutParams(nextLp);
-        btnNext.setBackgroundResource(R.drawable.chip_active);
-        btnNext.setText("NEXT ▶");
-        btnNext.setTextColor(getColor(R.color.studio_chip_active_text));
-        btnNext.setTextSize(11f);
-        btnNext.setTypeface(Typeface.DEFAULT_BOLD);
-
-        navRow.addView(btnBack);
-        navRow.addView(btnNext);
-        root.addView(navRow);
-
-        AlertDialog dialog = new AlertDialog.Builder(this).setView(root).create();
-        if (dialog.getWindow() != null) {
-            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-        }
-
-        final int[] currentStep = {0};
-        final Runnable renderStep = () -> {
-            int idx = currentStep[0];
-            tvBadge.setText(stepBadges[idx]);
-            tvTitle.setText(stepTitles[idx]);
-            tvDesc.setText(stepDescriptions[idx]);
-            btnBack.setVisibility(idx == 0 ? View.INVISIBLE : View.VISIBLE);
-            btnNext.setText(idx == stepTitles.length - 1 ? "START BROADCASTING ✔" : "NEXT ▶");
-            for (int i = 0; i < stepDots.length; i++) {
-                stepDots[i].setBackgroundColor(getColor(i <= idx ? R.color.studio_cyan : R.color.studio_border));
-            }
-            View target = stepTargets[idx];
-            if (target != null) {
-                target.post(() -> {
-                    android.graphics.Rect rect = new android.graphics.Rect(0, 0, target.getWidth(), target.getHeight());
-                    target.requestRectangleOnScreen(rect, false);
-                });
-            }
-        };
-
-        renderStep.run();
-
-        btnSkip.setOnClickListener(v -> {
-            v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
-            dialog.dismiss();
-        });
-
-        btnBack.setOnClickListener(v -> {
-            v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
-            if (currentStep[0] > 0) {
-                currentStep[0]--;
-                renderStep.run();
-            }
-        });
-
-        btnNext.setOnClickListener(v -> {
-            v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
-            if (currentStep[0] < stepTitles.length - 1) {
-                currentStep[0]++;
-                renderStep.run();
+        StudioDialogs.showWalkthrough(this, prefs, forceShow, stepIndex -> {
+            if (stepIndex == 0 || stepIndex == 4) {
+                selectTab(0);
+            } else if (stepIndex == 1) {
+                selectTab(1);
             } else {
-                dialog.dismiss();
+                selectTab(2);
             }
         });
-
-        dialog.show();
     }
 
-    private void showFaqAndCompatibilityDialog() {
-        float density = getResources().getDisplayMetrics().density;
-        android.widget.ScrollView scrollView = new android.widget.ScrollView(this);
-        scrollView.setBackgroundResource(R.drawable.card_m3);
-        int pad = (int) (20 * density);
-        scrollView.setPadding(pad, pad, pad, pad);
-
-        LinearLayout root = new LinearLayout(this);
-        root.setOrientation(LinearLayout.VERTICAL);
-        scrollView.addView(root);
-
-        TextView tvHeader = new TextView(this);
-        tvHeader.setText("❓ FAQ & DEVICE COMPATIBILITY");
-        tvHeader.setTextColor(getColor(R.color.studio_text_primary));
-        tvHeader.setTextSize(15f);
-        tvHeader.setTypeface(Typeface.DEFAULT_BOLD);
-        root.addView(tvHeader);
-
-        TextView tvSub = new TextView(this);
-        tvSub.setText("System specifications & answers to common streaming questions");
-        tvSub.setTextColor(getColor(R.color.studio_cyan));
-        tvSub.setTextSize(11f);
-        LinearLayout.LayoutParams subLp = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        subLp.topMargin = (int) (2 * density);
-        subLp.bottomMargin = (int) (12 * density);
-        tvSub.setLayoutParams(subLp);
-        root.addView(tvSub);
-
-        String[][] items = {
-                {
-                        "📱 Device & System Compatibility",
-                        "• Minimum OS: Android 8.0+ (API 26) with hardware H.264 MediaCodec & AAC-LC encoders.\n"
-                                + "• Recommended OS: Android 10–16 (API 29–36) for Internal Game Audio capture (AudioPlaybackCapture) and zero-permission MediaStore MP4 VOD recording.\n"
-                                + "• Network: Wi-Fi or 4G/5G with at least 2.5 Mbps upload for 720p and 5+ Mbps for 1080p60."
-                },
-                {
-                        "🔑 Where do I find my Stream Key on mobile?",
-                        "Select your platform (YouTube, Facebook, Twitch, TikTok, or Kick) and tap '🌐 OPEN CREATOR STUDIO'. On Facebook/YouTube mobile browsers, open the browser menu (⋮) and enable 'Desktop site' to copy your persistent Stream Key."
-                },
-                {
-                        "🎮 How do Game Sound & In-Game Voice Chat work?",
-                        "• In 'GAME SOUND' mode, KR Live Studio captures internal system audio and releases the hardware microphone so you can use in-game team voice chat without conflict.\n"
-                                + "• In 'DUAL MIX' mode, both your voice and game audio are mixed together with optional Smart Voice Auto-Ducking."
-                },
-                {
-                        "🛡️ What does the Privacy Shield button do?",
-                        "Tapping '🛡️ SHIELD' detaches screen capture and streams a live 10 FPS 'PRIVACY SHIELD ACTIVE • BE RIGHT BACK' slate while muting audio. Your RTMP stream stays connected while you enter passwords or reply to messages."
-                },
-                {
-                        "💾 Where are Local MP4 VOD recordings saved?",
-                        "When 'Simultaneous Local MP4 Recording' is enabled, recordings are saved directly to your public Gallery / Files app under Movies/KRLiveStudio/KRLive_<timestamp>.mp4 with zero extra CPU encoding overhead."
-                }
-        };
-
-        for (String[] item : items) {
-            LinearLayout card = new LinearLayout(this);
-            card.setOrientation(LinearLayout.VERTICAL);
-            card.setBackgroundResource(R.drawable.card_studio_recessed);
-            LinearLayout.LayoutParams cardLp = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-            cardLp.bottomMargin = (int) (10 * density);
-            card.setLayoutParams(cardLp);
-            int cPad = (int) (12 * density);
-            card.setPadding(cPad, cPad, cPad, cPad);
-
-            TextView q = new TextView(this);
-            q.setText(item[0]);
-            q.setTextColor(getColor(R.color.studio_green));
-            q.setTextSize(12f);
-            q.setTypeface(Typeface.DEFAULT_BOLD);
-            card.addView(q);
-
-            TextView a = new TextView(this);
-            LinearLayout.LayoutParams aLp = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-            aLp.topMargin = (int) (4 * density);
-            a.setLayoutParams(aLp);
-            a.setText(item[1]);
-            a.setTextColor(getColor(R.color.studio_text_secondary));
-            a.setTextSize(11f);
-            a.setLineSpacing((int) (2 * density), 1.0f);
-            card.addView(a);
-
-            root.addView(card);
+    private void applyKeyVisibility() {
+        if (etStreamKey == null) return;
+        int sel = etStreamKey.getSelectionEnd();
+        if (isKeyVisible) {
+            etStreamKey.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
+            if (ivToggleKeyIcon != null) ivToggleKeyIcon.setImageResource(R.drawable.ic_eye_off);
+        } else {
+            etStreamKey.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+            if (ivToggleKeyIcon != null) ivToggleKeyIcon.setImageResource(R.drawable.ic_eye);
         }
-
-        Button btnClose = new Button(this);
-        LinearLayout.LayoutParams closeLp = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, (int) (38 * density));
-        closeLp.topMargin = (int) (4 * density);
-        btnClose.setLayoutParams(closeLp);
-        btnClose.setBackgroundResource(R.drawable.chip_active);
-        btnClose.setText("GOT IT");
-        btnClose.setTextColor(getColor(R.color.studio_chip_active_text));
-        btnClose.setTextSize(11f);
-        btnClose.setTypeface(Typeface.DEFAULT_BOLD);
-        root.addView(btnClose);
-
-        AlertDialog dialog = new AlertDialog.Builder(this).setView(scrollView).create();
-        if (dialog.getWindow() != null) {
-            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-        }
-        btnClose.setOnClickListener(v -> dialog.dismiss());
-        dialog.show();
-    }
-
-    private void showFeedbackDialog() {
-        float density = getResources().getDisplayMetrics().density;
-        LinearLayout root = new LinearLayout(this);
-        root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundResource(R.drawable.card_m3);
-        int pad = (int) (20 * density);
-        root.setPadding(pad, pad, pad, pad);
-
-        TextView tvTitle = new TextView(this);
-        tvTitle.setText("💬 SEND FEEDBACK & SUGGESTIONS");
-        tvTitle.setTextColor(getColor(R.color.studio_text_primary));
-        tvTitle.setTextSize(15f);
-        tvTitle.setTypeface(Typeface.DEFAULT_BOLD);
-        root.addView(tvTitle);
-
-        TextView tvSub = new TextView(this);
-        LinearLayout.LayoutParams subLp = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        subLp.topMargin = (int) (4 * density);
-        subLp.bottomMargin = (int) (12 * density);
-        tvSub.setLayoutParams(subLp);
-        tvSub.setText("Have a feature request, streaming tip, or issue to report? Share your feedback below:");
-        tvSub.setTextColor(getColor(R.color.studio_text_secondary));
-        tvSub.setTextSize(11f);
-        root.addView(tvSub);
-
-        EditText etFeedback = new EditText(this);
-        LinearLayout.LayoutParams etLp = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, (int) (100 * density));
-        etLp.bottomMargin = (int) (14 * density);
-        etFeedback.setLayoutParams(etLp);
-        etFeedback.setBackgroundResource(R.drawable.edittext_m3);
-        etFeedback.setGravity(Gravity.TOP | Gravity.START);
-        int ePad = (int) (12 * density);
-        etFeedback.setPadding(ePad, ePad, ePad, ePad);
-        etFeedback.setHint("Describe your suggestion, device experience, or issue...");
-        etFeedback.setHintTextColor(getColor(R.color.studio_text_muted));
-        etFeedback.setTextColor(getColor(R.color.studio_text_primary));
-        etFeedback.setTextSize(12f);
-        root.addView(etFeedback);
-
-        LinearLayout btnRow = new LinearLayout(this);
-        btnRow.setOrientation(LinearLayout.HORIZONTAL);
-
-        Button btnCancel = new Button(this);
-        LinearLayout.LayoutParams cancelLp = new LinearLayout.LayoutParams(0, (int) (38 * density), 1f);
-        cancelLp.rightMargin = (int) (6 * density);
-        btnCancel.setLayoutParams(cancelLp);
-        btnCancel.setBackgroundResource(R.drawable.btn_m3_tonal);
-        btnCancel.setText("CANCEL");
-        btnCancel.setTextColor(getColor(R.color.studio_text_secondary));
-        btnCancel.setTextSize(11f);
-        btnCancel.setTypeface(Typeface.DEFAULT_BOLD);
-
-        Button btnSend = new Button(this);
-        LinearLayout.LayoutParams sendLp = new LinearLayout.LayoutParams(0, (int) (38 * density), 1.4f);
-        sendLp.leftMargin = (int) (6 * density);
-        btnSend.setLayoutParams(sendLp);
-        btnSend.setBackgroundResource(R.drawable.chip_active);
-        btnSend.setText("SEND FEEDBACK ✉");
-        btnSend.setTextColor(getColor(R.color.studio_chip_active_text));
-        btnSend.setTextSize(11f);
-        btnSend.setTypeface(Typeface.DEFAULT_BOLD);
-
-        btnRow.addView(btnCancel);
-        btnRow.addView(btnSend);
-        root.addView(btnRow);
-
-        AlertDialog dialog = new AlertDialog.Builder(this).setView(root).create();
-        if (dialog.getWindow() != null) {
-            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-        }
-
-        btnCancel.setOnClickListener(v -> dialog.dismiss());
-        btnSend.setOnClickListener(v -> {
-            v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
-            String msg = etFeedback.getText().toString().trim();
-            String deviceInfo = "Device: " + Build.MANUFACTURER + " " + Build.MODEL
-                    + " (Android " + Build.VERSION.RELEASE + " / SDK " + Build.VERSION.SDK_INT + ")\n"
-                    + "App: KR Live Studio v1.11.0\n\n"
-                    + (msg.isEmpty() ? "[Feedback / Suggestion]" : msg);
-            dialog.dismiss();
-            try {
-                Intent emailIntent = new Intent(Intent.ACTION_SENDTO);
-                emailIntent.setData(Uri.parse("mailto:support@kimrosil.com"));
-                emailIntent.putExtra(Intent.EXTRA_SUBJECT, "KR Live Studio v1.11.0 Feedback (" + Build.MODEL + ")");
-                emailIntent.putExtra(Intent.EXTRA_TEXT, deviceInfo);
-                startActivity(Intent.createChooser(emailIntent, "Send Feedback via Email"));
-            } catch (Exception e) {
-                ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-                if (cm != null) {
-                    cm.setPrimaryClip(ClipData.newPlainText("KR Live Studio Feedback", deviceInfo));
-                }
-                Toast.makeText(this, "Feedback copied! Opening Studio Portal...", Toast.LENGTH_SHORT).show();
-                openWebUrl("https://apps.kimrosil.com/kim-live-studio/");
-            }
-        });
-
-        dialog.show();
-    }
-
-    private void updateThemeDialogButtons(Button btnDark, Button btnLight, Button btnAuto, int currentTheme) {
-        if (btnDark == null || btnLight == null || btnAuto == null) return;
-
-        boolean isDark = (currentTheme == 2);
-        boolean isLight = (currentTheme == 1);
-        boolean isAuto = (currentTheme == 0);
-
-        btnDark.setBackgroundResource(isDark ? R.drawable.chip_active : R.drawable.chip_inactive);
-        btnDark.setTextColor(getColor(isDark ? R.color.studio_chip_active_text : R.color.studio_chip_text));
-
-        btnLight.setBackgroundResource(isLight ? R.drawable.chip_active : R.drawable.chip_inactive);
-        btnLight.setTextColor(getColor(isLight ? R.color.studio_chip_active_text : R.color.studio_chip_text));
-
-        btnAuto.setBackgroundResource(isAuto ? R.drawable.chip_active : R.drawable.chip_inactive);
-        btnAuto.setTextColor(getColor(isAuto ? R.color.studio_chip_active_text : R.color.studio_chip_text));
-    }
-
-    private void setThemeMode(int newMode) {
-        prefs.edit().putInt("pref_theme_mode", newMode).apply();
-        recreate();
-    }
-
-    private void openWebUrl(String url) {
-        try {
-            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
-            intent.addCategory(Intent.CATEGORY_BROWSABLE);
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            startActivity(intent);
-        } catch (Exception e) {
-            Toast.makeText(this, "Cannot open browser: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+        if (tfMedium != null) etStreamKey.setTypeface(tfMedium);
+        if (sel >= 0 && sel <= etStreamKey.getText().length()) {
+            etStreamKey.setSelection(sel);
+        } else {
+            etStreamKey.setSelection(etStreamKey.getText().length());
         }
     }
 
@@ -1106,7 +789,7 @@ public class MainActivity extends Activity {
         targetBitrateKbps = prefs.getInt("pref_bitrate_kbps", 2500);
         selectedAudioMode = prefs.getInt("pref_audio_mode", AUDIO_MODE_MIC);
         boolean micEnabled = prefs.getBoolean("pref_mic_enabled", true);
-        boolean facecamEnabled = prefs.getBoolean("pref_facecam_enabled", true);
+        boolean facecamEnabled = prefs.getBoolean("pref_facecam_enabled", false);
         boolean abrEnabled = prefs.getBoolean("pref_abr_enabled", true);
         int micGain = prefs.getInt("pref_mic_gain", 100);
         int internalGain = prefs.getInt("pref_internal_gain", 80);
@@ -1122,15 +805,25 @@ public class MainActivity extends Activity {
         StreamService.setLocalRecordingEnabled(localRecord);
         FloatingCamManager.getInstance(this).setMicMutedState(!micEnabled);
 
-        selectPlatform(selectedPlatformIndex);
-        if (selectedPlatformIndex == 5 && !customUrl.isEmpty()) {
+        selectPlatform(selectedPlatformIndex, false);
+        if (selectedPlatformIndex == 5 && !customUrl.isEmpty() && etServerUrl != null
+                && etServerUrl.getText().toString().trim().isEmpty()) {
+            isUpdatingTextProgrammatically = true;
             etServerUrl.setText(customUrl);
+            isUpdatingTextProgrammatically = false;
         }
+        updateUrlBadgeState();
 
-        seekBitrate.setProgress(targetBitrateKbps);
-        tvBitrateValue.setText(String.format(Locale.US, "%,d kbps", targetBitrateKbps));
+        if (seekBitrate != null) seekBitrate.setProgress(targetBitrateKbps);
+        if (tvBitrateValue != null) tvBitrateValue.setText(String.format(Locale.US, "%,d kbps", targetBitrateKbps));
+        updateBitratePresetPills();
 
         if (switchAbr != null) switchAbr.setChecked(abrEnabled);
+        if (tvAbrHint != null) {
+            tvAbrHint.setText(abrEnabled
+                    ? "Auto-scales bitrate on network congestion"
+                    : "Constant bitrate (CBR) locked");
+        }
         if (seekMicGain != null) seekMicGain.setProgress(micGain);
         if (tvMicGainValue != null) tvMicGainValue.setText(micGain + "%");
         if (seekInternalGain != null) seekInternalGain.setProgress(internalGain);
@@ -1139,14 +832,15 @@ public class MainActivity extends Activity {
         if (switchLocalRecord != null) switchLocalRecord.setChecked(localRecord);
         updateLocalRecordHint(localRecord);
 
-        switchMicAudio.setChecked(micEnabled);
-        switchFacecam.setChecked(facecamEnabled);
+        if (switchMicAudio != null) switchMicAudio.setChecked(micEnabled);
+        if (switchFacecam != null) switchFacecam.setChecked(facecamEnabled);
 
         updateResolutionButtons();
         updateFpsButtons();
         updateOrientationButtons();
         updateBitrateHint();
         updateAudioModeButtons();
+        updateHeaderSummary();
 
         if (facecamEnabled && checkOverlayPermission()) {
             startFacecamService();
@@ -1156,13 +850,20 @@ public class MainActivity extends Activity {
     }
 
     private void saveCurrentPreferences() {
+        if (prefs == null) return;
         SharedPreferences.Editor editor = prefs.edit();
         editor.putInt("pref_platform_index", selectedPlatformIndex);
-        String currentKey = etStreamKey.getText().toString().trim();
-        editor.putString("pref_stream_key", currentKey);
-        editor.putString(PREF_STREAM_KEY_PREFIX + selectedPlatformIndex, currentKey);
-        if (selectedPlatformIndex == 5) {
-            editor.putString("pref_custom_url", etServerUrl.getText().toString().trim());
+        if (etStreamKey != null) {
+            String currentKey = etStreamKey.getText().toString().trim();
+            editor.putString("pref_stream_key", currentKey);
+            editor.putString(PREF_STREAM_KEY_PREFIX + selectedPlatformIndex, currentKey);
+        }
+        if (etServerUrl != null) {
+            String currentUrl = etServerUrl.getText().toString().trim();
+            editor.putString(PREF_SERVER_URL_PREFIX + selectedPlatformIndex, currentUrl);
+            if (selectedPlatformIndex == 5) {
+                editor.putString("pref_custom_url", currentUrl);
+            }
         }
         editor.putInt("pref_orientation", selectedOrientation);
         editor.putInt("pref_res_preset", selectedResPreset);
@@ -1171,8 +872,8 @@ public class MainActivity extends Activity {
         editor.putInt("pref_fps", selectedFps);
         editor.putInt("pref_bitrate_kbps", targetBitrateKbps);
         editor.putInt("pref_audio_mode", selectedAudioMode);
-        editor.putBoolean("pref_mic_enabled", switchMicAudio.isChecked());
-        editor.putBoolean("pref_facecam_enabled", switchFacecam.isChecked());
+        if (switchMicAudio != null) editor.putBoolean("pref_mic_enabled", switchMicAudio.isChecked());
+        if (switchFacecam != null) editor.putBoolean("pref_facecam_enabled", switchFacecam.isChecked());
         if (switchAbr != null) editor.putBoolean("pref_abr_enabled", switchAbr.isChecked());
         if (seekMicGain != null) editor.putInt("pref_mic_gain", seekMicGain.getProgress());
         if (seekInternalGain != null) editor.putInt("pref_internal_gain", seekInternalGain.getProgress());
@@ -1182,55 +883,90 @@ public class MainActivity extends Activity {
     }
 
     private void setupListeners() {
-        btnSettings.setOnClickListener(v -> {
-            v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
-            showSettingsDialog();
-        });
+        if (btnSettings != null) {
+            btnSettings.setOnClickListener(v -> {
+                v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+                Intent intent = new Intent(MainActivity.this, SettingsActivity.class);
+                startActivityForResult(intent, REQUEST_CODE_SETTINGS);
+            });
+        }
 
-        btnPlatformYoutube.setOnClickListener(v -> selectPlatform(0));
-        btnPlatformFacebook.setOnClickListener(v -> selectPlatform(1));
-        btnPlatformTwitch.setOnClickListener(v -> selectPlatform(2));
-        btnPlatformTiktok.setOnClickListener(v -> selectPlatform(3));
-        btnPlatformKick.setOnClickListener(v -> selectPlatform(4));
-        btnPlatformCustom.setOnClickListener(v -> selectPlatform(5));
-
-        btnToggleKeyVisibility.setOnClickListener(v -> {
-            v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
-            isKeyVisible = !isKeyVisible;
-            if (isKeyVisible) {
-                etStreamKey.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
-                btnToggleKeyVisibility.setText("HIDE");
-            } else {
-                etStreamKey.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
-                btnToggleKeyVisibility.setText("SHOW");
+        for (int i = 0; i < tabHitboxes.length; i++) {
+            final int idx = i;
+            if (tabHitboxes[i] != null) {
+                tabHitboxes[i].setOnClickListener(v -> {
+                    v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+                    selectTab(idx);
+                });
             }
-            etStreamKey.setSelection(etStreamKey.getText().length());
-        });
+        }
 
-        btnPasteKey.setOnClickListener(v -> {
-            v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
-            ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-            if (cm != null && cm.hasPrimaryClip() && cm.getPrimaryClip().getItemCount() > 0) {
-                CharSequence text = cm.getPrimaryClip().getItemAt(0).getText();
-                if (text != null && text.length() > 0) {
-                    String cleanKey = text.toString().trim();
-                    etStreamKey.setText(cleanKey);
-                    prefs.edit().putString(PREF_STREAM_KEY_PREFIX + selectedPlatformIndex, cleanKey).apply();
+        for (int i = 0; i < platformHitboxes.length; i++) {
+            final int idx = i;
+            if (platformHitboxes[i] != null) {
+                platformHitboxes[i].setOnClickListener(v -> {
+                    v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+                    selectPlatform(idx, true);
+                });
+            }
+        }
+
+        TextWatcher draftWatcher = new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
+            @Override
+            public void afterTextChanged(Editable s) {
+                if (!isUpdatingTextProgrammatically) {
+                    updateUrlBadgeState();
                     saveCurrentPreferences();
-                    Toast.makeText(this, "🔑 Stream key pasted from clipboard!", Toast.LENGTH_SHORT).show();
+                }
+            }
+        };
+        if (etStreamKey != null) etStreamKey.addTextChangedListener(draftWatcher);
+        if (etServerUrl != null) etServerUrl.addTextChangedListener(draftWatcher);
+
+        if (btnOpenPlatformPortal != null) {
+            btnOpenPlatformPortal.setOnClickListener(v -> {
+                v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+                openPlatformPortal();
+            });
+        }
+
+        if (btnToggleKeyVisibility != null) {
+            btnToggleKeyVisibility.setOnClickListener(v -> {
+                v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+                isKeyVisible = !isKeyVisible;
+                applyKeyVisibility();
+            });
+        }
+
+        if (btnPasteKey != null) {
+            btnPasteKey.setOnClickListener(v -> {
+                v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+                ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                if (cm != null && cm.hasPrimaryClip() && cm.getPrimaryClip().getItemCount() > 0) {
+                    CharSequence text = cm.getPrimaryClip().getItemAt(0).getText();
+                    if (text != null && text.length() > 0) {
+                        String cleanKey = text.toString().trim();
+                        etStreamKey.setText(cleanKey);
+                        prefs.edit().putString(PREF_STREAM_KEY_PREFIX + selectedPlatformIndex, cleanKey).apply();
+                        saveCurrentPreferences();
+                        Toast.makeText(this, "Stream key pasted", Toast.LENGTH_SHORT).show();
+                    } else {
+                        Toast.makeText(this, "Clipboard is empty", Toast.LENGTH_SHORT).show();
+                    }
                 } else {
                     Toast.makeText(this, "Clipboard is empty", Toast.LENGTH_SHORT).show();
                 }
-            } else {
-                Toast.makeText(this, "Clipboard is empty", Toast.LENGTH_SHORT).show();
-            }
-        });
+            });
+        }
 
         btnRes1080p.setOnClickListener(v -> {
             v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
             selectedResPreset = 1080;
             computeResolutionDimensions();
             updateResolutionButtons();
+            updateHeaderSummary();
             saveCurrentPreferences();
         });
 
@@ -1239,6 +975,7 @@ public class MainActivity extends Activity {
             selectedResPreset = 720;
             computeResolutionDimensions();
             updateResolutionButtons();
+            updateHeaderSummary();
             saveCurrentPreferences();
         });
 
@@ -1247,6 +984,7 @@ public class MainActivity extends Activity {
             selectedResPreset = 480;
             computeResolutionDimensions();
             updateResolutionButtons();
+            updateHeaderSummary();
             saveCurrentPreferences();
         });
 
@@ -1254,6 +992,7 @@ public class MainActivity extends Activity {
             v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
             selectedFps = 60;
             updateFpsButtons();
+            updateHeaderSummary();
             saveCurrentPreferences();
         });
 
@@ -1261,6 +1000,7 @@ public class MainActivity extends Activity {
             v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
             selectedFps = 30;
             updateFpsButtons();
+            updateHeaderSummary();
             saveCurrentPreferences();
         });
 
@@ -1268,6 +1008,7 @@ public class MainActivity extends Activity {
             v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
             selectedFps = 24;
             updateFpsButtons();
+            updateHeaderSummary();
             saveCurrentPreferences();
         });
 
@@ -1304,16 +1045,13 @@ public class MainActivity extends Activity {
                 if (progress < 500) progress = 500;
                 targetBitrateKbps = progress;
                 tvBitrateValue.setText(String.format(Locale.US, "%,d kbps", targetBitrateKbps));
+                updateBitratePresetPills();
                 updateBitrateHint();
+                updateHeaderSummary();
             }
 
-            @Override
-            public void onStartTrackingTouch(SeekBar seekBar) {}
-
-            @Override
-            public void onStopTrackingTouch(SeekBar seekBar) {
-                saveCurrentPreferences();
-            }
+            @Override public void onStartTrackingTouch(SeekBar seekBar) {}
+            @Override public void onStopTrackingTouch(SeekBar seekBar) { saveCurrentPreferences(); }
         });
 
         btnBitrate1500.setOnClickListener(v -> setBitrate(1500));
@@ -1327,8 +1065,8 @@ public class MainActivity extends Activity {
                 StreamService.setAbrEnabled(isChecked);
                 if (tvAbrHint != null) {
                     tvAbrHint.setText(isChecked
-                            ? "Auto-scales encoder bitrate on network congestion"
-                            : "Fixed constant bitrate (CBR) locked");
+                            ? "Auto-scales bitrate on network congestion"
+                            : "Constant bitrate (CBR) locked");
                 }
                 saveCurrentPreferences();
             });
@@ -1349,12 +1087,8 @@ public class MainActivity extends Activity {
                     StreamService.setMicGainPercent(progress);
                     if (tvMicGainValue != null) tvMicGainValue.setText(progress + "%");
                 }
-                @Override
-                public void onStartTrackingTouch(SeekBar seekBar) {}
-                @Override
-                public void onStopTrackingTouch(SeekBar seekBar) {
-                    saveCurrentPreferences();
-                }
+                @Override public void onStartTrackingTouch(SeekBar seekBar) {}
+                @Override public void onStopTrackingTouch(SeekBar seekBar) { saveCurrentPreferences(); }
             });
         }
 
@@ -1365,12 +1099,8 @@ public class MainActivity extends Activity {
                     StreamService.setInternalGainPercent(progress);
                     if (tvInternalGainValue != null) tvInternalGainValue.setText(progress + "%");
                 }
-                @Override
-                public void onStartTrackingTouch(SeekBar seekBar) {}
-                @Override
-                public void onStopTrackingTouch(SeekBar seekBar) {
-                    saveCurrentPreferences();
-                }
+                @Override public void onStartTrackingTouch(SeekBar seekBar) {}
+                @Override public void onStopTrackingTouch(SeekBar seekBar) { saveCurrentPreferences(); }
             });
         }
 
@@ -1450,7 +1180,7 @@ public class MainActivity extends Activity {
                     updateAudioModeButtons();
                     saveCurrentPreferences();
                 } else {
-                    Toast.makeText(this, "Dual Mix audio capture requires Android 10+", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, "Dual mix audio requires Android 10+", Toast.LENGTH_SHORT).show();
                 }
             });
         }
@@ -1462,31 +1192,40 @@ public class MainActivity extends Activity {
     }
 
     private void setBitrate(int kbps) {
-        seekBitrate.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+        if (seekBitrate != null) seekBitrate.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
         targetBitrateKbps = kbps;
-        seekBitrate.setProgress(kbps);
-        tvBitrateValue.setText(String.format(Locale.US, "%,d kbps", targetBitrateKbps));
+        if (seekBitrate != null) seekBitrate.setProgress(kbps);
+        if (tvBitrateValue != null) tvBitrateValue.setText(String.format(Locale.US, "%,d kbps", targetBitrateKbps));
+        updateBitratePresetPills();
         updateBitrateHint();
+        updateHeaderSummary();
         saveCurrentPreferences();
     }
 
+    private void updateBitratePresetPills() {
+        TextView[] pills = { pillBitrate1500, pillBitrate2500, pillBitrate4500, pillBitrate6000 };
+        int[] values = { 1500, 2500, 4500, 6000 };
+        int activeText = AccentPalette.resolveAttrColor(this, R.attr.colorAccentOnFill, R.color.text_on_accent);
+        int inactiveText = getColor(R.color.text_secondary);
+
+        for (int i = 0; i < pills.length; i++) {
+            if (pills[i] == null) continue;
+            boolean active = Math.abs(targetBitrateKbps - values[i]) <= 50;
+            pills[i].setBackgroundResource(active ? R.drawable.chip_active : R.drawable.chip_inactive);
+            pills[i].setTextColor(active ? activeText : inactiveText);
+            if (active && tfSemibold != null) pills[i].setTypeface(tfSemibold);
+            else if (!active && tfMedium != null) pills[i].setTypeface(tfMedium);
+        }
+    }
+
     private void updateAudioModeButtons() {
-        if (btnAudioMic == null || btnAudioInternal == null || btnAudioDual == null) return;
         boolean isMic = (selectedAudioMode == AUDIO_MODE_MIC);
         boolean isInt = (selectedAudioMode == AUDIO_MODE_INTERNAL);
         boolean isDual = (selectedAudioMode == AUDIO_MODE_DUAL);
         boolean masterEnabled = (switchMicAudio == null || switchMicAudio.isChecked());
 
         StreamService.setAudioMode(selectedAudioMode);
-
-        btnAudioMic.setBackgroundResource(isMic ? R.drawable.chip_active : R.drawable.chip_inactive);
-        btnAudioMic.setTextColor(getColor(isMic ? R.color.studio_chip_active_text : R.color.studio_chip_text));
-
-        btnAudioInternal.setBackgroundResource(isInt ? R.drawable.chip_active : R.drawable.chip_inactive);
-        btnAudioInternal.setTextColor(getColor(isInt ? R.color.studio_chip_active_text : R.color.studio_chip_text));
-
-        btnAudioDual.setBackgroundResource(isDual ? R.drawable.chip_active : R.drawable.chip_inactive);
-        btnAudioDual.setTextColor(getColor(isDual ? R.color.studio_chip_active_text : R.color.studio_chip_text));
+        styleSegmentPills(new TextView[] { pillAudioMic, pillAudioInternal, pillAudioDual }, selectedAudioMode);
 
         if (layoutAudioModeRow != null) {
             layoutAudioModeRow.setVisibility(masterEnabled ? View.VISIBLE : View.GONE);
@@ -1508,20 +1247,19 @@ public class MainActivity extends Activity {
     }
 
     private void updateMicHint(boolean enabled) {
-        if (tvMicStatusHint != null) {
-            if (!enabled) {
-                tvMicStatusHint.setText("MUTED: Broadcast audio track silenced");
-                tvMicStatusHint.setTextColor(getColor(R.color.studio_amber));
+        if (tvMicStatusHint == null) return;
+        if (!enabled) {
+            tvMicStatusHint.setText("Muted · Broadcast audio silenced");
+            tvMicStatusHint.setTextColor(getColor(R.color.signal_warn));
+        } else {
+            if (selectedAudioMode == AUDIO_MODE_MIC) {
+                tvMicStatusHint.setText("AAC 128 kbps · 44.1 kHz voice commentary");
+            } else if (selectedAudioMode == AUDIO_MODE_INTERNAL) {
+                tvMicStatusHint.setText("Clean internal game and system audio");
             } else {
-                if (selectedAudioMode == AUDIO_MODE_MIC) {
-                    tvMicStatusHint.setText("MIC: AAC 128 kbps • 44.1 kHz Voice Commentary");
-                } else if (selectedAudioMode == AUDIO_MODE_INTERNAL) {
-                    tvMicStatusHint.setText("GAME SOUND: Clean system playback audio");
-                } else {
-                    tvMicStatusHint.setText("DUAL MIX: Live Voice Commentary + Game Audio");
-                }
-                tvMicStatusHint.setTextColor(getColor(R.color.studio_text_secondary));
+                tvMicStatusHint.setText("Voice commentary + internal game audio");
             }
+            tvMicStatusHint.setTextColor(getColor(R.color.text_secondary));
         }
     }
 
@@ -1530,21 +1268,35 @@ public class MainActivity extends Activity {
         if (enabled) {
             String activeFile = StreamService.getLastRecordedFilePath();
             if (StreamService.isStreamingActive() && activeFile != null && !activeFile.isEmpty()) {
-                tvLocalRecordHint.setText("🔴 REC VOD: " + new File(activeFile).getName());
-                tvLocalRecordHint.setTextColor(getColor(R.color.studio_ruby));
+                tvLocalRecordHint.setText("Recording · " + new File(activeFile).getName());
+                tvLocalRecordHint.setTextColor(getColor(R.color.tally_red_text));
             } else {
-                tvLocalRecordHint.setText("ARMED: Saves MP4 VOD to Movies/KRLiveStudio/");
-                tvLocalRecordHint.setTextColor(getColor(R.color.studio_cyan));
+                tvLocalRecordHint.setText("Armed · Saves to Movies/KRLiveStudio/");
+                tvLocalRecordHint.setTextColor(getColor(R.color.signal_ok));
             }
         } else {
             String lastFile = StreamService.getLastRecordedFilePath();
             if (lastFile != null && !lastFile.isEmpty()) {
-                tvLocalRecordHint.setText("Saved: " + new File(lastFile).getName());
-                tvLocalRecordHint.setTextColor(getColor(R.color.studio_green));
+                tvLocalRecordHint.setText("Last saved: " + new File(lastFile).getName());
+                tvLocalRecordHint.setTextColor(getColor(R.color.text_secondary));
             } else {
-                tvLocalRecordHint.setText("Zero-CPU tee to Movies/KRLiveStudio/");
-                tvLocalRecordHint.setTextColor(getColor(R.color.studio_text_secondary));
+                tvLocalRecordHint.setText("Saves VOD copy to Movies/KRLiveStudio/");
+                tvLocalRecordHint.setTextColor(getColor(R.color.text_tertiary));
             }
+        }
+    }
+
+    private void updatePrivacyShieldUi(boolean isShield) {
+        if (btnPrivacyShield != null) {
+            btnPrivacyShield.setBackgroundResource(isShield ? R.drawable.btn_shield_on : R.drawable.btn_shield_off);
+        }
+        int tintColor = getColor(isShield ? R.color.tally_red_text : R.color.text_primary);
+        if (ivShieldIcon != null) {
+            ivShieldIcon.setImageTintList(ColorStateList.valueOf(tintColor));
+        }
+        if (tvShieldLabel != null) {
+            tvShieldLabel.setText(isShield ? "Shield on" : "Shield");
+            tvShieldLabel.setTextColor(tintColor);
         }
     }
 
@@ -1552,37 +1304,33 @@ public class MainActivity extends Activity {
         boolean nextState = !StreamService.isPrivacyShieldActive();
         StreamService.setPrivacyShieldActive(nextState);
         FloatingCamManager.getInstance(this).setPrivacyShieldState(nextState);
-        if (btnPrivacyShield != null) {
-            btnPrivacyShield.setText(nextState ? "🛡️ SHIELD: ON" : "🛡️ SHIELD: OFF");
-            btnPrivacyShield.setTextColor(getColor(nextState ? R.color.studio_ruby : R.color.studio_cyan));
-        }
+        updatePrivacyShieldUi(nextState);
         if (StreamService.isStreamingActive()) {
             Intent pIntent = new Intent(this, StreamService.class);
             pIntent.setAction(StreamService.ACTION_TOGGLE_PRIVACY);
             pIntent.putExtra("privacyActive", nextState);
             startService(pIntent);
-            Toast.makeText(this, nextState ? "Privacy Shield ENABLED (BRB Slate & Muted)" : "Privacy Shield DISABLED (Live broadcast resumed)", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, nextState ? "Privacy Shield enabled (BRB slate)" : "Privacy Shield disabled", Toast.LENGTH_SHORT).show();
         } else {
             Toast.makeText(this, nextState ? "Privacy Shield armed for broadcast" : "Privacy Shield disarmed", Toast.LENGTH_SHORT).show();
         }
     }
 
     private void updateOverlayStatus() {
-        if (tvOverlayStatus != null) {
-            boolean hasPermission = checkOverlayPermission();
-            boolean isShowing = FloatingCamManager.getInstance(this).isShowing();
-            if (hasPermission) {
-                if (isShowing) {
-                    tvOverlayStatus.setText("Facecam: ACTIVE ON SCREEN (Drag to bottom to close)");
-                    tvOverlayStatus.setTextColor(getColor(R.color.studio_cyan));
-                } else {
-                    tvOverlayStatus.setText("Overlay Permission: Ready & Granted");
-                    tvOverlayStatus.setTextColor(getColor(R.color.studio_green));
-                }
+        if (tvOverlayStatus == null) return;
+        boolean hasPermission = checkOverlayPermission();
+        boolean isShowing = FloatingCamManager.getInstance(this).isShowing();
+        if (hasPermission) {
+            if (isShowing) {
+                tvOverlayStatus.setText("Active on screen · Drag to bottom to close");
+                tvOverlayStatus.setTextColor(getColor(R.color.signal_ok));
             } else {
-                tvOverlayStatus.setText("Overlay Permission: Tap Switch to Grant");
-                tvOverlayStatus.setTextColor(getColor(R.color.studio_amber));
+                tvOverlayStatus.setText("Overlay permission ready");
+                tvOverlayStatus.setTextColor(getColor(R.color.text_secondary));
             }
+        } else {
+            tvOverlayStatus.setText("Tap switch to grant overlay permission");
+            tvOverlayStatus.setTextColor(getColor(R.color.signal_warn));
         }
     }
 
@@ -1610,29 +1358,14 @@ public class MainActivity extends Activity {
     }
 
     private void updateOrientationButtons() {
-        boolean isLand = (selectedOrientation == ORIENT_LANDSCAPE);
-        boolean isPort = (selectedOrientation == ORIENT_PORTRAIT);
-        boolean isAuto = (selectedOrientation == ORIENT_AUTO);
-
-        btnOrientLandscape.setBackgroundResource(isLand ? R.drawable.chip_active : R.drawable.chip_inactive);
-        btnOrientLandscape.setTextColor(getColor(isLand ? R.color.studio_chip_active_text : R.color.studio_chip_text));
-
-        btnOrientPortrait.setBackgroundResource(isPort ? R.drawable.chip_active : R.drawable.chip_inactive);
-        btnOrientPortrait.setTextColor(getColor(isPort ? R.color.studio_chip_active_text : R.color.studio_chip_text));
-
-        btnOrientAuto.setBackgroundResource(isAuto ? R.drawable.chip_active : R.drawable.chip_inactive);
-        btnOrientAuto.setTextColor(getColor(isAuto ? R.color.studio_chip_active_text : R.color.studio_chip_text));
-
+        styleSegmentPills(new TextView[] { pillOrientLandscape, pillOrientPortrait, pillOrientAuto }, selectedOrientation);
         if (tvOrientationBadge != null) {
-            if (isLand) {
-                tvOrientationBadge.setText("16:9 LANDSCAPE");
-                tvOrientationBadge.setTextColor(getColor(R.color.studio_cyan));
-            } else if (isPort) {
-                tvOrientationBadge.setText("9:16 PORTRAIT");
-                tvOrientationBadge.setTextColor(getColor(R.color.studio_ruby));
+            if (selectedOrientation == ORIENT_LANDSCAPE) {
+                tvOrientationBadge.setText("16:9 Landscape");
+            } else if (selectedOrientation == ORIENT_PORTRAIT) {
+                tvOrientationBadge.setText("9:16 Portrait");
             } else {
-                tvOrientationBadge.setText("AUTO SENSOR");
-                tvOrientationBadge.setTextColor(getColor(R.color.studio_green));
+                tvOrientationBadge.setText("Auto sensor");
             }
         }
     }
@@ -1641,74 +1374,86 @@ public class MainActivity extends Activity {
         if (tvBitrateHint == null) return;
         String orientDesc;
         if (selectedOrientation == ORIENT_PORTRAIT) {
-            orientDesc = "Portrait (9:16)";
+            orientDesc = "9:16";
         } else if (selectedOrientation == ORIENT_AUTO) {
-            orientDesc = "Auto Canvas";
+            orientDesc = "Auto";
         } else {
-            orientDesc = "Landscape (16:9)";
+            orientDesc = "16:9";
         }
 
         if (selectedResPreset >= 1080) {
             if (selectedFps == 60) {
-                tvBitrateHint.setText("Pro 1080p 60fps " + orientDesc + " • Recommended: 5,000–6,000 kbps for high-motion gaming");
+                tvBitrateHint.setText("Recommended for 1080p 60 fps (" + orientDesc + "): 5,000–6,000 kbps");
             } else {
-                tvBitrateHint.setText("Crisp 1080p " + selectedFps + "fps " + orientDesc + " • Recommended: 4,000–4,500 kbps for studio streams");
+                tvBitrateHint.setText("Recommended for 1080p " + selectedFps + " fps (" + orientDesc + "): 4,000–4,500 kbps");
             }
         } else if (selectedResPreset >= 720) {
             if (selectedFps == 60) {
-                tvBitrateHint.setText("Smooth 720p 60fps " + orientDesc + " • Recommended: 3,000–3,500 kbps for fast gameplay");
+                tvBitrateHint.setText("Recommended for 720p 60 fps (" + orientDesc + "): 3,000–3,500 kbps");
             } else {
-                tvBitrateHint.setText("Balanced 720p " + selectedFps + "fps " + orientDesc + " • Recommended: 2,000–2,500 kbps standard profile");
+                tvBitrateHint.setText("Recommended for 720p " + selectedFps + " fps (" + orientDesc + "): 2,000–2,500 kbps");
             }
         } else {
-            tvBitrateHint.setText("Mobile 480p " + selectedFps + "fps " + orientDesc + " • Target: 1,000–1,500 kbps low-bandwidth profile");
+            tvBitrateHint.setText("Recommended for 480p " + selectedFps + " fps (" + orientDesc + "): 1,000–1,500 kbps");
         }
     }
 
-    private void selectPlatform(int index) {
-        if (etStreamKey != null && selectedPlatformIndex >= 0) {
-            String currentKey = etStreamKey.getText().toString().trim();
-            if (!currentKey.isEmpty()) {
-                prefs.edit().putString(PREF_STREAM_KEY_PREFIX + selectedPlatformIndex, currentKey).apply();
+    private void updateUrlBadgeState() {
+        if (tvUrlLockBadge == null || etServerUrl == null) return;
+        String current = etServerUrl.getText().toString().trim();
+        boolean isPresetMatch = (selectedPlatformIndex >= 0 && selectedPlatformIndex < 5
+                && PRESET_URLS[selectedPlatformIndex].equals(current));
+        if (isPresetMatch) {
+            tvUrlLockBadge.setText("Preset");
+            tvUrlLockBadge.setTextColor(getColor(R.color.text_secondary));
+        } else {
+            tvUrlLockBadge.setText("Custom");
+            tvUrlLockBadge.setTextColor(getColor(R.color.text_primary));
+        }
+    }
+
+    private void selectPlatform(int index, boolean userTriggered) {
+        if (userTriggered && selectedPlatformIndex >= 0) {
+            SharedPreferences.Editor ed = prefs.edit();
+            if (etStreamKey != null) {
+                String currentKey = etStreamKey.getText().toString().trim();
+                if (!currentKey.isEmpty()) {
+                    ed.putString(PREF_STREAM_KEY_PREFIX + selectedPlatformIndex, currentKey);
+                }
             }
+            if (etServerUrl != null) {
+                ed.putString(PREF_SERVER_URL_PREFIX + selectedPlatformIndex, etServerUrl.getText().toString().trim());
+            }
+            ed.apply();
         }
         selectedPlatformIndex = index;
-        Button[] platformButtons = {
-                btnPlatformYoutube, btnPlatformFacebook, btnPlatformTwitch,
-                btnPlatformTiktok, btnPlatformKick, btnPlatformCustom
-        };
 
-        for (int i = 0; i < platformButtons.length; i++) {
-            if (i == index) {
-                platformButtons[i].setBackgroundResource(R.drawable.chip_active);
-                platformButtons[i].setTextColor(getColor(R.color.studio_chip_active_text));
-            } else {
-                platformButtons[i].setBackgroundResource(R.drawable.chip_inactive);
-                platformButtons[i].setTextColor(getColor(R.color.studio_chip_text));
-            }
-        }
+        styleSegmentPills(platformPills, index);
 
-        if (index == 3) {
+        if (userTriggered && index == 3) {
             selectedOrientation = ORIENT_PORTRAIT;
             computeResolutionDimensions();
             updateOrientationButtons();
             updateResolutionButtons();
         }
 
+        isUpdatingTextProgrammatically = true;
+        etServerUrl.setEnabled(true);
+        etServerUrl.setTextColor(getColor(R.color.text_primary));
         if (index < 5) {
-            etServerUrl.setText(PRESET_URLS[index]);
-            etServerUrl.setEnabled(false);
-            if (tvUrlLockBadge != null) {
-                tvUrlLockBadge.setText("PRESET LOCKED");
-                tvUrlLockBadge.setTextColor(getColor(R.color.studio_cyan));
+            String savedUrl = prefs.getString(PREF_SERVER_URL_PREFIX + index, "");
+            if (userTriggered) {
+                // Switching to a preset platform loads its official endpoint cleanly
+                etServerUrl.setText(PRESET_URLS[index]);
+                prefs.edit().putString(PREF_SERVER_URL_PREFIX + index, PRESET_URLS[index]).apply();
+            } else {
+                etServerUrl.setText(savedUrl.isEmpty() ? PRESET_URLS[index] : savedUrl);
             }
         } else {
-            etServerUrl.setEnabled(true);
-            if (tvUrlLockBadge != null) {
-                tvUrlLockBadge.setText("CUSTOM RTMP");
-                tvUrlLockBadge.setTextColor(getColor(R.color.studio_ruby));
-            }
+            String savedCustom = prefs.getString(PREF_SERVER_URL_PREFIX + 5, prefs.getString("pref_custom_url", ""));
+            etServerUrl.setText(savedCustom);
         }
+        updateUrlBadgeState();
 
         if (etStreamKey != null) {
             String key = prefs.getString(PREF_STREAM_KEY_PREFIX + index, "");
@@ -1717,61 +1462,66 @@ public class MainActivity extends Activity {
             }
             etStreamKey.setText(key);
         }
+        isUpdatingTextProgrammatically = false;
 
-        if (index == 1) { // Facebook Live recommendation
+        if (userTriggered && index == 1) {
             if (targetBitrateKbps > 4500 || targetBitrateKbps < 3000) {
                 targetBitrateKbps = 4000;
                 if (seekBitrate != null) seekBitrate.setProgress(targetBitrateKbps);
                 if (tvBitrateValue != null) tvBitrateValue.setText(String.format(Locale.US, "%,d kbps", targetBitrateKbps));
+                updateBitratePresetPills();
                 updateBitrateHint();
             }
         }
         updatePlatformHelperCard();
-        saveCurrentPreferences();
+        updateHeaderSummary();
+        if (userTriggered) {
+            saveCurrentPreferences();
+        }
     }
 
     private void updatePlatformHelperCard() {
         if (layoutPlatformKeyHelper == null) return;
-        if (selectedPlatformIndex == 5) { // Custom RTMP
+        if (selectedPlatformIndex == 5) {
             layoutPlatformKeyHelper.setVisibility(View.GONE);
             return;
         }
 
         layoutPlatformKeyHelper.setVisibility(View.VISIBLE);
         switch (selectedPlatformIndex) {
-            case 1: // Facebook
-                if (tvPlatformHelperTitle != null) tvPlatformHelperTitle.setText("FACEBOOK LIVE PRODUCER (COMPATIBLE)");
-                if (btnOpenPlatformPortal != null) btnOpenPlatformPortal.setText("🌐 GET FB KEY");
+            case 1:
+                if (tvPlatformHelperTitle != null) tvPlatformHelperTitle.setText("Facebook Live Producer");
+                if (tvOpenPortalLabel != null) tvOpenPortalLabel.setText("Open Producer");
                 if (tvPlatformHelperHint != null) {
-                    tvPlatformHelperHint.setText("1. Tap [GET FB KEY] (In browser: request desktop site).\n2. Tap 'Set up live video' -> select 'Streaming software'.\n3. Copy key -> tap [PASTE] in KR Live Studio.");
+                    tvPlatformHelperHint.setText("Enable Desktop site in your browser, choose Streaming software, copy your stream key, then tap Paste above.");
                 }
                 break;
-            case 0: // YouTube
-                if (tvPlatformHelperTitle != null) tvPlatformHelperTitle.setText("YOUTUBE LIVE CONTROL ROOM (COMPATIBLE)");
-                if (btnOpenPlatformPortal != null) btnOpenPlatformPortal.setText("🌐 GET YT KEY");
+            case 0:
+                if (tvPlatformHelperTitle != null) tvPlatformHelperTitle.setText("YouTube Live Control Room");
+                if (tvOpenPortalLabel != null) tvOpenPortalLabel.setText("Get key");
                 if (tvPlatformHelperHint != null) {
-                    tvPlatformHelperHint.setText("Copy your Stream Key from YouTube Studio Live dashboard, then tap [PASTE] here.");
+                    tvPlatformHelperHint.setText("Copy your stream key from YouTube Studio, then tap Paste above.");
                 }
                 break;
-            case 2: // Twitch
-                if (tvPlatformHelperTitle != null) tvPlatformHelperTitle.setText("TWITCH CREATOR DASHBOARD (COMPATIBLE)");
-                if (btnOpenPlatformPortal != null) btnOpenPlatformPortal.setText("🌐 GET TWITCH KEY");
+            case 2:
+                if (tvPlatformHelperTitle != null) tvPlatformHelperTitle.setText("Twitch Creator Dashboard");
+                if (tvOpenPortalLabel != null) tvOpenPortalLabel.setText("Get key");
                 if (tvPlatformHelperHint != null) {
-                    tvPlatformHelperHint.setText("Copy your Primary Stream Key from Twitch Settings > Stream, then tap [PASTE] here.");
+                    tvPlatformHelperHint.setText("Copy your Primary Stream Key from Settings > Stream, then tap Paste above.");
                 }
                 break;
-            case 3: // TikTok
-                if (tvPlatformHelperTitle != null) tvPlatformHelperTitle.setText("TIKTOK LIVE CREATOR (COMPATIBLE)");
-                if (btnOpenPlatformPortal != null) btnOpenPlatformPortal.setText("🌐 TIKTOK PORTAL");
+            case 3:
+                if (tvPlatformHelperTitle != null) tvPlatformHelperTitle.setText("TikTok Live Creator");
+                if (tvOpenPortalLabel != null) tvOpenPortalLabel.setText("Open portal");
                 if (tvPlatformHelperHint != null) {
-                    tvPlatformHelperHint.setText("Requires TikTok Live Studio / RTMP key access from your TikTok creator account.");
+                    tvPlatformHelperHint.setText("Requires RTMP stream key access from your TikTok Live creator account.");
                 }
                 break;
-            case 4: // Kick
-                if (tvPlatformHelperTitle != null) tvPlatformHelperTitle.setText("KICK CREATOR DASHBOARD (COMPATIBLE)");
-                if (btnOpenPlatformPortal != null) btnOpenPlatformPortal.setText("🌐 GET KICK KEY");
+            case 4:
+                if (tvPlatformHelperTitle != null) tvPlatformHelperTitle.setText("Kick Creator Dashboard");
+                if (tvOpenPortalLabel != null) tvOpenPortalLabel.setText("Get key");
                 if (tvPlatformHelperHint != null) {
-                    tvPlatformHelperHint.setText("Copy your Stream Key from Kick Creator Dashboard > Settings, then tap [PASTE] here.");
+                    tvPlatformHelperHint.setText("Copy your stream key from Kick Settings > Stream, then tap Paste above.");
                 }
                 break;
         }
@@ -1781,23 +1531,23 @@ public class MainActivity extends Activity {
         String url;
         String platformName;
         switch (selectedPlatformIndex) {
-            case 1: // Facebook
+            case 1:
                 url = "https://www.facebook.com/live/producer";
                 platformName = "Facebook Live Producer";
                 break;
-            case 0: // YouTube
+            case 0:
                 url = "https://studio.youtube.com/channel/UC/livestreaming";
                 platformName = "YouTube Live Control Room";
                 break;
-            case 2: // Twitch
+            case 2:
                 url = "https://dashboard.twitch.tv/settings/stream";
                 platformName = "Twitch Dashboard";
                 break;
-            case 3: // TikTok
+            case 3:
                 url = "https://www.tiktok.com/live/creators/en-us/";
                 platformName = "TikTok Creator Portal";
                 break;
-            case 4: // Kick
+            case 4:
                 url = "https://kick.com/dashboard/settings/stream";
                 platformName = "Kick Stream Settings";
                 break;
@@ -1811,60 +1561,33 @@ public class MainActivity extends Activity {
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             startActivity(intent);
             if (selectedPlatformIndex == 1) {
-                Toast.makeText(this, "In browser, request 'Desktop site' to view your Stream Key!", Toast.LENGTH_LONG).show();
+                Toast.makeText(this, "Enable Desktop site in your browser to view your Stream Key", Toast.LENGTH_LONG).show();
             } else {
-                Toast.makeText(this, "Opening " + platformName + "...", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Opening " + platformName, Toast.LENGTH_SHORT).show();
             }
         } catch (Exception e) {
             Toast.makeText(this, "Cannot open web browser: " + e.getMessage(), Toast.LENGTH_SHORT).show();
         }
     }
 
-
     private void updateResolutionButtons() {
-        boolean is1080 = (selectedResPreset == 1080);
-        boolean is720 = (selectedResPreset == 720);
-        boolean is480 = (selectedResPreset == 480);
-
-        btnRes1080p.setBackgroundResource(is1080 ? R.drawable.chip_active : R.drawable.chip_inactive);
-        btnRes1080p.setTextColor(getColor(is1080 ? R.color.studio_chip_active_text : R.color.studio_chip_text));
-
-        btnRes720p.setBackgroundResource(is720 ? R.drawable.chip_active : R.drawable.chip_inactive);
-        btnRes720p.setTextColor(getColor(is720 ? R.color.studio_chip_active_text : R.color.studio_chip_text));
-
-        btnRes480p.setBackgroundResource(is480 ? R.drawable.chip_active : R.drawable.chip_inactive);
-        btnRes480p.setTextColor(getColor(is480 ? R.color.studio_chip_active_text : R.color.studio_chip_text));
-
+        int activeIdx = (selectedResPreset == 1080) ? 0 : (selectedResPreset == 720 ? 1 : 2);
+        styleSegmentPills(new TextView[] { pillRes1080p, pillRes720p, pillRes480p }, activeIdx);
         updateBitrateHint();
     }
 
     private void updateFpsButtons() {
-        boolean is60 = (selectedFps == 60);
-        boolean is30 = (selectedFps == 30);
-        boolean is24 = (selectedFps == 24);
-
-        btnFps60.setBackgroundResource(is60 ? R.drawable.chip_active : R.drawable.chip_inactive);
-        btnFps60.setTextColor(getColor(is60 ? R.color.studio_chip_active_text : R.color.studio_chip_text));
-
-        btnFps30.setBackgroundResource(is30 ? R.drawable.chip_active : R.drawable.chip_inactive);
-        btnFps30.setTextColor(getColor(is30 ? R.color.studio_chip_active_text : R.color.studio_chip_text));
-
-        btnFps24.setBackgroundResource(is24 ? R.drawable.chip_active : R.drawable.chip_inactive);
-        btnFps24.setTextColor(getColor(is24 ? R.color.studio_chip_active_text : R.color.studio_chip_text));
-
+        int activeIdx = (selectedFps == 60) ? 0 : (selectedFps == 30 ? 1 : 2);
+        styleSegmentPills(new TextView[] { pillFps60, pillFps30, pillFps24 }, activeIdx);
         if (tvFpsBadge != null) {
-            if (is60) {
-                tvFpsBadge.setText("60 FPS SMOOTH");
-                tvFpsBadge.setTextColor(getColor(R.color.studio_cyan));
-            } else if (is30) {
-                tvFpsBadge.setText("30 FPS STANDARD");
-                tvFpsBadge.setTextColor(getColor(R.color.studio_green));
+            if (selectedFps == 60) {
+                tvFpsBadge.setText("High motion");
+            } else if (selectedFps == 30) {
+                tvFpsBadge.setText("Standard");
             } else {
-                tvFpsBadge.setText("24 FPS CINEMA");
-                tvFpsBadge.setTextColor(getColor(R.color.studio_amber));
+                tvFpsBadge.setText("Cinema");
             }
         }
-
         updateBitrateHint();
     }
 
@@ -1882,7 +1605,7 @@ public class MainActivity extends Activity {
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
         if (requestCode == REQUEST_CODE_PERMISSIONS) {
-            boolean facecamPref = prefs.getBoolean("pref_facecam_enabled", true);
+            boolean facecamPref = prefs.getBoolean("pref_facecam_enabled", false);
             if (facecamPref) {
                 if (checkOverlayPermission()) {
                     startFacecamService();
@@ -1925,11 +1648,24 @@ public class MainActivity extends Activity {
         String streamKey = etStreamKey != null ? etStreamKey.getText().toString().trim() : "";
 
         if (serverUrl.isEmpty()) {
-            Toast.makeText(this, "Enter RTMP Ingest URL", Toast.LENGTH_SHORT).show();
+            selectTab(0);
+            Toast.makeText(this, "Enter RTMP server URL", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        String lowerUrl = serverUrl.toLowerCase(Locale.US);
+        if ((!lowerUrl.startsWith("rtmp://") && !lowerUrl.startsWith("rtmps://")) || serverUrl.contains(" ")) {
+            selectTab(0);
+            Toast.makeText(this, "Server URL must start with rtmp:// or rtmps://", Toast.LENGTH_SHORT).show();
             return;
         }
         if (streamKey.isEmpty()) {
-            Toast.makeText(this, "Enter Stream Key", Toast.LENGTH_SHORT).show();
+            selectTab(0);
+            Toast.makeText(this, "Enter stream key", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if (streamKey.length() < 4 || streamKey.matches(".*[\\s<>\"'`;].*")) {
+            selectTab(0);
+            Toast.makeText(this, "Enter a valid stream key", Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -1953,7 +1689,7 @@ public class MainActivity extends Activity {
             try {
                 startActivityForResult(mpm.createScreenCaptureIntent(), REQUEST_CODE_MEDIA_PROJECTION);
             } catch (Exception e) {
-                Toast.makeText(this, "Unable to prompt screen capture: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Unable to start screen capture: " + e.getMessage(), Toast.LENGTH_SHORT).show();
             }
         }
     }
@@ -1961,14 +1697,18 @@ public class MainActivity extends Activity {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == REQUEST_CODE_OVERLAY_PERMISSION) {
+        if (requestCode == REQUEST_CODE_SETTINGS) {
+            if (resultCode == RESULT_OK && data != null && data.getBooleanExtra(SettingsActivity.EXTRA_REQUEST_WALKTHROUGH, false)) {
+                uiHandler.postDelayed(() -> showOnboardingWalkthrough(true), 150);
+            }
+        } else if (requestCode == REQUEST_CODE_OVERLAY_PERMISSION) {
             updateOverlayStatus();
             if (checkOverlayPermission()) {
                 switchFacecam.setChecked(true);
                 startFacecamService();
-                Toast.makeText(this, "Facecam overlay enabled!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Facecam overlay enabled", Toast.LENGTH_SHORT).show();
             } else {
-                Toast.makeText(this, "Overlay permission is required for floating facecam.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Overlay permission is required for floating facecam", Toast.LENGTH_SHORT).show();
             }
         } else if (requestCode == REQUEST_CODE_MEDIA_PROJECTION) {
             if (resultCode == RESULT_OK && data != null) {
@@ -2000,7 +1740,7 @@ public class MainActivity extends Activity {
                 }
             } else {
                 wasStartedFromFloatingCam = false;
-                Toast.makeText(this, "Screen recording permission was denied.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Screen recording permission was denied", Toast.LENGTH_SHORT).show();
             }
         }
     }
@@ -2008,18 +1748,21 @@ public class MainActivity extends Activity {
     private void updateUiStreamState(boolean isStreaming) {
         FloatingCamManager.getInstance(this).setLiveState(isStreaming);
         if (isStreaming) {
-            btnStartStopStream.setText("■ STOP BROADCAST (ON AIR)");
-            btnStartStopStream.setBackgroundResource(R.drawable.btn_m3_outlined);
-            btnStartStopStream.setTextColor(getColor(R.color.studio_ruby));
-            tvLiveStatus.setText("LIVE BROADCASTING (ON AIR)");
-            tvLiveStatus.setTextColor(getColor(R.color.studio_ruby));
-            if (ivLiveBeacon != null) ivLiveBeacon.setVisibility(View.VISIBLE);
+            btnStartStopStream.setText("Stop Broadcast");
+            btnStartStopStream.setBackgroundResource(R.drawable.btn_broadcast_stop);
+            btnStartStopStream.setTextColor(getColor(R.color.tally_red_text));
+            if (layoutTallyPill != null) layoutTallyPill.setBackgroundResource(R.drawable.bg_badge_live);
+            if (ivLiveBeacon != null) ivLiveBeacon.setBackgroundResource(R.drawable.dot_tally_live);
+            tvLiveStatus.setText("On Air");
+            tvLiveStatus.setTextColor(getColor(R.color.tally_red_text));
         } else {
-            btnStartStopStream.setText("● START BROADCAST (GO LIVE)");
-            btnStartStopStream.setBackgroundResource(R.drawable.btn_m3_primary);
-            btnStartStopStream.setTextColor(getColor(R.color.studio_chip_active_text));
-            tvLiveStatus.setText("STUDIO READY (STANDBY)");
-            tvLiveStatus.setTextColor(getColor(R.color.studio_text_secondary));
+            btnStartStopStream.setText("Go Live");
+            btnStartStopStream.setBackgroundResource(R.drawable.btn_broadcast_go);
+            btnStartStopStream.setTextColor(getColor(R.color.tally_on_red));
+            if (layoutTallyPill != null) layoutTallyPill.setBackgroundResource(R.drawable.bg_badge_subtle);
+            if (ivLiveBeacon != null) ivLiveBeacon.setBackgroundResource(R.drawable.dot_tally_idle);
+            tvLiveStatus.setText("Standby");
+            tvLiveStatus.setTextColor(getColor(R.color.text_secondary));
         }
     }
 
@@ -2034,7 +1777,7 @@ public class MainActivity extends Activity {
             tvUptime.setText(String.format(Locale.US, "%02d:%02d:%02d", hours, minutes, seconds));
 
             tvLiveBitrate.setText(String.format(Locale.US, "%,d kbps", StreamService.getCurrentBitrateKbps()));
-            tvLiveFps.setText(String.format(Locale.US, "%.1f fps", StreamService.getCurrentFps()));
+            tvLiveFps.setText(String.format(Locale.US, "%.1f", StreamService.getCurrentFps()));
             tvDroppedFrames.setText(String.valueOf(StreamService.getDroppedFramesCount()));
 
             int peak = StreamService.getCurrentAudioPeak();
@@ -2057,28 +1800,27 @@ public class MainActivity extends Activity {
         } else {
             tvUptime.setText("00:00:00");
             tvLiveBitrate.setText("0 kbps");
-            tvLiveFps.setText("0.0 fps");
+            tvLiveFps.setText("0.0");
             tvDroppedFrames.setText("0");
             updateVuMeter(0, 0);
         }
 
-        // Hardware Health, Thermal & Privacy Shield Telemetry
         if (tvThermalStatus != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
             if (pm != null) {
                 int thermal = pm.getCurrentThermalStatus();
                 if (thermal == PowerManager.THERMAL_STATUS_NONE) {
-                    tvThermalStatus.setText("THERMAL: OPTIMAL");
-                    tvThermalStatus.setTextColor(getColor(R.color.studio_green));
+                    tvThermalStatus.setText("Optimal");
+                    tvThermalStatus.setTextColor(getColor(R.color.signal_ok));
                 } else if (thermal <= PowerManager.THERMAL_STATUS_LIGHT) {
-                    tvThermalStatus.setText("THERMAL: WARM");
-                    tvThermalStatus.setTextColor(getColor(R.color.studio_cyan));
+                    tvThermalStatus.setText("Warm");
+                    tvThermalStatus.setTextColor(getColor(R.color.signal_info));
                 } else if (thermal <= PowerManager.THERMAL_STATUS_MODERATE) {
-                    tvThermalStatus.setText("THERMAL: HEATED");
-                    tvThermalStatus.setTextColor(getColor(R.color.studio_amber));
+                    tvThermalStatus.setText("Heated");
+                    tvThermalStatus.setTextColor(getColor(R.color.signal_warn));
                 } else {
-                    tvThermalStatus.setText("THERMAL: THROTTLING");
-                    tvThermalStatus.setTextColor(getColor(R.color.studio_ruby));
+                    tvThermalStatus.setText("Throttling");
+                    tvThermalStatus.setTextColor(getColor(R.color.tally_red_text));
                 }
             }
         }
@@ -2090,32 +1832,28 @@ public class MainActivity extends Activity {
                 long drops = StreamService.getDroppedFramesCount();
                 int abrKbps = StreamService.getAbrTargetKbps();
                 if (shielded) {
-                    tvStreamHealth.setText("HEALTH: SHIELDED (BRB SLATE)");
-                    tvStreamHealth.setTextColor(getColor(R.color.studio_cyan));
+                    tvStreamHealth.setText("BRB Slate");
+                    tvStreamHealth.setTextColor(getColor(R.color.signal_info));
                 } else if (rtmpSt != null && rtmpSt.startsWith("RECONNECTING")) {
-                    tvStreamHealth.setText("HEALTH: " + rtmpSt);
-                    tvStreamHealth.setTextColor(getColor(R.color.studio_ruby));
+                    tvStreamHealth.setText("Reconnecting");
+                    tvStreamHealth.setTextColor(getColor(R.color.tally_red_text));
                 } else if (abrKbps > 0 && abrKbps < targetBitrateKbps) {
-                    tvStreamHealth.setText("HEALTH: ABR SCALED (" + abrKbps + "k)");
-                    tvStreamHealth.setTextColor(getColor(R.color.studio_amber));
+                    tvStreamHealth.setText("ABR · " + abrKbps + "k");
+                    tvStreamHealth.setTextColor(getColor(R.color.signal_warn));
                 } else if (drops > 50) {
-                    tvStreamHealth.setText("HEALTH: CONGESTED (" + drops + " drops)");
-                    tvStreamHealth.setTextColor(getColor(R.color.studio_amber));
+                    tvStreamHealth.setText("Congested");
+                    tvStreamHealth.setTextColor(getColor(R.color.signal_warn));
                 } else {
-                    tvStreamHealth.setText("HEALTH: EXCELLENT");
-                    tvStreamHealth.setTextColor(getColor(R.color.studio_green));
+                    tvStreamHealth.setText("H.264 · Live");
+                    tvStreamHealth.setTextColor(getColor(R.color.signal_ok));
                 }
             } else {
-                tvStreamHealth.setText("HEALTH: READY (STANDBY)");
-                tvStreamHealth.setTextColor(getColor(R.color.studio_text_muted));
+                tvStreamHealth.setText("H.264 · Ready");
+                tvStreamHealth.setTextColor(getColor(R.color.text_tertiary));
             }
         }
 
-        if (btnPrivacyShield != null) {
-            boolean isShield = StreamService.isPrivacyShieldActive();
-            btnPrivacyShield.setText(isShield ? "🛡️ SHIELD: ON" : "🛡️ SHIELD: OFF");
-            btnPrivacyShield.setTextColor(getColor(isShield ? R.color.studio_ruby : R.color.studio_cyan));
-        }
+        updatePrivacyShieldUi(StreamService.isPrivacyShieldActive());
 
         if (switchLocalRecord != null) {
             updateLocalRecordHint(switchLocalRecord.isChecked());
@@ -2123,24 +1861,24 @@ public class MainActivity extends Activity {
     }
 
     private void updateVuMeter(int level, int peak) {
-        if (vuSegments == null) return;
-        int onGreen = getColor(R.color.studio_vu_green);
-        int onYellow = getColor(R.color.studio_vu_yellow);
-        int onRed = getColor(R.color.studio_vu_red);
-        int offColor = getColor(R.color.studio_vu_off);
+        if (vuDrawables == null) return;
+        int onGreen = getColor(R.color.vu_green);
+        int onAmber = getColor(R.color.vu_amber);
+        int onRed = getColor(R.color.vu_red);
+        int offColor = getColor(R.color.vu_off);
 
-        for (int i = 0; i < vuSegments.length; i++) {
-            if (vuSegments[i] == null) continue;
+        for (int i = 0; i < vuDrawables.length; i++) {
+            if (vuDrawables[i] == null) continue;
             if (i < level) {
-                if (i < 5) {
-                    vuSegments[i].setBackgroundColor(onGreen);
+                if (i < 6) {
+                    vuDrawables[i].setColor(onGreen);
                 } else if (i < 8) {
-                    vuSegments[i].setBackgroundColor(onYellow);
+                    vuDrawables[i].setColor(onAmber);
                 } else {
-                    vuSegments[i].setBackgroundColor(onRed);
+                    vuDrawables[i].setColor(onRed);
                 }
             } else {
-                vuSegments[i].setBackgroundColor(offColor);
+                vuDrawables[i].setColor(offColor);
             }
         }
         if (tvVuLevel != null) {
@@ -2148,7 +1886,7 @@ public class MainActivity extends Activity {
                 double db = 20.0 * Math.log10((double) peak / 32767.0);
                 tvVuLevel.setText(String.format(Locale.US, "%.0f dB", db));
             } else {
-                tvVuLevel.setText("-inf dB");
+                tvVuLevel.setText("— dB");
             }
         }
     }
@@ -2157,10 +1895,7 @@ public class MainActivity extends Activity {
     public boolean dispatchKeyEvent(KeyEvent event) {
         if (event.getAction() == KeyEvent.ACTION_DOWN) {
             int keyCode = event.getKeyCode();
-            if (keyCode == KeyEvent.KEYCODE_ENTER || keyCode == KeyEvent.KEYCODE_NUMPAD_ENTER) {
-                btnStartStopStream.performClick();
-                return true;
-            } else if (keyCode == KeyEvent.KEYCODE_SPACE) {
+            if (keyCode == KeyEvent.KEYCODE_SPACE) {
                 if (getCurrentFocus() == null || !(getCurrentFocus() instanceof EditText)) {
                     switchMicAudio.toggle();
                     return true;
@@ -2179,7 +1914,6 @@ public class MainActivity extends Activity {
     @Override
     public void onConfigurationChanged(Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
-        // Preserves layout without activity rebuild on desktop window resizing
         if (selectedOrientation == ORIENT_AUTO) {
             computeResolutionDimensions();
             updateOrientationButtons();
@@ -2190,7 +1924,21 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
-        boolean facecamPref = prefs.getBoolean("pref_facecam_enabled", true);
+        if (prefs != null) {
+            int latestTheme = prefs.getInt("pref_theme_mode", 2);
+            String latestAccent = AccentPalette.getSavedScheme(this);
+            if (latestTheme != mAppliedThemeMode || !latestAccent.equals(mAppliedAccentScheme)) {
+                recreate();
+                overridePendingTransition(0, 0);
+                return;
+            }
+            long resetTs = prefs.getLong(SettingsActivity.PREF_DEFAULTS_RESET_TS, 0L);
+            if (resetTs != mLastDefaultsResetTs) {
+                mLastDefaultsResetTs = resetTs;
+                loadSavedPreferences();
+            }
+        }
+        boolean facecamPref = prefs.getBoolean("pref_facecam_enabled", false);
         if (facecamPref && checkOverlayPermission() && !FloatingCamManager.getInstance(this).isShowing()) {
             startFacecamService();
         }
@@ -2201,6 +1949,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onPause() {
         super.onPause();
+        saveCurrentPreferences();
         uiHandler.removeCallbacks(telemetryRunnable);
     }
 

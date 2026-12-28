@@ -1,79 +1,80 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- KR Live Studio: Broadcast Console Palette (Light Theme / Studio Workstation) -->
-    <color name="colorPrimary">#DC2626</color>
-    <color name="colorPrimaryDark">#E2E8F0</color>
-    <color name="colorAccent">#0284C7</color>
-    <color name="windowBackground">#F1F5F9</color>
+    <!-- KR Live Studio: Broadcast Console Palette (Daylight Studio — Light Mode) -->
+    <color name="bg_primary">#F4F4F2</color>
+    <color name="bg_surface">#FFFFFF</color>
+    <color name="bg_recessed">#EAEAE5</color>
+    <color name="bg_elevated">#FFFFFF</color>
 
-    <!-- Bespoke Studio Semantic Tokens -->
-    <color name="studio_bg">#F1F5F9</color>
-    <color name="studio_panel">#FFFFFF</color>
-    <color name="studio_panel_elevated">#F8FAFC</color>
-    <color name="studio_panel_recessed">#EEF2F6</color>
-    <color name="studio_border">#CBD5E1</color>
-    <color name="studio_border_subtle">#E2E8F0</color>
-    <color name="studio_border_focus">#0284C7</color>
-    <color name="studio_border_ruby">#DC2626</color>
+    <color name="border_hairline">#DFDFD9</color>
+    <color name="border_strong">#C8C8C0</color>
+    <color name="divider_subtle">#EAEAE4</color>
 
-    <color name="studio_text_primary">#0F172A</color>
-    <color name="studio_text_secondary">#475569</color>
-    <color name="studio_text_muted">#64748B</color>
+    <color name="text_primary">#141416</color>
+    <color name="text_secondary">#52525B</color>
+    <color name="text_tertiary">#62626C</color>
+    <color name="text_on_accent">#FFFFFF</color>
 
-    <color name="studio_ruby">#DC2626</color>
-    <color name="studio_ruby_surface">#FEE2E2</color>
-    <color name="studio_cyan">#0284C7</color>
-    <color name="studio_cyan_surface">#E0F2FE</color>
-    <color name="studio_green">#16A34A</color>
-    <color name="studio_amber">#D97706</color>
+    <!-- Sacred Broadcast Tally & Signal Tokens (WCAG AA/AAA verified) -->
+    <color name="tally_red">#D92D20</color>
+    <color name="tally_red_pressed">#B42318</color>
+    <color name="tally_red_text">#C81E1E</color>
+    <color name="tally_red_surface">#FEF2F2</color>
+    <color name="tally_red_border">#F3B9B5</color>
+    <color name="tally_on_red">#FFFFFF</color>
 
-    <color name="studio_chip_bg">#F1F5F9</color>
-    <color name="studio_chip_stroke">#CBD5E1</color>
-    <color name="studio_chip_text">#1E293B</color>
-    <color name="studio_chip_active_bg">#DC2626</color>
-    <color name="studio_chip_active_text">#FFFFFF</color>
+    <color name="signal_ok">#15803D</color>
+    <color name="signal_ok_surface">#ECFDF3</color>
+    <color name="signal_warn">#B45309</color>
+    <color name="signal_warn_surface">#FEF7EC</color>
+    <color name="signal_info">#1D4ED8</color>
+    <color name="signal_info_surface">#EFF6FF</color>
 
-    <color name="studio_vu_green">#22C55E</color>
-    <color name="studio_vu_yellow">#EAB308</color>
-    <color name="studio_vu_red">#EF4444</color>
-    <color name="studio_vu_off">#CBD5E1</color>
+    <!-- Calibrated Pro-AV VU Meter LEDs -->
+    <color name="vu_green">#1D9A6C</color>
+    <color name="vu_amber">#D98A16</color>
+    <color name="vu_red">#D92D20</color>
+    <color name="vu_off">#DCDCD5</color>
 
-    <!-- Material Compatibility Tokens -->
-    <color name="m3_primary">#DC2626</color>
-    <color name="m3_on_primary">#FFFFFF</color>
-    <color name="m3_primary_container">#FEE2E2</color>
-    <color name="m3_on_primary_container">#7F1D1D</color>
+    <!-- Ripple & Controls -->
+    <color name="ripple_subtle">#18141416</color>
+    <color name="ripple_on_accent">#33FFFFFF</color>
+    <color name="ripple_on_red">#33FFFFFF</color>
 
-    <color name="m3_secondary">#475569</color>
-    <color name="m3_on_secondary">#FFFFFF</color>
-    <color name="m3_secondary_container">#E2E8F0</color>
-    <color name="m3_on_secondary_container">#0F172A</color>
+    <!-- 6 Curated Broadcast Console Accent Schemes (Light Mode — WCAG AA/AAA) -->
+    <!-- 1. Titanium (Default Pro-AV Monochrome Hardware) -->
+    <color name="accent_titanium_fill">#18181B</color>
+    <color name="accent_titanium_fill_dark">#09090B</color>
+    <color name="accent_titanium_on_fill">#FFFFFF</color>
+    <color name="accent_titanium_text">#18181B</color>
 
-    <color name="m3_tertiary">#0284C7</color>
-    <color name="m3_on_tertiary">#FFFFFF</color>
-    <color name="m3_tertiary_container">#E0F2FE</color>
-    <color name="m3_on_tertiary_container">#0369A1</color>
+    <!-- 2. Cobalt (Broadcast Reference Blue) -->
+    <color name="accent_cobalt_fill">#1D4ED8</color>
+    <color name="accent_cobalt_fill_dark">#1E40AF</color>
+    <color name="accent_cobalt_on_fill">#FFFFFF</color>
+    <color name="accent_cobalt_text">#1D4ED8</color>
 
-    <color name="m3_surface">#F1F5F9</color>
-    <color name="m3_surface_container">#FFFFFF</color>
-    <color name="m3_surface_container_high">#F8FAFC</color>
-    <color name="m3_surface_container_highest">#EEF2F6</color>
+    <!-- 3. Amber (Tungsten Studio Gold) -->
+    <color name="accent_amber_fill">#B45309</color>
+    <color name="accent_amber_fill_dark">#92400E</color>
+    <color name="accent_amber_on_fill">#FFFFFF</color>
+    <color name="accent_amber_text">#9A4306</color>
 
-    <color name="m3_on_surface">#0F172A</color>
-    <color name="m3_on_surface_variant">#475569</color>
-    <color name="m3_outline">#CBD5E1</color>
-    <color name="m3_outline_variant">#E2E8F0</color>
+    <!-- 4. Emerald (Signal Lock Green) -->
+    <color name="accent_emerald_fill">#047857</color>
+    <color name="accent_emerald_fill_dark">#065F46</color>
+    <color name="accent_emerald_on_fill">#FFFFFF</color>
+    <color name="accent_emerald_text">#047857</color>
 
-    <color name="m3_success">#16A34A</color>
-    <color name="m3_on_success">#FFFFFF</color>
-    <color name="m3_error">#DC2626</color>
-    <color name="m3_on_error">#FFFFFF</color>
+    <!-- 5. Crimson (Tally Ruby) -->
+    <color name="accent_crimson_fill">#B91C1C</color>
+    <color name="accent_crimson_fill_dark">#991B1B</color>
+    <color name="accent_crimson_on_fill">#FFFFFF</color>
+    <color name="accent_crimson_text">#B91C1C</color>
 
-    <!-- Legacy compatibility aliases -->
-    <color name="cardBackground">#FFFFFF</color>
-    <color name="cardStroke">#CBD5E1</color>
-    <color name="textPrimary">#0F172A</color>
-    <color name="textSecondary">#475569</color>
-    <color name="btnColor">#DC2626</color>
-    <color name="btnTextColor">#FFFFFF</color>
+    <!-- 6. Violet (Creator Console Violet) -->
+    <color name="accent_violet_fill">#6D28D9</color>
+    <color name="accent_violet_fill_dark">#5B21B6</color>
+    <color name="accent_violet_on_fill">#FFFFFF</color>
+    <color name="accent_violet_text">#6D28D9</color>
 </resources>

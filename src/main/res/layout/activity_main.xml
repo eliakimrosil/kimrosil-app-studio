@@ -1,1282 +1,181 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/mainScrollView"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/studio_bg"
-    android:fillViewport="true"
+    android:background="@color/bg_primary"
     android:fitsSystemWindows="true"
     android:focusable="true"
-    android:focusableInTouchMode="true">
+    android:focusableInTouchMode="true"
+    android:orientation="vertical">
 
+    <!-- Seamless Borderless Studio Header -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="16dp">
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="20dp"
+        android:paddingTop="10dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="6dp">
 
-        <!-- Studio Master Header Bar -->
         <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            android:background="@drawable/card_m3"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:padding="14dp">
-
-            <ImageView
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:layout_marginEnd="12dp"
-                android:contentDescription="Broadcast Signal Antenna"
-                android:src="@drawable/ic_broadcast_antenna" />
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/tvAppTitle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:letterSpacing="0.04"
-                    android:text="KR LIVE STUDIO"
-                    android:textColor="@color/studio_text_primary"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvAppSubtitle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:letterSpacing="0.02"
-                    android:text="MASTER CONTROL • DIRECT RTMP/RTMPS"
-                    android:textColor="@color/studio_text_secondary"
-                    android:textSize="10sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <ImageButton
-                android:id="@+id/btnSettings"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:background="@drawable/btn_m3_tonal"
-                android:contentDescription="Settings and About"
-                android:padding="8dp"
-                android:scaleType="fitCenter"
-                android:src="@drawable/ic_settings" />
-        </LinearLayout>
-
-        <!-- Master Telemetry HUD (Broadcast Monitor) -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            android:background="@drawable/card_m3_high"
+            android:layout_weight="1"
             android:orientation="vertical"
-            android:padding="14dp">
-
-            <!-- Status Header with Beacon Dot & Encoder Badge -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:id="@+id/ivLiveBeacon"
-                    android:layout_width="10dp"
-                    android:layout_height="10dp"
-                    android:layout_marginEnd="8dp"
-                    android:contentDescription="Broadcast Beacon"
-                    android:src="@drawable/ic_live_tally_dot" />
-
-                <TextView
-                    android:id="@+id/tvLiveStatus"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:letterSpacing="0.04"
-                    android:text="STUDIO READY (STANDBY)"
-                    android:textColor="@color/studio_text_secondary"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvEncoderBadge"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/badge_studio_indicator"
-                    android:paddingStart="8dp"
-                    android:paddingTop="3dp"
-                    android:paddingEnd="8dp"
-                    android:paddingBottom="3dp"
-                    android:text="H.264 / AAC HW"
-                    android:textColor="@color/studio_text_muted"
-                    android:textSize="9sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <!-- 4-Instrument Telemetry Grid -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:orientation="horizontal">
-
-                <!-- Instrument 1: Uptime -->
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="4dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/card_studio_recessed"
-                    android:orientation="vertical"
-                    android:padding="8dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:letterSpacing="0.04"
-                        android:text="BROADCAST TIME"
-                        android:textColor="@color/studio_text_muted"
-                        android:textSize="9sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvUptime"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="3dp"
-                        android:text="00:00:00"
-                        android:textColor="@color/studio_text_primary"
-                        android:textSize="13sp"
-                        android:textStyle="bold"
-                        android:typeface="monospace" />
-                </LinearLayout>
-
-                <!-- Instrument 2: Bitrate -->
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="4dp"
-                    android:layout_marginEnd="4dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/card_studio_recessed"
-                    android:orientation="vertical"
-                    android:padding="8dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:letterSpacing="0.04"
-                        android:text="INGEST SPEED"
-                        android:textColor="@color/studio_text_muted"
-                        android:textSize="9sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvLiveBitrate"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="3dp"
-                        android:text="0 kbps"
-                        android:textColor="@color/studio_cyan"
-                        android:textSize="13sp"
-                        android:textStyle="bold"
-                        android:typeface="monospace" />
-                </LinearLayout>
-
-                <!-- Instrument 3: Framerate -->
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="4dp"
-                    android:layout_marginEnd="4dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/card_studio_recessed"
-                    android:orientation="vertical"
-                    android:padding="8dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:letterSpacing="0.04"
-                        android:text="FRAME CADENCE"
-                        android:textColor="@color/studio_text_muted"
-                        android:textSize="9sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvLiveFps"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="3dp"
-                        android:text="0.0 fps"
-                        android:textColor="@color/studio_green"
-                        android:textSize="13sp"
-                        android:textStyle="bold"
-                        android:typeface="monospace" />
-                </LinearLayout>
-
-                <!-- Instrument 4: Dropped Frames -->
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="4dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/card_studio_recessed"
-                    android:orientation="vertical"
-                    android:padding="8dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:letterSpacing="0.04"
-                        android:text="DROPPED"
-                        android:textColor="@color/studio_text_muted"
-                        android:textSize="9sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvDroppedFrames"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="3dp"
-                        android:text="0"
-                        android:textColor="@color/studio_text_primary"
-                        android:textSize="13sp"
-                        android:textStyle="bold"
-                        android:typeface="monospace" />
-                </LinearLayout>
-            </LinearLayout>
-
-            <!-- Studio VU / Audio Signal Visualizer Strip -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:background="@drawable/card_studio_recessed"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingStart="8dp"
-                android:paddingTop="6dp"
-                android:paddingEnd="8dp"
-                android:paddingBottom="6dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="8dp"
-                    android:letterSpacing="0.04"
-                    android:text="VU METER"
-                    android:textColor="@color/studio_text_muted"
-                    android:textSize="9sp"
-                    android:textStyle="bold" />
-
-                <!-- Segmented LED Bar Views -->
-                <LinearLayout
-                    android:id="@+id/layoutVuSegments"
-                    android:layout_width="0dp"
-                    android:layout_height="8dp"
-                    android:layout_weight="1"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <View android:id="@+id/vuSeg1" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@color/studio_vu_green" />
-                    <View android:id="@+id/vuSeg2" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@color/studio_vu_green" />
-                    <View android:id="@+id/vuSeg3" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@color/studio_vu_green" />
-                    <View android:id="@+id/vuSeg4" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@color/studio_vu_green" />
-                    <View android:id="@+id/vuSeg5" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@color/studio_vu_green" />
-                    <View android:id="@+id/vuSeg6" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@color/studio_vu_yellow" />
-                    <View android:id="@+id/vuSeg7" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@color/studio_vu_yellow" />
-                    <View android:id="@+id/vuSeg8" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@color/studio_vu_yellow" />
-                    <View android:id="@+id/vuSeg9" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="2dp" android:layout_weight="1" android:background="@color/studio_vu_off" />
-                    <View android:id="@+id/vuSeg10" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@color/studio_vu_off" />
-                </LinearLayout>
-
-                <TextView
-                    android:id="@+id/tvVuLevel"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:text="-12 dB"
-                    android:textColor="@color/studio_text_secondary"
-                    android:textSize="9sp"
-                    android:textStyle="bold"
-                    android:typeface="monospace" />
-            </LinearLayout>
-
-            <!-- Hardware Health & Privacy HUD Strip -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:id="@+id/tvStreamHealth"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:letterSpacing="0.03"
-                    android:text="HEALTH: READY"
-                    android:textColor="@color/studio_text_muted"
-                    android:textSize="10sp"
-                    android:textStyle="bold"
-                    android:typeface="monospace" />
-
-                <TextView
-                    android:id="@+id/tvThermalStatus"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="8dp"
-                    android:letterSpacing="0.03"
-                    android:text="THERMAL: OPTIMAL"
-                    android:textColor="@color/studio_green"
-                    android:textSize="10sp"
-                    android:textStyle="bold"
-                    android:typeface="monospace" />
-
-                <Button
-                    android:id="@+id/btnPrivacyShield"
-                    android:layout_width="wrap_content"
-                    android:layout_height="28dp"
-                    android:background="@drawable/btn_m3_tonal"
-                    android:minHeight="0dp"
-                    android:paddingStart="8dp"
-                    android:paddingEnd="8dp"
-                    android:text="🛡️ SHIELD: OFF"
-                    android:textColor="@color/studio_cyan"
-                    android:textSize="10sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-        </LinearLayout>
-
-        <!-- Section Header: Platform Ingest Switcher Bus -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="4dp"
-            android:layout_marginBottom="8dp"
-            android:letterSpacing="0.06"
-            android:text="INGEST PLATFORM ROUTING"
-            android:textColor="@color/studio_ruby"
-            android:textSize="11sp"
-            android:textStyle="bold" />
-
-        <HorizontalScrollView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            android:overScrollMode="never"
-            android:scrollbars="none">
-
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <Button
-                    android:id="@+id/btnPlatformYoutube"
-                    android:layout_width="wrap_content"
-                    android:layout_height="38dp"
-                    android:layout_marginEnd="8dp"
-                    android:background="@drawable/chip_active"
-                    android:minHeight="0dp"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp"
-                    android:text="YouTube"
-                    android:textColor="@color/studio_chip_active_text"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-
-                <Button
-                    android:id="@+id/btnPlatformFacebook"
-                    android:layout_width="wrap_content"
-                    android:layout_height="38dp"
-                    android:layout_marginEnd="8dp"
-                    android:background="@drawable/chip_inactive"
-                    android:minHeight="0dp"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp"
-                    android:text="Facebook"
-                    android:textColor="@color/studio_chip_text"
-                    android:textSize="12sp" />
-
-                <Button
-                    android:id="@+id/btnPlatformTwitch"
-                    android:layout_width="wrap_content"
-                    android:layout_height="38dp"
-                    android:layout_marginEnd="8dp"
-                    android:background="@drawable/chip_inactive"
-                    android:minHeight="0dp"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp"
-                    android:text="Twitch"
-                    android:textColor="@color/studio_chip_text"
-                    android:textSize="12sp" />
-
-                <Button
-                    android:id="@+id/btnPlatformTiktok"
-                    android:layout_width="wrap_content"
-                    android:layout_height="38dp"
-                    android:layout_marginEnd="8dp"
-                    android:background="@drawable/chip_inactive"
-                    android:minHeight="0dp"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp"
-                    android:text="TikTok"
-                    android:textColor="@color/studio_chip_text"
-                    android:textSize="12sp" />
-
-                <Button
-                    android:id="@+id/btnPlatformKick"
-                    android:layout_width="wrap_content"
-                    android:layout_height="38dp"
-                    android:layout_marginEnd="8dp"
-                    android:background="@drawable/chip_inactive"
-                    android:minHeight="0dp"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp"
-                    android:text="Kick"
-                    android:textColor="@color/studio_chip_text"
-                    android:textSize="12sp" />
-
-                <Button
-                    android:id="@+id/btnPlatformCustom"
-                    android:layout_width="wrap_content"
-                    android:layout_height="38dp"
-                    android:background="@drawable/chip_inactive"
-                    android:minHeight="0dp"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp"
-                    android:text="Custom RTMP"
-                    android:textColor="@color/studio_chip_text"
-                    android:textSize="12sp" />
-            </LinearLayout>
-        </HorizontalScrollView>
-
-        <!-- Broadcast Configuration Card (Patch Bay) -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            android:background="@drawable/card_m3"
-            android:orientation="vertical"
-            android:padding="16dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="6dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:letterSpacing="0.04"
-                    android:text="INGEST SERVER URL (RTMP / RTMPS)"
-                    android:textColor="@color/studio_text_secondary"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvUrlLockBadge"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/badge_studio_indicator"
-                    android:paddingStart="6dp"
-                    android:paddingTop="2dp"
-                    android:paddingEnd="6dp"
-                    android:paddingBottom="2dp"
-                    android:text="PRESET LOCKED"
-                    android:textColor="@color/studio_cyan"
-                    android:textSize="9sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <EditText
-                android:id="@+id/etServerUrl"
-                android:layout_width="match_parent"
-                android:layout_height="46dp"
-                android:layout_marginBottom="14dp"
-                android:background="@drawable/edittext_m3"
-                android:hint="rtmp:// or rtmps://endpoint"
-                android:inputType="textUri"
-                android:paddingStart="12dp"
-                android:paddingEnd="12dp"
-                android:textColor="@color/studio_text_primary"
-                android:textColorHint="@color/studio_text_muted"
-                android:textSize="12sp"
-                android:typeface="monospace" />
+            android:paddingEnd="8dp">
 
             <TextView
+                android:id="@+id/tvAppTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="6dp"
-                android:letterSpacing="0.04"
-                android:text="STREAM KEY (PRIVATE AUTH TOKEN)"
-                android:textColor="@color/studio_text_secondary"
-                android:textSize="11sp"
-                android:textStyle="bold" />
+                android:fontFamily="@font/jakarta_bold"
+                android:letterSpacing="-0.03"
+                android:text="KR Live Studio"
+                android:textColor="@color/text_primary"
+                android:textSize="22sp" />
 
+            <TextView
+                android:id="@+id/tvAppSubtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:fontFamily="@font/jakarta_medium"
+                android:fontFeatureSettings="tnum"
+                android:maxLines="1"
+                android:text="YouTube · 1080p 30 fps · 2,500 kbps"
+                android:textColor="@color/text_secondary"
+                android:textSize="12.5sp" />
+        </LinearLayout>
+
+        <!-- 48dp invisible hitbox wrapping crisp 40dp squircle icon button -->
+        <FrameLayout
+            android:id="@+id/btnSettings"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:clickable="true"
+            android:contentDescription="Settings"
+            android:focusable="true">
+
+            <FrameLayout
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center"
+                android:background="@drawable/btn_icon">
+
+                <ImageView
+                    android:layout_width="19dp"
+                    android:layout_height="19dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_settings"
+                    android:tint="@color/text_primary" />
+            </FrameLayout>
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- Scrollable Console Workspace -->
+    <ScrollView
+        android:id="@+id/mainScrollView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:overScrollMode="never"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingTop="2dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="12dp">
+
+            <!-- Broadcast Monitor HUD Card -->
             <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="46dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <EditText
-                    android:id="@+id/etStreamKey"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:background="@drawable/edittext_m3"
-                    android:hint="Paste private stream key"
-                    android:inputType="textPassword"
-                    android:paddingStart="12dp"
-                    android:paddingEnd="12dp"
-                    android:textColor="@color/studio_text_primary"
-                    android:textColorHint="@color/studio_text_muted"
-                    android:textSize="12sp"
-                    android:typeface="monospace" />
-
-                <Button
-                    android:id="@+id/btnToggleKeyVisibility"
-                    android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
-                    android:layout_marginStart="6dp"
-                    android:background="@drawable/btn_m3_tonal"
-                    android:minHeight="0dp"
-                    android:paddingStart="12dp"
-                    android:paddingEnd="12dp"
-                    android:text="SHOW"
-                    android:textColor="@color/studio_cyan"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
-
-                <Button
-                    android:id="@+id/btnPasteKey"
-                    android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
-                    android:layout_marginStart="6dp"
-                    android:background="@drawable/btn_m3_tonal"
-                    android:minHeight="0dp"
-                    android:paddingStart="14dp"
-                    android:paddingEnd="14dp"
-                    android:text="PASTE"
-                    android:textColor="@color/studio_ruby"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <!-- Quick Platform Key Helper & Direct Portal -->
-            <LinearLayout
-                android:id="@+id/layoutPlatformKeyHelper"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/card_studio_recessed"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/card_surface"
                 android:orientation="vertical"
                 android:padding="12dp">
 
+                <!-- Monitor Status Row -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
-                    <TextView
-                        android:id="@+id/tvPlatformHelperTitle"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:letterSpacing="0.04"
-                        android:text="FACEBOOK LIVE PRODUCER (COMPATIBLE)"
-                        android:textColor="@color/studio_cyan"
-                        android:textSize="10sp"
-                        android:textStyle="bold" />
-
-                    <Button
-                        android:id="@+id/btnOpenPlatformPortal"
-                        android:layout_width="wrap_content"
-                        android:layout_height="32dp"
-                        android:background="@drawable/btn_m3_tonal"
-                        android:minHeight="0dp"
-                        android:paddingStart="12dp"
-                        android:paddingEnd="12dp"
-                        android:text="🌐 GET FB KEY"
-                        android:textColor="@color/studio_cyan"
-                        android:textSize="10sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <TextView
-                    android:id="@+id/tvPlatformHelperHint"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:lineSpacingExtra="2dp"
-                    android:text="Tip: In Chrome, tap ⋮ -&gt; check 'Desktop site'. Select 'Streaming software' and tap [Copy]. Your key will auto-fill here."
-                    android:textColor="@color/studio_text_muted"
-                    android:textSize="10sp" />
-            </LinearLayout>
-        </LinearLayout>
-
-        <!-- Video & Bitrate Settings Card -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            android:background="@drawable/card_m3"
-            android:orientation="vertical"
-            android:padding="16dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:letterSpacing="0.04"
-                android:text="ENCODING RESOLUTION"
-                android:textColor="@color/studio_ruby"
-                android:textSize="11sp"
-                android:textStyle="bold" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                android:orientation="horizontal">
-
-                <Button
-                    android:id="@+id/btnRes1080p"
-                    android:layout_width="0dp"
-                    android:layout_height="38dp"
-                    android:layout_marginEnd="6dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/chip_inactive"
-                    android:minHeight="0dp"
-                    android:text="1080p FHD"
-                    android:textColor="@color/studio_chip_text"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-
-                <Button
-                    android:id="@+id/btnRes720p"
-                    android:layout_width="0dp"
-                    android:layout_height="38dp"
-                    android:layout_marginStart="3dp"
-                    android:layout_marginEnd="3dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/chip_active"
-                    android:minHeight="0dp"
-                    android:text="720p HD"
-                    android:textColor="@color/studio_chip_active_text"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-
-                <Button
-                    android:id="@+id/btnRes480p"
-                    android:layout_width="0dp"
-                    android:layout_height="38dp"
-                    android:layout_marginStart="6dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/chip_inactive"
-                    android:minHeight="0dp"
-                    android:text="480p SD"
-                    android:textColor="@color/studio_chip_text"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <!-- Frame Cadence / FPS Selection -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:letterSpacing="0.04"
-                    android:text="FRAME CADENCE (FPS)"
-                    android:textColor="@color/studio_ruby"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvFpsBadge"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="30 FPS STANDARD"
-                    android:textColor="@color/studio_green"
-                    android:textSize="11sp"
-                    android:textStyle="bold"
-                    android:typeface="monospace" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                android:orientation="horizontal">
-
-                <Button
-                    android:id="@+id/btnFps60"
-                    android:layout_width="0dp"
-                    android:layout_height="38dp"
-                    android:layout_marginEnd="6dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/chip_inactive"
-                    android:minHeight="0dp"
-                    android:text="60 FPS"
-                    android:textColor="@color/studio_chip_text"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-
-                <Button
-                    android:id="@+id/btnFps30"
-                    android:layout_width="0dp"
-                    android:layout_height="38dp"
-                    android:layout_marginStart="3dp"
-                    android:layout_marginEnd="3dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/chip_active"
-                    android:minHeight="0dp"
-                    android:text="30 FPS"
-                    android:textColor="@color/studio_chip_active_text"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-
-                <Button
-                    android:id="@+id/btnFps24"
-                    android:layout_width="0dp"
-                    android:layout_height="38dp"
-                    android:layout_marginStart="6dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/chip_inactive"
-                    android:minHeight="0dp"
-                    android:text="24 FPS"
-                    android:textColor="@color/studio_chip_text"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <!-- Stream Canvas Orientation (Landscape / Portrait / Auto) -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:letterSpacing="0.04"
-                    android:text="STREAM ORIENTATION"
-                    android:textColor="@color/studio_ruby"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvOrientationBadge"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="16:9 LANDSCAPE"
-                    android:textColor="@color/studio_cyan"
-                    android:textSize="11sp"
-                    android:textStyle="bold"
-                    android:typeface="monospace" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                android:orientation="horizontal">
-
-                <Button
-                    android:id="@+id/btnOrientLandscape"
-                    android:layout_width="0dp"
-                    android:layout_height="38dp"
-                    android:layout_marginEnd="6dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/chip_active"
-                    android:minHeight="0dp"
-                    android:text="LANDSCAPE"
-                    android:textColor="@color/studio_chip_active_text"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
-
-                <Button
-                    android:id="@+id/btnOrientPortrait"
-                    android:layout_width="0dp"
-                    android:layout_height="38dp"
-                    android:layout_marginStart="3dp"
-                    android:layout_marginEnd="3dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/chip_inactive"
-                    android:minHeight="0dp"
-                    android:text="PORTRAIT"
-                    android:textColor="@color/studio_chip_text"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
-
-                <Button
-                    android:id="@+id/btnOrientAuto"
-                    android:layout_width="0dp"
-                    android:layout_height="38dp"
-                    android:layout_marginStart="6dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/chip_inactive"
-                    android:minHeight="0dp"
-                    android:text="AUTO"
-                    android:textColor="@color/studio_chip_text"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <!-- Bitrate Header & Numeric Display -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="6dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:letterSpacing="0.04"
-                    android:text="TARGET ENCODER BITRATE"
-                    android:textColor="@color/studio_text_secondary"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvBitrateValue"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="2,500 kbps"
-                    android:textColor="@color/studio_cyan"
-                    android:textSize="14sp"
-                    android:textStyle="bold"
-                    android:typeface="monospace" />
-            </LinearLayout>
-
-            <SeekBar
-                android:id="@+id/seekBitrate"
-                android:layout_width="match_parent"
-                android:layout_height="32dp"
-                android:max="8000"
-                android:progress="2500"
-                android:progressDrawable="@drawable/seekbar_studio_track"
-                android:thumb="@drawable/seekbar_studio_thumb" />
-
-            <!-- Quick Bitrate Preset Keycaps -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:orientation="horizontal">
-
-                <Button
-                    android:id="@+id/btnBitrate1500"
-                    android:layout_width="0dp"
-                    android:layout_height="32dp"
-                    android:layout_marginEnd="4dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/btn_m3_tonal"
-                    android:minHeight="0dp"
-                    android:text="1500k"
-                    android:textColor="@color/studio_text_secondary"
-                    android:textSize="11sp" />
-
-                <Button
-                    android:id="@+id/btnBitrate2500"
-                    android:layout_width="0dp"
-                    android:layout_height="32dp"
-                    android:layout_marginStart="2dp"
-                    android:layout_marginEnd="2dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/btn_m3_tonal"
-                    android:minHeight="0dp"
-                    android:text="2500k"
-                    android:textColor="@color/studio_text_secondary"
-                    android:textSize="11sp" />
-
-                <Button
-                    android:id="@+id/btnBitrate4500"
-                    android:layout_width="0dp"
-                    android:layout_height="32dp"
-                    android:layout_marginStart="2dp"
-                    android:layout_marginEnd="2dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/btn_m3_tonal"
-                    android:minHeight="0dp"
-                    android:text="4500k"
-                    android:textColor="@color/studio_text_secondary"
-                    android:textSize="11sp" />
-
-                <Button
-                    android:id="@+id/btnBitrate6000"
-                    android:layout_width="0dp"
-                    android:layout_height="32dp"
-                    android:layout_marginStart="4dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/btn_m3_tonal"
-                    android:minHeight="0dp"
-                    android:text="6000k"
-                    android:textColor="@color/studio_text_secondary"
-                    android:textSize="11sp" />
-            </LinearLayout>
-
-            <TextView
-                android:id="@+id/tvBitrateHint"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="Recommended: 2500 kbps for clean 720p 60fps streaming"
-                android:textColor="@color/studio_text_muted"
-                android:textSize="11sp" />
-
-            <!-- Dynamic Adaptive Bitrate (ABR) Toggle -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/card_studio_recessed"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingStart="10dp"
-                android:paddingTop="8dp"
-                android:paddingEnd="10dp"
-                android:paddingBottom="8dp">
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Dynamic Adaptive Bitrate (ABR)"
-                        android:textColor="@color/studio_text_primary"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvAbrHint"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="1dp"
-                        android:text="Auto-scales encoder bitrate on network congestion"
-                        android:textColor="@color/studio_text_muted"
-                        android:textSize="10sp" />
-                </LinearLayout>
-
-                <Switch
-                    android:id="@+id/switchAbr"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:checked="true" />
-            </LinearLayout>
-        </LinearLayout>
-
-        <!-- Audio & Facecam Controls Card -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="24dp"
-            android:background="@drawable/card_m3"
-            android:orientation="vertical"
-            android:padding="16dp">
-
-            <!-- Master Broadcast Audio Ingest Switch -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Broadcast Audio Ingest"
-                        android:textColor="@color/studio_text_primary"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvMicStatusHint"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="AAC 128 kbps • 44.1 kHz Studio Audio"
-                        android:textColor="@color/studio_text_secondary"
-                        android:textSize="11sp" />
-                </LinearLayout>
-
-                <Switch
-                    android:id="@+id/switchMicAudio"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:checked="true" />
-            </LinearLayout>
-
-            <!-- Audio Ingest Source Routing Selector (Android 10+) -->
-            <LinearLayout
-                android:id="@+id/layoutAudioModeRow"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:orientation="horizontal">
-
-                <Button
-                    android:id="@+id/btnAudioMic"
-                    android:layout_width="0dp"
-                    android:layout_height="32dp"
-                    android:layout_marginEnd="4dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/chip_active"
-                    android:minHeight="0dp"
-                    android:text="MIC ONLY"
-                    android:textColor="@color/studio_chip_active_text"
-                    android:textSize="10sp"
-                    android:textStyle="bold" />
-
-                <Button
-                    android:id="@+id/btnAudioInternal"
-                    android:layout_width="0dp"
-                    android:layout_height="32dp"
-                    android:layout_marginStart="2dp"
-                    android:layout_marginEnd="2dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/chip_inactive"
-                    android:minHeight="0dp"
-                    android:text="GAME SOUND"
-                    android:textColor="@color/studio_chip_text"
-                    android:textSize="10sp"
-                    android:textStyle="bold" />
-
-                <Button
-                    android:id="@+id/btnAudioDual"
-                    android:layout_width="0dp"
-                    android:layout_height="32dp"
-                    android:layout_marginStart="4dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/chip_inactive"
-                    android:minHeight="0dp"
-                    android:text="DUAL MIX"
-                    android:textColor="@color/studio_chip_text"
-                    android:textSize="10sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <!-- Studio Dual-Audio Mixer Panel (Context-Aware per Audio Mode) -->
-            <LinearLayout
-                android:id="@+id/layoutAudioMixer"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:background="@drawable/card_studio_recessed"
-                android:orientation="vertical"
-                android:padding="10dp">
-
-                <!-- Mic Gain Group (Shown in MIC ONLY & DUAL MIX) -->
-                <LinearLayout
-                    android:id="@+id/layoutMicGainGroup"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical">
-
                     <LinearLayout
-                        android:layout_width="match_parent"
+                        android:id="@+id/layoutTallyPill"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:background="@drawable/bg_badge_subtle"
                         android:gravity="center_vertical"
-                        android:orientation="horizontal">
+                        android:orientation="horizontal"
+                        android:paddingStart="8dp"
+                        android:paddingTop="4dp"
+                        android:paddingEnd="9dp"
+                        android:paddingBottom="4dp">
+
+                        <View
+                            android:id="@+id/ivLiveBeacon"
+                            android:layout_width="7dp"
+                            android:layout_height="7dp"
+                            android:layout_marginEnd="6dp"
+                            android:background="@drawable/dot_tally_idle" />
 
                         <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:letterSpacing="0.03"
-                            android:text="MIC VOICE GAIN"
-                            android:textColor="@color/studio_text_secondary"
-                            android:textSize="10sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tvMicGainValue"
+                            android:id="@+id/tvLiveStatus"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="100%"
-                            android:textColor="@color/studio_cyan"
-                            android:textSize="11sp"
-                            android:textStyle="bold"
-                            android:typeface="monospace" />
+                            android:fontFamily="@font/jakarta_semibold"
+                            android:text="Standby"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="11.5sp" />
                     </LinearLayout>
 
-                    <SeekBar
-                        android:id="@+id/seekMicGain"
-                        android:layout_width="match_parent"
-                        android:layout_height="26dp"
-                        android:max="200"
-                        android:progress="100"
-                        android:progressDrawable="@drawable/seekbar_studio_track"
-                        android:thumb="@drawable/seekbar_studio_thumb" />
-                </LinearLayout>
-
-                <!-- Game / Internal Audio Gain Group (Shown in GAME SOUND & DUAL MIX) -->
-                <LinearLayout
-                    android:id="@+id/layoutInternalGainGroup"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:letterSpacing="0.03"
-                            android:text="GAME / SYSTEM AUDIO GAIN"
-                            android:textColor="@color/studio_text_secondary"
-                            android:textSize="10sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tvInternalGainValue"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="80%"
-                            android:textColor="@color/studio_green"
-                            android:textSize="11sp"
-                            android:textStyle="bold"
-                            android:typeface="monospace" />
-                    </LinearLayout>
-
-                    <SeekBar
-                        android:id="@+id/seekInternalGain"
-                        android:layout_width="match_parent"
-                        android:layout_height="26dp"
-                        android:max="200"
-                        android:progress="80"
-                        android:progressDrawable="@drawable/seekbar_studio_track"
-                        android:thumb="@drawable/seekbar_studio_thumb" />
-                </LinearLayout>
-
-                <!-- Voice Auto-Ducking Group (Shown in DUAL MIX only) -->
-                <LinearLayout
-                    android:id="@+id/layoutAutoDuckGroup"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <TextView
+                    <View
                         android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Smart Voice Auto-Ducking (Lowers game audio on speech)"
-                        android:textColor="@color/studio_text_muted"
-                        android:textSize="10sp" />
-
-                    <Switch
-                        android:id="@+id/switchAutoDuck"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:checked="true" />
-                </LinearLayout>
-            </LinearLayout>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginTop="12dp"
-                android:layout_marginBottom="12dp"
-                android:background="@color/studio_border" />
-
-            <!-- Simultaneous Local MP4 VOD Recording Switch -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
+                        android:layout_height="1dp"
+                        android:layout_weight="1" />
 
                     <TextView
+                        android:id="@+id/tvThermalStatus"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Simultaneous Local MP4 Recording (VOD)"
-                        android:textColor="@color/studio_text_primary"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
+                        android:layout_marginEnd="8dp"
+                        android:fontFamily="@font/jakarta_medium"
+                        android:text="Optimal"
+                        android:textColor="@color/signal_ok"
+                        android:textSize="11.5sp" />
 
                     <TextView
-                        android:id="@+id/tvLocalRecordHint"
+                        android:id="@+id/tvStreamHealth"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="Zero-CPU tee to Movies/KRLiveStudio/"
-                        android:textColor="@color/studio_text_secondary"
-                        android:textSize="11sp" />
+                        android:fontFamily="@font/jakarta_medium"
+                        android:fontFeatureSettings="tnum"
+                        android:text="H.264 · Ready"
+                        android:textColor="@color/text_tertiary"
+                        android:textSize="11.5sp" />
                 </LinearLayout>
 
-                <Switch
-                    android:id="@+id/switchLocalRecord"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:checked="false" />
-            </LinearLayout>
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="9dp"
+                    android:layout_marginBottom="9dp"
+                    android:background="@color/divider_subtle" />
 
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginTop="12dp"
-                android:layout_marginBottom="12dp"
-                android:background="@color/studio_border" />
-
-            <!-- Floating Facecam PiP Switch -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
+                <!-- 4-Column Tabular Telemetry Strip -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -1286,63 +185,1847 @@
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
+                        android:layout_weight="1.2"
+                        android:orientation="vertical"
+                        android:paddingEnd="6dp">
 
                         <TextView
+                            android:id="@+id/tvUptime"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Floating Camera Facecam (PiP)"
-                            android:textColor="@color/studio_text_primary"
-                            android:textSize="13sp"
-                            android:textStyle="bold" />
+                            android:fontFamily="@font/jakarta_bold"
+                            android:fontFeatureSettings="tnum"
+                            android:singleLine="true"
+                            android:text="00:00:00"
+                            android:textColor="@color/text_primary"
+                            android:textSize="14sp" />
 
                         <TextView
-                            android:id="@+id/tvOverlayStatus"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:text="Movable screen overlay window"
-                            android:textColor="@color/studio_text_secondary"
+                            android:fontFamily="@font/jakarta_medium"
+                            android:text="Duration"
+                            android:textColor="@color/text_tertiary"
                             android:textSize="11sp" />
                     </LinearLayout>
 
-                    <Switch
-                        android:id="@+id/switchFacecam"
-                        android:layout_width="wrap_content"
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="26dp"
+                        android:background="@color/divider_subtle" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:checked="true" />
+                        android:layout_weight="1.15"
+                        android:orientation="vertical"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="6dp">
+
+                        <TextView
+                            android:id="@+id/tvLiveBitrate"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/jakarta_bold"
+                            android:fontFeatureSettings="tnum"
+                            android:singleLine="true"
+                            android:text="0 kbps"
+                            android:textColor="@color/text_primary"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:fontFamily="@font/jakarta_medium"
+                            android:text="Bitrate"
+                            android:textColor="@color/text_tertiary"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="26dp"
+                        android:background="@color/divider_subtle" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="0.85"
+                        android:orientation="vertical"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="6dp">
+
+                        <TextView
+                            android:id="@+id/tvLiveFps"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/jakarta_bold"
+                            android:fontFeatureSettings="tnum"
+                            android:singleLine="true"
+                            android:text="0.0"
+                            android:textColor="@color/text_primary"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:fontFamily="@font/jakarta_medium"
+                            android:text="FPS"
+                            android:textColor="@color/text_tertiary"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="26dp"
+                        android:background="@color/divider_subtle" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="0.8"
+                        android:orientation="vertical"
+                        android:paddingStart="10dp">
+
+                        <TextView
+                            android:id="@+id/tvDroppedFrames"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/jakarta_bold"
+                            android:fontFeatureSettings="tnum"
+                            android:singleLine="true"
+                            android:text="0"
+                            android:textColor="@color/text_primary"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:fontFamily="@font/jakarta_medium"
+                            android:text="Dropped"
+                            android:textColor="@color/text_tertiary"
+                            android:textSize="11sp" />
+                    </LinearLayout>
                 </LinearLayout>
 
-                <Button
-                    android:id="@+id/btnFlipCamera"
+                <!-- Calibrated 10-Segment Studio VU Meter Strip -->
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="36dp"
+                    android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    android:background="@drawable/btn_stepper"
-                    android:minHeight="0dp"
-                    android:paddingStart="12dp"
-                    android:paddingEnd="12dp"
-                    android:text="FLIP CAMERA (REAR / FRONT)"
-                    android:textColor="@color/studio_cyan"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
+                    android:background="@drawable/card_recessed"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="10dp"
+                    android:paddingTop="6dp"
+                    android:paddingEnd="10dp"
+                    android:paddingBottom="6dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="10dp"
+                        android:fontFamily="@font/jakarta_semibold"
+                        android:text="Audio"
+                        android:textColor="@color/text_tertiary"
+                        android:textSize="11sp" />
+
+                    <LinearLayout
+                        android:id="@+id/layoutVuSegments"
+                        android:layout_width="0dp"
+                        android:layout_height="6dp"
+                        android:layout_weight="1"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <View android:id="@+id/vuSeg1" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="3dp" android:layout_weight="1" android:background="@color/vu_off" />
+                        <View android:id="@+id/vuSeg2" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="3dp" android:layout_weight="1" android:background="@color/vu_off" />
+                        <View android:id="@+id/vuSeg3" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="3dp" android:layout_weight="1" android:background="@color/vu_off" />
+                        <View android:id="@+id/vuSeg4" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="3dp" android:layout_weight="1" android:background="@color/vu_off" />
+                        <View android:id="@+id/vuSeg5" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="3dp" android:layout_weight="1" android:background="@color/vu_off" />
+                        <View android:id="@+id/vuSeg6" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="3dp" android:layout_weight="1" android:background="@color/vu_off" />
+                        <View android:id="@+id/vuSeg7" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="3dp" android:layout_weight="1" android:background="@color/vu_off" />
+                        <View android:id="@+id/vuSeg8" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="3dp" android:layout_weight="1" android:background="@color/vu_off" />
+                        <View android:id="@+id/vuSeg9" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="3dp" android:layout_weight="1" android:background="@color/vu_off" />
+                        <View android:id="@+id/vuSeg10" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@color/vu_off" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvVuLevel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:fontFamily="@font/jakarta_medium"
+                        android:fontFeatureSettings="tnum"
+                        android:gravity="end"
+                        android:minWidth="40dp"
+                        android:text="— dB"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="11sp" />
+                </LinearLayout>
             </LinearLayout>
+
+            <!-- 3-Way Studio Console Deck Switcher (48dp invisible hitbox + sleek 40dp track) -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginBottom="8dp">
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="42dp"
+                    android:layout_gravity="center_vertical"
+                    android:background="@drawable/bg_segmented_container" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp">
+
+                    <FrameLayout
+                        android:id="@+id/tabStream"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:contentDescription="Stream destination tab"
+                        android:focusable="true">
+
+                        <LinearLayout
+                            android:id="@+id/pillTabStream"
+                            android:layout_width="match_parent"
+                            android:layout_height="34dp"
+                            android:layout_gravity="center"
+                            android:background="@drawable/bg_segmented_active"
+                            android:gravity="center"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:id="@+id/iconTabStream"
+                                android:layout_width="14dp"
+                                android:layout_height="14dp"
+                                android:layout_marginEnd="5dp"
+                                android:contentDescription="@null"
+                                android:src="@drawable/ic_radio" />
+
+                            <TextView
+                                android:id="@+id/labelTabStream"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/jakarta_semibold"
+                                android:text="Stream"
+                                android:textColor="?attr/colorAccentOnFill"
+                                android:textSize="12.5sp" />
+                        </LinearLayout>
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:id="@+id/tabVideo"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="3dp"
+                        android:layout_marginEnd="3dp"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:contentDescription="Video encoder tab"
+                        android:focusable="true">
+
+                        <LinearLayout
+                            android:id="@+id/pillTabVideo"
+                            android:layout_width="match_parent"
+                            android:layout_height="34dp"
+                            android:layout_gravity="center"
+                            android:background="@drawable/bg_segmented_inactive"
+                            android:gravity="center"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:id="@+id/iconTabVideo"
+                                android:layout_width="14dp"
+                                android:layout_height="14dp"
+                                android:layout_marginEnd="5dp"
+                                android:contentDescription="@null"
+                                android:src="@drawable/ic_video" />
+
+                            <TextView
+                                android:id="@+id/labelTabVideo"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/jakarta_medium"
+                                android:text="Video"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="12.5sp" />
+                        </LinearLayout>
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:id="@+id/tabAudio"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1.1"
+                        android:clickable="true"
+                        android:contentDescription="Audio and camera tab"
+                        android:focusable="true">
+
+                        <LinearLayout
+                            android:id="@+id/pillTabAudio"
+                            android:layout_width="match_parent"
+                            android:layout_height="34dp"
+                            android:layout_gravity="center"
+                            android:background="@drawable/bg_segmented_inactive"
+                            android:gravity="center"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:id="@+id/iconTabAudio"
+                                android:layout_width="14dp"
+                                android:layout_height="14dp"
+                                android:layout_marginEnd="5dp"
+                                android:contentDescription="@null"
+                                android:src="@drawable/ic_mic" />
+
+                            <TextView
+                                android:id="@+id/labelTabAudio"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/jakarta_medium"
+                                android:singleLine="true"
+                                android:text="Audio &amp; Cam"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="12.5sp" />
+                        </LinearLayout>
+                    </FrameLayout>
+                </LinearLayout>
+            </FrameLayout>
+
+            <!-- =========================================================== -->
+            <!-- PANEL 1: STREAM DESTINATION & INGEST                        -->
+            <!-- =========================================================== -->
+            <LinearLayout
+                android:id="@+id/panelStream"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:orientation="vertical"
+                android:visibility="visible">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp"
+                    android:fontFamily="@font/jakarta_semibold"
+                    android:paddingStart="4dp"
+                    android:text="Platform"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13sp" />
+
+                <!-- 3x2 Studio Platform Routing Matrix (All 6 destinations 1-tap visible, zero clipped scroll) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:background="@drawable/bg_segmented_container"
+                    android:orientation="vertical"
+                    android:padding="4dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="34dp"
+                        android:orientation="horizontal">
+
+                        <FrameLayout
+                            android:id="@+id/btnPlatformYoutube"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:clickable="true"
+                            android:contentDescription="YouTube platform option"
+                            android:focusable="true">
+
+                            <TextView
+                                android:id="@+id/pillPlatformYoutube"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/bg_segmented_active"
+                                android:ellipsize="end"
+                                android:fontFamily="@font/jakarta_semibold"
+                                android:gravity="center"
+                                android:maxLines="1"
+                                android:text="YouTube"
+                                android:textColor="?attr/colorAccentOnFill"
+                                android:textSize="12.5sp" />
+                        </FrameLayout>
+
+                        <FrameLayout
+                            android:id="@+id/btnPlatformFacebook"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginStart="3dp"
+                            android:layout_marginEnd="3dp"
+                            android:layout_weight="1"
+                            android:clickable="true"
+                            android:contentDescription="Facebook platform option"
+                            android:focusable="true">
+
+                            <TextView
+                                android:id="@+id/pillPlatformFacebook"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/bg_segmented_inactive"
+                                android:ellipsize="end"
+                                android:fontFamily="@font/jakarta_medium"
+                                android:gravity="center"
+                                android:maxLines="1"
+                                android:text="Facebook"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="12.5sp" />
+                        </FrameLayout>
+
+                        <FrameLayout
+                            android:id="@+id/btnPlatformTwitch"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:clickable="true"
+                            android:contentDescription="Twitch platform option"
+                            android:focusable="true">
+
+                            <TextView
+                                android:id="@+id/pillPlatformTwitch"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/bg_segmented_inactive"
+                                android:ellipsize="end"
+                                android:fontFamily="@font/jakarta_medium"
+                                android:gravity="center"
+                                android:maxLines="1"
+                                android:text="Twitch"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="12.5sp" />
+                        </FrameLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="34dp"
+                        android:layout_marginTop="3dp"
+                        android:orientation="horizontal">
+
+                        <FrameLayout
+                            android:id="@+id/btnPlatformTiktok"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:clickable="true"
+                            android:contentDescription="TikTok platform option"
+                            android:focusable="true">
+
+                            <TextView
+                                android:id="@+id/pillPlatformTiktok"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/bg_segmented_inactive"
+                                android:ellipsize="end"
+                                android:fontFamily="@font/jakarta_medium"
+                                android:gravity="center"
+                                android:maxLines="1"
+                                android:text="TikTok"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="12.5sp" />
+                        </FrameLayout>
+
+                        <FrameLayout
+                            android:id="@+id/btnPlatformKick"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginStart="3dp"
+                            android:layout_marginEnd="3dp"
+                            android:layout_weight="1"
+                            android:clickable="true"
+                            android:contentDescription="Kick platform option"
+                            android:focusable="true">
+
+                            <TextView
+                                android:id="@+id/pillPlatformKick"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/bg_segmented_inactive"
+                                android:ellipsize="end"
+                                android:fontFamily="@font/jakarta_medium"
+                                android:gravity="center"
+                                android:maxLines="1"
+                                android:text="Kick"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="12.5sp" />
+                        </FrameLayout>
+
+                        <FrameLayout
+                            android:id="@+id/btnPlatformCustom"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:clickable="true"
+                            android:contentDescription="Custom RTMP platform option"
+                            android:focusable="true">
+
+                            <TextView
+                                android:id="@+id/pillPlatformCustom"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/bg_segmented_inactive"
+                                android:ellipsize="end"
+                                android:fontFamily="@font/jakarta_medium"
+                                android:gravity="center"
+                                android:maxLines="1"
+                                android:text="Custom"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="12.5sp" />
+                        </FrameLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Ingest Patch Bay Card -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/card_surface"
+                    android:orientation="vertical"
+                    android:paddingStart="14dp"
+                    android:paddingTop="12dp"
+                    android:paddingEnd="14dp"
+                    android:paddingBottom="12dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="4dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/jakarta_medium"
+                            android:text="Server URL"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/tvUrlLockBadge"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_badge_subtle"
+                            android:fontFamily="@font/jakarta_semibold"
+                            android:paddingStart="8dp"
+                            android:paddingTop="3dp"
+                            android:paddingEnd="8dp"
+                            android:paddingBottom="3dp"
+                            android:text="Preset"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <EditText
+                        android:id="@+id/etServerUrl"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginBottom="8dp"
+                        android:background="@drawable/edittext_bg"
+                        android:fontFamily="@font/jakarta_medium"
+                        android:fontFeatureSettings="tnum"
+                        android:hint="rtmp:// or rtmps:// endpoint"
+                        android:imeOptions="actionNext"
+                        android:inputType="textUri"
+                        android:paddingStart="14dp"
+                        android:paddingEnd="14dp"
+                        android:singleLine="true"
+                        android:textColor="@color/text_primary"
+                        android:textColorHint="@color/text_tertiary"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="6dp"
+                        android:fontFamily="@font/jakarta_medium"
+                        android:text="Stream key"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <EditText
+                            android:id="@+id/etStreamKey"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:background="@drawable/edittext_bg"
+                            android:fontFamily="@font/jakarta_medium"
+                            android:fontFeatureSettings="tnum"
+                            android:hint="Paste stream key"
+                            android:imeOptions="actionDone"
+                            android:inputType="textPassword"
+                            android:paddingStart="14dp"
+                            android:paddingEnd="14dp"
+                            android:singleLine="true"
+                            android:textColor="@color/text_primary"
+                            android:textColorHint="@color/text_tertiary"
+                            android:textSize="13sp" />
+
+                        <FrameLayout
+                            android:id="@+id/btnToggleKeyVisibility"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:layout_marginStart="8dp"
+                            android:background="@drawable/btn_icon"
+                            android:clickable="true"
+                            android:contentDescription="Show or hide stream key"
+                            android:focusable="true">
+
+                            <ImageView
+                                android:id="@+id/ivToggleKeyIcon"
+                                android:layout_width="18dp"
+                                android:layout_height="18dp"
+                                android:layout_gravity="center"
+                                android:contentDescription="@null"
+                                android:src="@drawable/ic_eye"
+                                android:tint="@color/text_primary" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:id="@+id/btnPasteKey"
+                            android:layout_width="wrap_content"
+                            android:layout_height="48dp"
+                            android:layout_marginStart="8dp"
+                            android:background="@drawable/btn_secondary"
+                            android:clickable="true"
+                            android:contentDescription="Paste stream key from clipboard"
+                            android:focusable="true"
+                            android:gravity="center"
+                            android:minWidth="48dp"
+                            android:orientation="horizontal"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="14dp">
+
+                            <ImageView
+                                android:layout_width="15dp"
+                                android:layout_height="15dp"
+                                android:layout_marginEnd="6dp"
+                                android:contentDescription="@null"
+                                android:src="@drawable/ic_clipboard"
+                                android:tint="@color/text_primary" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/jakarta_semibold"
+                                android:text="Paste"
+                                android:textColor="@color/text_primary"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Inline Platform Key Helper -->
+                    <LinearLayout
+                        android:id="@+id/layoutPlatformKeyHelper"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="vertical">
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginBottom="4dp"
+                            android:background="@color/divider_subtle" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tvPlatformHelperTitle"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/jakarta_semibold"
+                                android:paddingEnd="8dp"
+                                android:text="YouTube Live Control Room"
+                                android:textColor="@color/text_primary"
+                                android:textSize="13sp" />
+
+                            <FrameLayout
+                                android:id="@+id/btnOpenPlatformPortal"
+                                android:layout_width="wrap_content"
+                                android:layout_height="48dp"
+                                android:clickable="true"
+                                android:focusable="true">
+
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="34dp"
+                                    android:layout_gravity="center_vertical"
+                                    android:background="@drawable/btn_secondary"
+                                    android:gravity="center"
+                                    android:orientation="horizontal"
+                                    android:paddingStart="12dp"
+                                    android:paddingEnd="10dp">
+
+                                    <TextView
+                                        android:id="@+id/tvOpenPortalLabel"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:fontFamily="@font/jakarta_semibold"
+                                        android:text="Get key"
+                                        android:textColor="@color/text_primary"
+                                        android:textSize="12sp" />
+
+                                    <ImageView
+                                        android:layout_width="14dp"
+                                        android:layout_height="14dp"
+                                        android:layout_marginStart="5dp"
+                                        android:contentDescription="@null"
+                                        android:src="@drawable/ic_open_external"
+                                        android:tint="@color/text_secondary" />
+                                </LinearLayout>
+                            </FrameLayout>
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvPlatformHelperHint"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:fontFamily="@font/jakarta_regular"
+                            android:lineSpacingExtra="2dp"
+                            android:text="Copy your stream key from YouTube Studio, then tap Paste above."
+                            android:textColor="@color/text_secondary"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- =========================================================== -->
+            <!-- PANEL 2: VIDEO ENCODER & LOCAL RECORDING                    -->
+            <!-- =========================================================== -->
+            <LinearLayout
+                android:id="@+id/panelVideo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/card_surface"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <!-- Resolution -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="2dp"
+                        android:fontFamily="@font/jakarta_medium"
+                        android:text="Resolution"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp" />
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginBottom="6dp">
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="42dp"
+                            android:layout_gravity="center_vertical"
+                            android:background="@drawable/bg_segmented_container" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:orientation="horizontal"
+                            android:paddingStart="4dp"
+                            android:paddingEnd="4dp">
+
+                            <FrameLayout
+                                android:id="@+id/btnRes1080p"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:focusable="true">
+
+                                <TextView
+                                    android:id="@+id/pillRes1080p"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="34dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/bg_segmented_active"
+                                    android:fontFamily="@font/jakarta_semibold"
+                                    android:fontFeatureSettings="tnum"
+                                    android:gravity="center"
+                                    android:text="1080p"
+                                    android:textColor="?attr/colorAccentOnFill"
+                                    android:textSize="13sp" />
+                            </FrameLayout>
+
+                            <FrameLayout
+                                android:id="@+id/btnRes720p"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_marginStart="3dp"
+                                android:layout_marginEnd="3dp"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:focusable="true">
+
+                                <TextView
+                                    android:id="@+id/pillRes720p"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="34dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/bg_segmented_inactive"
+                                    android:fontFamily="@font/jakarta_medium"
+                                    android:fontFeatureSettings="tnum"
+                                    android:gravity="center"
+                                    android:text="720p"
+                                    android:textColor="@color/text_secondary"
+                                    android:textSize="13sp" />
+                            </FrameLayout>
+
+                            <FrameLayout
+                                android:id="@+id/btnRes480p"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:focusable="true">
+
+                                <TextView
+                                    android:id="@+id/pillRes480p"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="34dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/bg_segmented_inactive"
+                                    android:fontFamily="@font/jakarta_medium"
+                                    android:fontFeatureSettings="tnum"
+                                    android:gravity="center"
+                                    android:text="480p"
+                                    android:textColor="@color/text_secondary"
+                                    android:textSize="13sp" />
+                            </FrameLayout>
+                        </LinearLayout>
+                    </FrameLayout>
+
+                    <!-- Frame Rate -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="2dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/jakarta_medium"
+                            android:text="Frame rate"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/tvFpsBadge"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/jakarta_semibold"
+                            android:text="Standard"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginBottom="6dp">
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="42dp"
+                            android:layout_gravity="center_vertical"
+                            android:background="@drawable/bg_segmented_container" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:orientation="horizontal"
+                            android:paddingStart="4dp"
+                            android:paddingEnd="4dp">
+
+                            <FrameLayout
+                                android:id="@+id/btnFps60"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:focusable="true">
+
+                                <TextView
+                                    android:id="@+id/pillFps60"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="34dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/bg_segmented_inactive"
+                                    android:fontFamily="@font/jakarta_medium"
+                                    android:fontFeatureSettings="tnum"
+                                    android:gravity="center"
+                                    android:text="60 fps"
+                                    android:textColor="@color/text_secondary"
+                                    android:textSize="13sp" />
+                            </FrameLayout>
+
+                            <FrameLayout
+                                android:id="@+id/btnFps30"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_marginStart="3dp"
+                                android:layout_marginEnd="3dp"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:focusable="true">
+
+                                <TextView
+                                    android:id="@+id/pillFps30"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="34dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/bg_segmented_active"
+                                    android:fontFamily="@font/jakarta_semibold"
+                                    android:fontFeatureSettings="tnum"
+                                    android:gravity="center"
+                                    android:text="30 fps"
+                                    android:textColor="?attr/colorAccentOnFill"
+                                    android:textSize="13sp" />
+                            </FrameLayout>
+
+                            <FrameLayout
+                                android:id="@+id/btnFps24"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:focusable="true">
+
+                                <TextView
+                                    android:id="@+id/pillFps24"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="34dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/bg_segmented_inactive"
+                                    android:fontFamily="@font/jakarta_medium"
+                                    android:fontFeatureSettings="tnum"
+                                    android:gravity="center"
+                                    android:text="24 fps"
+                                    android:textColor="@color/text_secondary"
+                                    android:textSize="13sp" />
+                            </FrameLayout>
+                        </LinearLayout>
+                    </FrameLayout>
+
+                    <!-- Canvas Orientation -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="4dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/jakarta_medium"
+                            android:text="Orientation"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/tvOrientationBadge"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/jakarta_semibold"
+                            android:fontFeatureSettings="tnum"
+                            android:text="16:9 Landscape"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp">
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="42dp"
+                            android:layout_gravity="center_vertical"
+                            android:background="@drawable/bg_segmented_container" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:orientation="horizontal"
+                            android:paddingStart="4dp"
+                            android:paddingEnd="4dp">
+
+                            <FrameLayout
+                                android:id="@+id/btnOrientLandscape"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="1.15"
+                                android:clickable="true"
+                                android:focusable="true">
+
+                                <TextView
+                                    android:id="@+id/pillOrientLandscape"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="34dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/bg_segmented_active"
+                                    android:fontFamily="@font/jakarta_semibold"
+                                    android:gravity="center"
+                                    android:text="Landscape"
+                                    android:textColor="?attr/colorAccentOnFill"
+                                    android:textSize="12.5sp" />
+                            </FrameLayout>
+
+                            <FrameLayout
+                                android:id="@+id/btnOrientPortrait"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_marginStart="3dp"
+                                android:layout_marginEnd="3dp"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:focusable="true">
+
+                                <TextView
+                                    android:id="@+id/pillOrientPortrait"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="34dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/bg_segmented_inactive"
+                                    android:fontFamily="@font/jakarta_medium"
+                                    android:gravity="center"
+                                    android:text="Portrait"
+                                    android:textColor="@color/text_secondary"
+                                    android:textSize="12.5sp" />
+                            </FrameLayout>
+
+                            <FrameLayout
+                                android:id="@+id/btnOrientAuto"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="0.85"
+                                android:clickable="true"
+                                android:focusable="true">
+
+                                <TextView
+                                    android:id="@+id/pillOrientAuto"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="34dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/bg_segmented_inactive"
+                                    android:fontFamily="@font/jakarta_medium"
+                                    android:gravity="center"
+                                    android:text="Auto"
+                                    android:textColor="@color/text_secondary"
+                                    android:textSize="12.5sp" />
+                            </FrameLayout>
+                        </LinearLayout>
+                    </FrameLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginBottom="8dp"
+                        android:background="@color/divider_subtle" />
+
+                    <!-- Target Bitrate -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="4dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/jakarta_medium"
+                            android:text="Target bitrate"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/tvBitrateValue"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/jakarta_bold"
+                            android:fontFeatureSettings="tnum"
+                            android:text="2,500 kbps"
+                            android:textColor="@color/text_primary"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+
+                    <SeekBar
+                        android:id="@+id/seekBitrate"
+                        android:layout_width="match_parent"
+                        android:layout_height="36dp"
+                        android:max="8000"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="10dp"
+                        android:progress="2500"
+                        android:progressDrawable="@drawable/seekbar_studio_track"
+                        android:splitTrack="false"
+                        android:thumb="@drawable/seekbar_studio_thumb" />
+
+                    <!-- Quick Bitrate Presets (48dp invisible hitboxes around 34dp pills) -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:orientation="horizontal">
+
+                        <FrameLayout
+                            android:id="@+id/btnBitrate1500"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginEnd="6dp"
+                            android:layout_weight="1"
+                            android:clickable="true"
+                            android:focusable="true">
+
+                            <TextView
+                                android:id="@+id/pillBitrate1500"
+                                android:layout_width="match_parent"
+                                android:layout_height="34dp"
+                                android:layout_gravity="center"
+                                android:background="@drawable/chip_inactive"
+                                android:fontFamily="@font/jakarta_medium"
+                                android:fontFeatureSettings="tnum"
+                                android:gravity="center"
+                                android:text="1.5M"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="12sp" />
+                        </FrameLayout>
+
+                        <FrameLayout
+                            android:id="@+id/btnBitrate2500"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginEnd="6dp"
+                            android:layout_weight="1"
+                            android:clickable="true"
+                            android:focusable="true">
+
+                            <TextView
+                                android:id="@+id/pillBitrate2500"
+                                android:layout_width="match_parent"
+                                android:layout_height="34dp"
+                                android:layout_gravity="center"
+                                android:background="@drawable/chip_inactive"
+                                android:fontFamily="@font/jakarta_medium"
+                                android:fontFeatureSettings="tnum"
+                                android:gravity="center"
+                                android:text="2.5M"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="12sp" />
+                        </FrameLayout>
+
+                        <FrameLayout
+                            android:id="@+id/btnBitrate4500"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginEnd="6dp"
+                            android:layout_weight="1"
+                            android:clickable="true"
+                            android:focusable="true">
+
+                            <TextView
+                                android:id="@+id/pillBitrate4500"
+                                android:layout_width="match_parent"
+                                android:layout_height="34dp"
+                                android:layout_gravity="center"
+                                android:background="@drawable/chip_inactive"
+                                android:fontFamily="@font/jakarta_medium"
+                                android:fontFeatureSettings="tnum"
+                                android:gravity="center"
+                                android:text="4.5M"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="12sp" />
+                        </FrameLayout>
+
+                        <FrameLayout
+                            android:id="@+id/btnBitrate6000"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:clickable="true"
+                            android:focusable="true">
+
+                            <TextView
+                                android:id="@+id/pillBitrate6000"
+                                android:layout_width="match_parent"
+                                android:layout_height="34dp"
+                                android:layout_gravity="center"
+                                android:background="@drawable/chip_inactive"
+                                android:fontFamily="@font/jakarta_medium"
+                                android:fontFeatureSettings="tnum"
+                                android:gravity="center"
+                                android:text="6.0M"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="12sp" />
+                        </FrameLayout>
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvBitrateHint"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="@font/jakarta_regular"
+                        android:text="Recommended: 2,500 kbps for 720p 30 fps streaming"
+                        android:textColor="@color/text_tertiary"
+                        android:textSize="12sp" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="12dp"
+                        android:layout_marginBottom="10dp"
+                        android:background="@color/divider_subtle" />
+
+                    <!-- Dynamic Adaptive Bitrate (ABR) -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:minHeight="48dp"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:paddingEnd="12dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/jakarta_semibold"
+                                android:text="Adaptive bitrate (ABR)"
+                                android:textColor="@color/text_primary"
+                                android:textSize="14sp" />
+
+                            <TextView
+                                android:id="@+id/tvAbrHint"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:fontFamily="@font/jakarta_regular"
+                                android:text="Auto-scales bitrate on network congestion"
+                                android:textColor="@color/text_tertiary"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <Switch
+                            android:id="@+id/switchAbr"
+                            android:layout_width="wrap_content"
+                            android:layout_height="48dp"
+                            android:checked="true"
+                            android:minWidth="48dp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Local MP4 Recording Card -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/card_surface"
+                    android:gravity="center_vertical"
+                    android:minHeight="68dp"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingTop="12dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="12dp">
+
+                    <FrameLayout
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:layout_marginEnd="12dp"
+                        android:background="@drawable/bg_badge_subtle">
+
+                        <ImageView
+                            android:layout_width="17dp"
+                            android:layout_height="17dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_record_disc" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:paddingEnd="12dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/jakarta_semibold"
+                            android:text="Local MP4 recording"
+                            android:textColor="@color/text_primary"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/tvLocalRecordHint"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:fontFamily="@font/jakarta_regular"
+                            android:text="Saves VOD copy to Movies/KRLiveStudio/"
+                            android:textColor="@color/text_tertiary"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <Switch
+                        android:id="@+id/switchLocalRecord"
+                        android:layout_width="wrap_content"
+                        android:layout_height="48dp"
+                        android:checked="false"
+                        android:minWidth="48dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- =========================================================== -->
+            <!-- PANEL 3: AUDIO MIXER & FLOATING FACECAM                     -->
+            <!-- =========================================================== -->
+            <LinearLayout
+                android:id="@+id/panelAudio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <!-- Broadcast Audio Card -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/card_surface"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:minHeight="48dp"
+                        android:orientation="horizontal">
+
+                        <FrameLayout
+                            android:layout_width="34dp"
+                            android:layout_height="34dp"
+                            android:layout_marginEnd="12dp"
+                            android:background="@drawable/bg_badge_subtle">
+
+                            <ImageView
+                                android:layout_width="17dp"
+                                android:layout_height="17dp"
+                                android:layout_gravity="center"
+                                android:contentDescription="@null"
+                                android:src="@drawable/ic_mic"
+                                android:tint="@color/text_primary" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:paddingEnd="10dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/jakarta_semibold"
+                                android:text="Broadcast audio"
+                                android:textColor="@color/text_primary"
+                                android:textSize="14.5sp" />
+
+                            <TextView
+                                android:id="@+id/tvMicStatusHint"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:fontFamily="@font/jakarta_regular"
+                                android:text="AAC 128 kbps · 44.1 kHz voice commentary"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <Switch
+                            android:id="@+id/switchMicAudio"
+                            android:layout_width="wrap_content"
+                            android:layout_height="48dp"
+                            android:checked="true"
+                            android:minWidth="48dp" />
+                    </LinearLayout>
+
+                    <!-- Audio Routing Mode Selector (48dp invisible hitbox) -->
+                    <FrameLayout
+                        android:id="@+id/layoutAudioModeRow"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="6dp">
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="42dp"
+                            android:layout_gravity="center_vertical"
+                            android:background="@drawable/bg_segmented_container" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:orientation="horizontal"
+                            android:paddingStart="4dp"
+                            android:paddingEnd="4dp">
+
+                            <FrameLayout
+                                android:id="@+id/btnAudioMic"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:focusable="true">
+
+                                <TextView
+                                    android:id="@+id/pillAudioMic"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="34dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/bg_segmented_active"
+                                    android:fontFamily="@font/jakarta_semibold"
+                                    android:gravity="center"
+                                    android:text="Mic only"
+                                    android:textColor="?attr/colorAccentOnFill"
+                                    android:textSize="12.5sp" />
+                            </FrameLayout>
+
+                            <FrameLayout
+                                android:id="@+id/btnAudioInternal"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_marginStart="3dp"
+                                android:layout_marginEnd="3dp"
+                                android:layout_weight="1.15"
+                                android:clickable="true"
+                                android:focusable="true">
+
+                                <TextView
+                                    android:id="@+id/pillAudioInternal"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="34dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/bg_segmented_inactive"
+                                    android:fontFamily="@font/jakarta_medium"
+                                    android:gravity="center"
+                                    android:text="Game sound"
+                                    android:textColor="@color/text_secondary"
+                                    android:textSize="12.5sp" />
+                            </FrameLayout>
+
+                            <FrameLayout
+                                android:id="@+id/btnAudioDual"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:focusable="true">
+
+                                <TextView
+                                    android:id="@+id/pillAudioDual"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="34dp"
+                                    android:layout_gravity="center"
+                                    android:background="@drawable/bg_segmented_inactive"
+                                    android:fontFamily="@font/jakarta_medium"
+                                    android:gravity="center"
+                                    android:text="Dual mix"
+                                    android:textColor="@color/text_secondary"
+                                    android:textSize="12.5sp" />
+                            </FrameLayout>
+                        </LinearLayout>
+                    </FrameLayout>
+
+                    <!-- Context-Aware Studio Mixer Rack -->
+                    <LinearLayout
+                        android:id="@+id/layoutAudioMixer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:background="@drawable/card_recessed"
+                        android:orientation="vertical"
+                        android:padding="10dp">
+
+                        <LinearLayout
+                            android:id="@+id/layoutMicGainGroup"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:fontFamily="@font/jakarta_medium"
+                                    android:text="Mic voice gain"
+                                    android:textColor="@color/text_secondary"
+                                    android:textSize="12.5sp" />
+
+                                <TextView
+                                    android:id="@+id/tvMicGainValue"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/jakarta_semibold"
+                                    android:fontFeatureSettings="tnum"
+                                    android:text="100%"
+                                    android:textColor="@color/text_primary"
+                                    android:textSize="12.5sp" />
+                            </LinearLayout>
+
+                            <SeekBar
+                                android:id="@+id/seekMicGain"
+                                android:layout_width="match_parent"
+                                android:layout_height="34dp"
+                                android:max="200"
+                                android:paddingStart="10dp"
+                                android:paddingEnd="10dp"
+                                android:progress="100"
+                                android:progressDrawable="@drawable/seekbar_studio_track"
+                                android:splitTrack="false"
+                                android:thumb="@drawable/seekbar_studio_thumb" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/layoutInternalGainGroup"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:fontFamily="@font/jakarta_medium"
+                                    android:text="Game audio gain"
+                                    android:textColor="@color/text_secondary"
+                                    android:textSize="12.5sp" />
+
+                                <TextView
+                                    android:id="@+id/tvInternalGainValue"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/jakarta_semibold"
+                                    android:fontFeatureSettings="tnum"
+                                    android:text="80%"
+                                    android:textColor="@color/text_primary"
+                                    android:textSize="12.5sp" />
+                            </LinearLayout>
+
+                            <SeekBar
+                                android:id="@+id/seekInternalGain"
+                                android:layout_width="match_parent"
+                                android:layout_height="34dp"
+                                android:max="200"
+                                android:paddingStart="10dp"
+                                android:paddingEnd="10dp"
+                                android:progress="80"
+                                android:progressDrawable="@drawable/seekbar_studio_track"
+                                android:splitTrack="false"
+                                android:thumb="@drawable/seekbar_studio_thumb" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/layoutAutoDuckGroup"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:gravity="center_vertical"
+                            android:minHeight="48dp"
+                            android:orientation="horizontal">
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical"
+                                android:paddingEnd="10dp">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/jakarta_semibold"
+                                    android:text="Voice auto-ducking"
+                                    android:textColor="@color/text_primary"
+                                    android:textSize="13sp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="1dp"
+                                    android:fontFamily="@font/jakarta_regular"
+                                    android:text="Lowers game audio when you speak"
+                                    android:textColor="@color/text_tertiary"
+                                    android:textSize="11.5sp" />
+                            </LinearLayout>
+
+                            <Switch
+                                android:id="@+id/switchAutoDuck"
+                                android:layout_width="wrap_content"
+                                android:layout_height="48dp"
+                                android:checked="true"
+                                android:minWidth="48dp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Floating Facecam Card -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/card_surface"
+                    android:orientation="vertical"
+                    android:paddingStart="16dp"
+                    android:paddingTop="14dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="8dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:minHeight="48dp"
+                        android:orientation="horizontal">
+
+                        <FrameLayout
+                            android:layout_width="34dp"
+                            android:layout_height="34dp"
+                            android:layout_marginEnd="12dp"
+                            android:background="@drawable/bg_badge_subtle">
+
+                            <ImageView
+                                android:layout_width="17dp"
+                                android:layout_height="17dp"
+                                android:layout_gravity="center"
+                                android:contentDescription="@null"
+                                android:src="@drawable/ic_camera"
+                                android:tint="@color/text_primary" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:paddingEnd="10dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/jakarta_semibold"
+                                android:text="Floating facecam"
+                                android:textColor="@color/text_primary"
+                                android:textSize="14.5sp" />
+
+                            <TextView
+                                android:id="@+id/tvOverlayStatus"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:fontFamily="@font/jakarta_regular"
+                                android:text="Movable PiP camera overlay"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <Switch
+                            android:id="@+id/switchFacecam"
+                            android:layout_width="wrap_content"
+                            android:layout_height="48dp"
+                            android:checked="true"
+                            android:minWidth="48dp" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginBottom="4dp"
+                        android:background="@color/divider_subtle" />
+
+                    <LinearLayout
+                        android:id="@+id/btnFlipCamera"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:background="@drawable/bg_settings_row"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="4dp"
+                        android:paddingEnd="4dp">
+
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:layout_marginEnd="10dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_flip_camera"
+                            android:tint="@color/text_primary" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/jakarta_medium"
+                            android:text="Switch camera lens"
+                            android:textColor="@color/text_primary"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/tvCameraLensBadge"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_badge_subtle"
+                            android:fontFamily="@font/jakarta_semibold"
+                            android:paddingStart="9dp"
+                            android:paddingTop="4dp"
+                            android:paddingEnd="9dp"
+                            android:paddingBottom="4dp"
+                            android:text="Front"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="11.5sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Hairline Separator above Master Broadcast Dock -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/border_hairline" />
+
+    <!-- Pinned Master Broadcast Control Dock (Always reachable, never buried) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/bg_surface"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="20dp"
+        android:paddingTop="10dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="12dp">
+
+        <!-- One-Tap Privacy Shield Toggle -->
+        <LinearLayout
+            android:id="@+id/btnPrivacyShield"
+            android:layout_width="wrap_content"
+            android:layout_height="50dp"
+            android:layout_marginEnd="10dp"
+            android:background="@drawable/btn_shield_off"
+            android:clickable="true"
+            android:contentDescription="Toggle Privacy Shield"
+            android:focusable="true"
+            android:gravity="center"
+            android:minWidth="106dp"
+            android:orientation="horizontal"
+            android:paddingStart="14dp"
+            android:paddingEnd="16dp">
+
+            <ImageView
+                android:id="@+id/ivShieldIcon"
+                android:layout_width="17dp"
+                android:layout_height="17dp"
+                android:layout_marginEnd="7dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_shield"
+                android:tint="@color/text_primary" />
+
+            <TextView
+                android:id="@+id/tvShieldLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/jakarta_semibold"
+                android:text="Shield"
+                android:textColor="@color/text_primary"
+                android:textSize="13.5sp" />
         </LinearLayout>
 
-        <!-- Master Broadcast Action Trigger -->
+        <!-- Primary Broadcast Trigger (Sacred Crimson) -->
         <Button
             android:id="@+id/btnStartStopStream"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:layout_marginBottom="24dp"
-            android:background="@drawable/btn_m3_primary"
-            android:elevation="4dp"
-            android:letterSpacing="0.06"
-            android:text="● START BROADCAST (GO LIVE)"
-            android:textColor="@color/studio_chip_active_text"
-            android:textSize="15sp"
-            android:textStyle="bold" />
-
+            style="@style/CleanButton"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_weight="1"
+            android:background="@drawable/btn_broadcast_go"
+            android:elevation="0dp"
+            android:fontFamily="@font/jakarta_bold"
+            android:stateListAnimator="@null"
+            android:text="Go Live"
+            android:textColor="@color/tally_on_red"
+            android:textSize="15sp" />
     </LinearLayout>
-</ScrollView>
+
+</LinearLayout>

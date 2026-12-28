@@ -6,7 +6,6 @@
     android:clipToOutline="true"
     android:elevation="8dp">
 
-    <!-- Camera Preview Container -->
     <FrameLayout
         android:id="@+id/pipCameraContainer"
         android:layout_width="match_parent"
@@ -14,17 +13,16 @@
         android:background="@drawable/bg_floating_cam_standby"
         android:clipToOutline="true">
 
-        <!-- Camera Video Preview Surface (Full Frame) -->
         <TextureView
             android:id="@+id/pipCameraView"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 
-        <!-- Header / Drag Bar & Action Controls (Floating Overlay on Top) -->
+        <!-- Auto-hiding Vector Control Bar -->
         <HorizontalScrollView
             android:id="@+id/pipHeaderScroll"
             android:layout_width="match_parent"
-            android:layout_height="32dp"
+            android:layout_height="34dp"
             android:layout_gravity="top"
             android:background="@drawable/bg_floating_cam_header"
             android:fillViewport="true"
@@ -47,51 +45,45 @@
                     android:minWidth="8dp" />
 
                 <!-- Flip Front/Back Camera -->
-                <TextView
+                <ImageView
                     android:id="@+id/pipBtnFlip"
-                    android:layout_width="22dp"
-                    android:layout_height="22dp"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
                     android:background="@drawable/btn_pip_action"
                     android:clickable="true"
                     android:contentDescription="Flip Camera"
                     android:focusable="true"
-                    android:gravity="center"
-                    android:text="⇄"
-                    android:textColor="#FFFFFF"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
+                    android:padding="5dp"
+                    android:src="@drawable/ic_flip_camera"
+                    android:tint="#FFFFFF" />
 
-                <!-- Cycle Aspect Ratio & Mask (3:4 ➔ 16:9 ➔ 1:1 ➔ ◯) -->
-                <TextView
+                <!-- Cycle Aspect Ratio & Mask -->
+                <ImageView
                     android:id="@+id/pipBtnShape"
-                    android:layout_width="22dp"
-                    android:layout_height="22dp"
-                    android:layout_marginStart="3dp"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginStart="4dp"
                     android:background="@drawable/btn_pip_action"
                     android:clickable="true"
                     android:contentDescription="Cycle Aspect Ratio"
                     android:focusable="true"
-                    android:gravity="center"
-                    android:text="▯"
-                    android:textColor="#00E5FF"
-                    android:textSize="10sp"
-                    android:textStyle="bold" />
+                    android:padding="5dp"
+                    android:src="@drawable/ic_aspect"
+                    android:tint="#FFFFFF" />
 
-                <!-- Start / Stop Broadcast (Go Live) -->
-                <TextView
+                <!-- Start / Stop Broadcast -->
+                <ImageView
                     android:id="@+id/pipBtnBroadcast"
-                    android:layout_width="22dp"
-                    android:layout_height="22dp"
-                    android:layout_marginStart="3dp"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginStart="4dp"
                     android:background="@drawable/btn_pip_broadcast_standby"
                     android:clickable="true"
                     android:contentDescription="Start Broadcast"
                     android:focusable="true"
-                    android:gravity="center"
-                    android:text="▶"
-                    android:textColor="#EF4444"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
+                    android:padding="5dp"
+                    android:src="@drawable/ic_play"
+                    android:tint="#EF4444" />
             </LinearLayout>
         </HorizontalScrollView>
     </FrameLayout>

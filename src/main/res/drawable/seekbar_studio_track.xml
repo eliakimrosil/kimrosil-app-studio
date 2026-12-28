@@ -1,19 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:id="@android:id/background">
+    <item android:id="@android:id/background" android:gravity="center_vertical">
         <shape android:shape="rectangle">
-            <solid android:color="@color/studio_panel_recessed" />
-            <stroke android:width="1dp" android:color="@color/studio_border" />
-            <corners android:radius="4dp" />
-            <size android:height="6dp" />
+            <size android:height="4dp" />
+            <solid android:color="@color/vu_off" />
+            <corners android:radius="8dp" />
         </shape>
     </item>
-    <item android:id="@android:id/progress">
+    <item android:id="@android:id/progress" android:gravity="center_vertical">
         <clip>
             <shape android:shape="rectangle">
-                <solid android:color="@color/studio_cyan" />
-                <corners android:radius="4dp" />
-                <size android:height="6dp" />
+                <size android:height="4dp" />
+                <solid android:color="?attr/colorAccentFill" />
+                <corners android:radius="8dp" />
             </shape>
         </clip>
     </item>

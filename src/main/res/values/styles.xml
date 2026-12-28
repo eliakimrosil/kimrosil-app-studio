@@ -1,17 +1,138 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Flat, Tactile Button Base — Zero muddy drop-shadows -->
+    <style name="CleanButton" parent="@android:style/Widget.DeviceDefault.Button">
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:elevation">0dp</item>
+        <item name="android:translationZ">0dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">@font/jakarta_semibold</item>
+    </style>
+
     <style name="AppTheme" parent="@android:style/Theme.DeviceDefault.DayNight">
         <item name="android:windowActionBar">false</item>
         <item name="android:windowNoTitle">true</item>
-        <item name="android:colorPrimary">@color/studio_ruby</item>
-        <item name="android:colorPrimaryDark">@color/studio_bg</item>
-        <item name="android:colorAccent">@color/studio_cyan</item>
-        <item name="android:windowBackground">@color/studio_bg</item>
-        <item name="android:statusBarColor">@color/studio_bg</item>
-        <item name="android:navigationBarColor">@color/studio_bg</item>
-        <item name="android:textColorPrimary">@color/studio_text_primary</item>
-        <item name="android:textColorSecondary">@color/studio_text_secondary</item>
+        <item name="android:colorPrimary">@color/accent_titanium_fill</item>
+        <item name="android:colorPrimaryDark">@color/bg_primary</item>
+        <item name="android:colorAccent">@color/accent_titanium_fill</item>
+        <item name="android:colorControlActivated">@color/accent_titanium_fill</item>
+        <item name="colorAccentFill">@color/accent_titanium_fill</item>
+        <item name="colorAccentFillDark">@color/accent_titanium_fill_dark</item>
+        <item name="colorAccentOnFill">@color/accent_titanium_on_fill</item>
+        <item name="colorAccentText">@color/accent_titanium_text</item>
+        <item name="android:windowBackground">@color/bg_primary</item>
+        <item name="android:statusBarColor">@color/bg_primary</item>
+        <item name="android:navigationBarColor">@color/bg_primary</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:fontFamily">@font/jakarta_regular</item>
+        <item name="android:buttonStyle">@style/CleanButton</item>
+    </style>
+
+    <style name="AppTheme_Light" parent="@android:style/Theme.DeviceDefault.Light">
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:colorPrimary">@color/accent_titanium_fill</item>
+        <item name="android:colorPrimaryDark">@color/bg_primary</item>
+        <item name="android:colorAccent">@color/accent_titanium_fill</item>
+        <item name="android:colorControlActivated">@color/accent_titanium_fill</item>
+        <item name="colorAccentFill">@color/accent_titanium_fill</item>
+        <item name="colorAccentFillDark">@color/accent_titanium_fill_dark</item>
+        <item name="colorAccentOnFill">@color/accent_titanium_on_fill</item>
+        <item name="colorAccentText">@color/accent_titanium_text</item>
+        <item name="android:windowBackground">@color/bg_primary</item>
+        <item name="android:statusBarColor">@color/bg_primary</item>
+        <item name="android:navigationBarColor">@color/bg_primary</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:fontFamily">@font/jakarta_regular</item>
+        <item name="android:buttonStyle">@style/CleanButton</item>
+    </style>
+
+    <style name="AppTheme_Dark" parent="@android:style/Theme.DeviceDefault">
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:colorPrimary">@color/accent_titanium_fill</item>
+        <item name="android:colorPrimaryDark">@color/bg_primary</item>
+        <item name="android:colorAccent">@color/accent_titanium_fill</item>
+        <item name="android:colorControlActivated">@color/accent_titanium_fill</item>
+        <item name="colorAccentFill">@color/accent_titanium_fill</item>
+        <item name="colorAccentFillDark">@color/accent_titanium_fill_dark</item>
+        <item name="colorAccentOnFill">@color/accent_titanium_on_fill</item>
+        <item name="colorAccentText">@color/accent_titanium_text</item>
+        <item name="android:windowBackground">@color/bg_primary</item>
+        <item name="android:statusBarColor">@color/bg_primary</item>
+        <item name="android:navigationBarColor">@color/bg_primary</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:fontFamily">@font/jakarta_regular</item>
+        <item name="android:buttonStyle">@style/CleanButton</item>
+    </style>
+
+    <!-- 6 Curated Broadcast Console Accent Overlays -->
+    <style name="AccentOverlay.Titanium" parent="">
+        <item name="android:colorPrimary">@color/accent_titanium_fill</item>
+        <item name="android:colorAccent">@color/accent_titanium_fill</item>
+        <item name="android:colorControlActivated">@color/accent_titanium_fill</item>
+        <item name="colorAccentFill">@color/accent_titanium_fill</item>
+        <item name="colorAccentFillDark">@color/accent_titanium_fill_dark</item>
+        <item name="colorAccentOnFill">@color/accent_titanium_on_fill</item>
+        <item name="colorAccentText">@color/accent_titanium_text</item>
+    </style>
+
+    <style name="AccentOverlay.Cobalt" parent="">
+        <item name="android:colorPrimary">@color/accent_cobalt_fill</item>
+        <item name="android:colorAccent">@color/accent_cobalt_fill</item>
+        <item name="android:colorControlActivated">@color/accent_cobalt_fill</item>
+        <item name="colorAccentFill">@color/accent_cobalt_fill</item>
+        <item name="colorAccentFillDark">@color/accent_cobalt_fill_dark</item>
+        <item name="colorAccentOnFill">@color/accent_cobalt_on_fill</item>
+        <item name="colorAccentText">@color/accent_cobalt_text</item>
+    </style>
+
+    <style name="AccentOverlay.Amber" parent="">
+        <item name="android:colorPrimary">@color/accent_amber_fill</item>
+        <item name="android:colorAccent">@color/accent_amber_fill</item>
+        <item name="android:colorControlActivated">@color/accent_amber_fill</item>
+        <item name="colorAccentFill">@color/accent_amber_fill</item>
+        <item name="colorAccentFillDark">@color/accent_amber_fill_dark</item>
+        <item name="colorAccentOnFill">@color/accent_amber_on_fill</item>
+        <item name="colorAccentText">@color/accent_amber_text</item>
+    </style>
+
+    <style name="AccentOverlay.Emerald" parent="">
+        <item name="android:colorPrimary">@color/accent_emerald_fill</item>
+        <item name="android:colorAccent">@color/accent_emerald_fill</item>
+        <item name="android:colorControlActivated">@color/accent_emerald_fill</item>
+        <item name="colorAccentFill">@color/accent_emerald_fill</item>
+        <item name="colorAccentFillDark">@color/accent_emerald_fill_dark</item>
+        <item name="colorAccentOnFill">@color/accent_emerald_on_fill</item>
+        <item name="colorAccentText">@color/accent_emerald_text</item>
+    </style>
+
+    <style name="AccentOverlay.Crimson" parent="">
+        <item name="android:colorPrimary">@color/accent_crimson_fill</item>
+        <item name="android:colorAccent">@color/accent_crimson_fill</item>
+        <item name="android:colorControlActivated">@color/accent_crimson_fill</item>
+        <item name="colorAccentFill">@color/accent_crimson_fill</item>
+        <item name="colorAccentFillDark">@color/accent_crimson_fill_dark</item>
+        <item name="colorAccentOnFill">@color/accent_crimson_on_fill</item>
+        <item name="colorAccentText">@color/accent_crimson_text</item>
+    </style>
+
+    <style name="AccentOverlay.Violet" parent="">
+        <item name="android:colorPrimary">@color/accent_violet_fill</item>
+        <item name="android:colorAccent">@color/accent_violet_fill</item>
+        <item name="android:colorControlActivated">@color/accent_violet_fill</item>
+        <item name="colorAccentFill">@color/accent_violet_fill</item>
+        <item name="colorAccentFillDark">@color/accent_violet_fill_dark</item>
+        <item name="colorAccentOnFill">@color/accent_violet_on_fill</item>
+        <item name="colorAccentText">@color/accent_violet_text</item>
     </style>
 </resources>

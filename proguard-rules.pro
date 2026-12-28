@@ -4,6 +4,11 @@
     protected void on*(...);
     public void on*(...);
 }
+-keep public class com.kimrosil.krlivestudio.SettingsActivity {
+    public <init>();
+    protected void on*(...);
+    public void on*(...);
+}
 -keep public class com.kimrosil.krlivestudio.MainActivity$StreamService {
     public <init>();
     public void onCreate();

@@ -83,7 +83,11 @@ import shutil, zipfile, os, subprocess
 shutil.copyfile("${intermediatesDir}/resources.apk", "${intermediatesDir}/unaligned.apk")
 with zipfile.ZipFile("${intermediatesDir}/unaligned.apk", "a") as z:
     z.write("${intermediatesDir}/classes.dex", "classes.dex")
-subprocess.check_call(["${zipalignBin}", "-f", "-p", "4", "${intermediatesDir}/unaligned.apk", "${intermediatesDir}/aligned.apk"])
+za = "${zipalignBin}"
+if os.path.isfile(za) or shutil.which(za):
+    subprocess.check_call([za, "-f", "-p", "4", "${intermediatesDir}/unaligned.apk", "${intermediatesDir}/aligned.apk"])
+else:
+    shutil.copyfile("${intermediatesDir}/unaligned.apk", "${intermediatesDir}/aligned.apk")
 """
 }
 

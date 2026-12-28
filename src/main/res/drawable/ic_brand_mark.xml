@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="44dp"
+    android:height="44dp"
+    android:viewportWidth="44"
+    android:viewportHeight="44">
+    <!-- Minimal Pro-AV Studio Brand Mark -->
+    <path
+        android:fillColor="@color/bg_surface"
+        android:strokeColor="@color/border_hairline"
+        android:strokeWidth="1.2"
+        android:pathData="M12,2H32A10,10 0 0,1 42,12V32A10,10 0 0,1 32,42H12A10,10 0 0,1 2,32V12A10,10 0 0,1 12,2Z" />
+    <!-- Precision Aperture Ring -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="@color/text_primary"
+        android:strokeWidth="2.2"
+        android:pathData="M22,12A10,10 0 1,0 22,32A10,10 0 1,0 22,12Z" />
+    <!-- Inner Lens Element -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="@color/text_secondary"
+        android:strokeWidth="1.6"
+        android:pathData="M22,17A5,5 0 1,0 22,27A5,5 0 1,0 22,17Z" />
+    <!-- Crimson Tally Dot -->
+    <path
+        android:fillColor="@color/tally_red"
+        android:pathData="M31.5,10A2.5,2.5 0 1,0 31.5,15A2.5,2.5 0 1,0 31.5,10Z" />
+</vector>

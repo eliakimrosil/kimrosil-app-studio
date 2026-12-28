@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ripple xmlns:android="http://schemas.android.com/apk/res/android"
-    android:color="?android:attr/colorControlHighlight">
+    android:color="@color/ripple_on_red">
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="@color/btnColor" />
+            <solid android:color="@color/tally_red" />
             <corners android:radius="12dp" />
         </shape>
     </item>

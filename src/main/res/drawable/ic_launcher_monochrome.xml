@@ -5,44 +5,21 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <group>
-        <!-- Broadcast Signal Waves -->
-        <path
-            android:strokeColor="#FFFFFF"
-            android:strokeWidth="3.2"
-            android:strokeLineCap="round"
-            android:pathData="M38,40 A20,20 0 0,0 38,64 M70,40 A20,20 0 0,1 70,64" />
-        <path
-            android:strokeColor="#FFFFFF"
-            android:strokeWidth="2.6"
-            android:strokeLineCap="round"
-            android:pathData="M30,34 A30,30 0 0,0 30,70 M78,34 A30,30 0 0,1 78,70" />
-
-        <!-- Lens Bezel Ring -->
-        <path
-            android:fillColor="#FFFFFF"
-            android:pathData="M54,34a18,18 0 1 0 0.001,0z M54,40a12,12 0 1 1 -0.001,0z" />
-
-        <!-- Sensor Core Pupil -->
-        <path
-            android:fillColor="#FFFFFF"
-            android:pathData="M54,46a6,6 0 1 0 0.001,0z" />
-
-        <!-- ON-AIR Tally Beacon -->
-        <path
-            android:fillColor="#FFFFFF"
-            android:pathData="M68,28a6,6 0 1 0 0.001,0z" />
-
-        <!-- Telemetry Dock & Bars -->
-        <path
-            android:strokeColor="#FFFFFF"
-            android:strokeWidth="1.5"
-            android:strokeLineCap="round"
-            android:pathData="M38,82h32" />
-        <path
-            android:strokeColor="#FFFFFF"
-            android:strokeWidth="2.2"
-            android:strokeLineCap="round"
-            android:pathData="M42,80v-4 M48,80v-6 M54,80v-8 M60,80v-6 M66,80v-4" />
-    </group>
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:pathData="M34,42A19,19 0 0,0 34,66 M74,42A19,19 0 0,1 74,66" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.5"
+        android:pathData="M54,36A18,18 0 1,0 54,72A18,18 0 1,0 54,36Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,47A7,7 0 1,0 54,61A7,7 0 1,0 54,47Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M71,30A4.5,4.5 0 1,0 71,39A4.5,4.5 0 1,0 71,30Z" />
 </vector>

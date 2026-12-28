@@ -8,6 +8,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.Matrix;
 import android.graphics.Outline;
@@ -45,6 +46,7 @@ import android.view.View;
 import android.view.ViewOutlineProvider;
 import android.view.WindowManager;
 import android.view.animation.DecelerateInterpolator;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -113,9 +115,9 @@ public class FloatingCamManager {
     // Camera Header Controls
     private View pipHeaderScroll;
     private View pipHeader;
-    private TextView btnPipFlip;
-    private TextView btnPipShape;
-    private TextView btnPipBroadcast;
+    private ImageView btnPipFlip;
+    private ImageView btnPipShape;
+    private ImageView btnPipBroadcast;
     private TextureView tvPipCamera;
     private boolean isMicMuted = false;
     private boolean isPrivacyShielded = false;
@@ -224,8 +226,8 @@ public class FloatingCamManager {
                     pipCameraContainer.setBackgroundResource(isLive ? R.drawable.bg_floating_cam_live : R.drawable.bg_floating_cam_standby);
                 }
                 if (btnPipBroadcast != null) {
-                    btnPipBroadcast.setText(isLive ? "■" : "▶");
-                    btnPipBroadcast.setTextColor(isLive ? 0xFFFFFFFF : 0xFFEF4444);
+                    btnPipBroadcast.setImageResource(isLive ? R.drawable.ic_stop : R.drawable.ic_play);
+                    btnPipBroadcast.setImageTintList(ColorStateList.valueOf(isLive ? 0xFFFFFFFF : 0xFFEF4444));
                     btnPipBroadcast.setBackgroundResource(isLive ? R.drawable.btn_pip_broadcast_live : R.drawable.btn_pip_broadcast_standby);
                     btnPipBroadcast.setContentDescription(isLive ? "Stop Broadcast" : "Start Broadcast");
                 }
@@ -611,7 +613,7 @@ public class FloatingCamManager {
         currentAspectRatio = ratios[nextIndex];
 
         if (btnPipShape != null) {
-            btnPipShape.setText(currentAspectRatio.icon);
+            btnPipShape.setContentDescription("Facecam aspect: " + currentAspectRatio.title);
         }
 
         updateWindowDimensions();
@@ -820,12 +822,12 @@ public class FloatingCamManager {
         tvPipCamera = overlayView.findViewById(R.id.pipCameraView);
 
         if (btnPipShape != null) {
-            btnPipShape.setText(currentAspectRatio.icon);
+            btnPipShape.setContentDescription("Facecam aspect: " + currentAspectRatio.title);
         }
 
         if (btnPipBroadcast != null) {
-            btnPipBroadcast.setText(isLiveBroadcasting ? "■" : "▶");
-            btnPipBroadcast.setTextColor(isLiveBroadcasting ? 0xFFFFFFFF : 0xFFEF4444);
+            btnPipBroadcast.setImageResource(isLiveBroadcasting ? R.drawable.ic_stop : R.drawable.ic_play);
+            btnPipBroadcast.setImageTintList(ColorStateList.valueOf(isLiveBroadcasting ? 0xFFFFFFFF : 0xFFEF4444));
             btnPipBroadcast.setBackgroundResource(isLiveBroadcasting ? R.drawable.btn_pip_broadcast_live : R.drawable.btn_pip_broadcast_standby);
             btnPipBroadcast.setContentDescription(isLiveBroadcasting ? "Stop Broadcast" : "Start Broadcast");
         }
@@ -1085,8 +1087,8 @@ public class FloatingCamManager {
                 dismissBadge.setScaleY(1.0f);
             }
             if (tvDismissHint != null) {
-                tvDismissHint.setText("DRAG HERE TO CLOSE");
-                tvDismissHint.setTextColor(0xFFA1A1AA);
+                tvDismissHint.setText("Drag here to close");
+                tvDismissHint.setTextColor(0xFFD4D4DC);
             }
             isHoveringDismiss = false;
 
@@ -1203,8 +1205,8 @@ public class FloatingCamManager {
                 dismissBadge.animate().scaleX(1.25f).scaleY(1.25f).setDuration(120).start();
             }
             if (tvDismissHint != null) {
-                tvDismissHint.setText("RELEASE TO CLOSE");
-                tvDismissHint.setTextColor(0xFFEF4444);
+                tvDismissHint.setText("Release to close");
+                tvDismissHint.setTextColor(0xFFFCA5A5);
             }
         } else if (!shouldHover && isHoveringDismiss) {
             isHoveringDismiss = false;
@@ -1221,8 +1223,8 @@ public class FloatingCamManager {
                 dismissBadge.animate().scaleX(1.0f).scaleY(1.0f).setDuration(120).start();
             }
             if (tvDismissHint != null) {
-                tvDismissHint.setText("DRAG HERE TO CLOSE");
-                tvDismissHint.setTextColor(0xFFA1A1AA);
+                tvDismissHint.setText("Drag here to close");
+                tvDismissHint.setTextColor(0xFFD4D4DC);
             }
         }
     }

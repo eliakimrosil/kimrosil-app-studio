@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ripple xmlns:android="http://schemas.android.com/apk/res/android"
-    android:color="?android:attr/colorControlHighlight">
+    android:color="@color/ripple_on_accent">
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="@color/studio_chip_active_bg" />
-            <stroke android:width="1.5dp" android:color="@color/studio_border_ruby" />
-            <corners android:radius="6dp" />
+            <solid android:color="?attr/colorAccentFill" />
+            <corners android:radius="12dp" />
         </shape>
     </item>
 </ripple>
