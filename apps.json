@@ -242,7 +242,7 @@
     "privacy_policy": "https://apps.kimrosil.com/kim-live-studio/privacy.html",
     "icon": "assets/icons/kr-live-studio.svg",
     "updated_at": "2026-12-28T17:22:20.099218+00:00",
-    "sha256": "e6f8148b99560f4a729c9899dfc178a8bc407a33e0f977c731c1d81dab2cdcce"
+    "sha256": "a67d6e5ba88fb07220be1364e8b9197a20f5041dbd0a525bbe7687434b968bd8"
   },
   {
     "slug": "park-pin-offline-spot-finder",
@@ -475,7 +475,7 @@
     "slug": "sprout-knight-rpg",
     "title": "SproutKnight",
     "category": "Games / RPG / Adventure",
-    "tagline": "Embark on a charming 2D action fighting RPG quest\u2014upgrade acorn blades, walnut armor, and dewdrop magic at the cozy forge.",
+    "tagline": "Embark on a charming 2D action fighting RPG quest—upgrade acorn blades, walnut armor, and dewdrop magic at the cozy forge.",
     "version": "v1.5.0",
     "status": "BUILT",
     "apk_url": "https://github.com/eliakimrosil/kimrosil-app-studio/releases/download/v1.5.0-sprout-knight-rpg/sprout-knight-rpg.apk",
@@ -1013,7 +1013,7 @@
     "slug": "gauss-meter",
     "title": "GaussMeter",
     "category": "UTILITIES",
-    "tagline": "3-axis magnetometer (\u00b5T / mG), EMF & ferrous wall stud locator with tare.",
+    "tagline": "3-axis magnetometer (µT / mG), EMF & ferrous wall stud locator with tare.",
     "status": "BUILT",
     "branch": "app/gauss-meter",
     "tag": "v1.0.0-gauss-meter",
