@@ -236,12 +236,12 @@
     "tagline": "Broadcast screen, camera & audio directly to RTMP live platforms",
     "status": "BUILT",
     "branch": "app/kim-live-studio",
-    "tag": "v1.10.2-kim-live-studio",
-    "apk_url": "https://github.com/eliakimrosil/kimrosil-app-studio/releases/download/v1.10.2-kim-live-studio/kr-live-studio.apk",
+    "tag": "v1.12.0-kim-live-studio",
+    "apk_url": "https://github.com/eliakimrosil/kimrosil-app-studio/releases/download/v1.12.0-kim-live-studio/kr-live-studio.apk",
     "landing_page": "https://apps.kimrosil.com/kim-live-studio/",
     "privacy_policy": "https://apps.kimrosil.com/kim-live-studio/privacy.html",
     "icon": "assets/icons/kr-live-studio.svg",
-    "updated_at": "2026-10-25T15:53:03.947196+00:00",
+    "updated_at": "2026-12-28T17:22:20.099218+00:00",
     "sha256": "e6f8148b99560f4a729c9899dfc178a8bc407a33e0f977c731c1d81dab2cdcce"
   },
   {
@@ -887,7 +887,7 @@
     "privacy_policy": "https://apps.kimrosil.com/kr-habit/privacy.html",
     "icon": "assets/icons/kr-habit.svg",
     "updated_at": "2026-12-27T20:15:58.158113+00:00",
-    "sha256": "bed534b1452f76af45a44ad56a7b4819661586b1ba581ff4cb2374aea480f93c"
+    "sha256": "02c52d1fb2395f852b407d0135cff6ad8fc1f79e9d7eee76f9ce961926b8d412"
   },
   {
     "slug": "plumb-bob",
